@@ -519,66 +519,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <p class="reel-hint" aria-hidden="true">Scroll</p>
     </div>
   </div>
-  <div class="wrap">
-    <div class="trio" aria-label="Services">
-      <div class="dis" tabindex="0">
-        <h2>Film</h2>
-        <ul>
-          <li>Directing</li>
-          <li>Cinematography</li>
-          <li>Music videos</li>
-          <li>Fashion films</li>
-          <li>Campaign films</li>
-          <li>Brand films</li>
-          <li>Restaurant &amp; hospitality</li>
-          <li>Artist portraits</li>
-          <li>Documentary</li>
-          <li>Interviews</li>
-          <li>Live &amp; tour films</li>
-          <li>Social cutdowns</li>
-          <li>Editing</li>
-          <li>Color grading</li>
-        </ul>
-      </div>
-      <div class="dis" tabindex="0">
-        <h2>Design</h2>
-        <ul>
-          <li>Brand identity</li>
-          <li>Logos &amp; monograms</li>
-          <li>Typography</li>
-          <li>Album &amp; single art</li>
-          <li>Posters</li>
-          <li>Festival identities</li>
-          <li>Event graphics</li>
-          <li>Merch</li>
-          <li>Packaging</li>
-          <li>Editorial &amp; print</li>
-          <li>Zines</li>
-          <li>Social templates</li>
-          <li>Motion graphics</li>
-          <li>Signage &amp; wayfinding</li>
-        </ul>
-      </div>
-      <div class="dis" tabindex="0">
-        <h2>Creative<br><em>Direction</em></h2>
-        <ul>
-          <li>Campaign concepts</li>
-          <li>Art direction</li>
-          <li>Visual worlds</li>
-          <li>Release rollouts</li>
-          <li>Moodboards</li>
-          <li>Treatments</li>
-          <li>Pitch decks</li>
-          <li>Casting</li>
-          <li>Styling direction</li>
-          <li>Location scouting</li>
-          <li>Shoot production</li>
-          <li>Content strategy</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
   <div class="runway" aria-hidden="true">
     <div class="barpeek"><img src="assets/bugs/bug-34.png" alt=""></div>
   </div>
@@ -998,55 +938,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   });
   lead.querySelectorAll('em .w').forEach(function(w){ w.addEventListener('mouseenter', function(){ rearrange(w); }); });
 
-  // Service words orbit their discipline on a loose, irregular ellipse; overlaps are pushed outward until clear
-  var trio = document.querySelector('.trio');
-  function ring(){
-    var flat = window.matchMedia && matchMedia('(hover: none)').matches;
-    var wr = trio.parentElement.getBoundingClientRect();
-    var minX = wr.left + 16, maxX = wr.right - 16;
-    trio.querySelectorAll('.dis').forEach(function(d){
-      var lis = [].slice.call(d.querySelectorAll('li')), n = lis.length;
-      if(flat){ lis.forEach(function(li){ li.style.left=''; li.style.top=''; }); return; }
-      var dr = d.getBoundingClientRect(), h = d.querySelector('h2');
-      var cx = dr.width/2, cy = dr.height/2;
-      var hw = h.offsetWidth*1.05/2, hh = h.offsetHeight*1.05/2;
-      var rx = hw + 56, ry = hh + 40;
-      var it = lis.map(function(li, i){
-        return { li:li, w:li.offsetWidth, h:li.offsetHeight,
-          th: -Math.PI/2 + (i + .5) * 2*Math.PI/n + (((i*7) % 5) - 2) * .05,
-          k: (i % 2 ? 1.3 : 1) + ((i*13) % 7) / 40 };
-      });
-      function pos(o){
-        var c = Math.cos(o.th), sn = Math.sin(o.th);
-        o.x = cx + rx*o.k*c - o.w*(.5 - .5*c);
-        o.y = cy + ry*o.k*sn - o.h*(.5 - .5*sn);
-        o.x = Math.max(minX - dr.left, Math.min(maxX - dr.left - o.w, o.x));
-      }
-      it.forEach(pos);
-      function hit(a, b){ return a.x < b.x + b.w + 12 && b.x < a.x + a.w + 12 && a.y < b.y + b.h + 6 && b.y < a.y + a.h + 6; }
-      var word = { x: cx - hw - 10, y: cy - hh - 8, w: hw*2 + 20, h: hh*2 + 16 };
-      for(var pass = 0; pass < 120; pass++){
-        var moved = false;
-        for(var i = 0; i < it.length; i++){
-          if(hit(it[i], word)){ it[i].k += .04; pos(it[i]); moved = true; }
-          for(var j = i + 1; j < it.length; j++){
-            if(hit(it[i], it[j])){ var o = it[j].k >= it[i].k ? it[j] : it[i]; o.k += .04; o.th += (o === it[j] ? .02 : -.02); pos(o); moved = true; }
-          }
-        }
-        if(!moved) break;
-      }
-      it.forEach(function(o, i){ o.li.style.left = o.x.toFixed(1)+'px'; o.li.style.top = o.y.toFixed(1)+'px'; o.li.style.setProperty('--i', i); });
-    });
-  }
-  ring();
-  window.addEventListener('resize', ring);
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(ring);
-
-  // Services open on tap where there is no hover
-  document.querySelectorAll('.dis').forEach(function(d){
-    d.addEventListener('click', function(){ d.classList.toggle('open'); });
-  });
-
   // Rotating pitches in the contact section: the box fits the longest line
   var pitches = [].slice.call(document.querySelectorAll('.pitch li')), pi = 0;
   var pbox = document.querySelector('.pitch');
@@ -1080,7 +971,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     if(ar){ if(about && !reduce){ try{ ar.currentTime = 0; }catch(e){} var pp = ar.play(); if(pp && pp.catch) pp.catch(function(){}); } else { ar.pause(); } }
     if(about){ window.scrollTo(0,0); setNow('About'); return; }
     if(series){ window.scrollTo(0,0); setNow('An Hour Is a Room'); requestAnimationFrame(fitIntro); return; }
-    ring(); fitPitch();
+    fitPitch();
     var t = h && document.getElementById(h);
     if(t) requestAnimationFrame(function(){ t.scrollIntoView(); });
   }
@@ -1121,7 +1012,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     }, {rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('[data-label]').forEach(function(el){ io.observe(el); });
   }
-  route(); ring(); fitPitch();
+  route(); fitPitch();
 
 
 
