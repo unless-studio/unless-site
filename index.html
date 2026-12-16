@@ -1,0 +1,1568 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Sou Studios: the whole page sits on Sou cream, ink and orange only */
+.ss{--ss-cream:#f2e8e5;--ss-ink:#2b2929;--ss-or:#ff6e3f;color:var(--ss-ink)}
+html.is-ss body,html.is-ss .mast,html.is-ss body::before{background:#f2e8e5}
+.ss .pj-body{gap:0}
+.ss-hero{margin-bottom:clamp(8px,1.4vw,20px)}
+.ss-k{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(34px,4.4vw,68px);line-height:1;letter-spacing:-.005em;text-wrap:balance}
+.ss section{padding-block:0}.ss-draw{position:relative;height:300vh;padding:0}
+.ss-stage{position:sticky;top:var(--mh,72px);height:calc(100vh - var(--mh,72px));display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ss-copy{align-self:center}
+.ss-beats{list-style:none;margin:clamp(20px,3vw,40px) 0 0;padding:0;display:grid}
+.ss-beats li{grid-area:1/1;font-family:var(--title);font-style:italic;font-size:clamp(22px,2.2vw,34px);line-height:1.15;max-width:18ch;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.ss-beats li.on{opacity:1;transform:none}
+.ss-count{margin:clamp(28px,4vw,56px) 0 0;display:flex;align-items:baseline;gap:0;font-variant-numeric:tabular-nums;font-size:14px;font-weight:500}
+.ss-n{font-family:var(--title);font-size:clamp(48px,5.4vw,84px);line-height:.9;font-variant-numeric:tabular-nums}
+.ss-of{margin-left:6px}
+.ss-fps{margin-left:auto;padding:3px 8px 2px;background:var(--ss-or);color:var(--ss-cream);font-size:12px;letter-spacing:.04em}
+.ss-hint{margin:14px 0 0;font-size:13px;opacity:.7}
+.ss-paper{justify-self:center;width:min(100%,calc(100vh - var(--mh,72px) - 48px));aspect-ratio:1}
+.ss-paper canvas{display:block;width:100%;height:100%}
+.ss-strip{padding:clamp(40px,7vw,110px) 0 clamp(32px,5vw,72px)}
+.ss-label{margin:0 0 18px;font-size:14px;font-weight:500}
+.ss-frames{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border-top:1px solid rgba(43,41,41,.9);border-left:1px solid rgba(43,41,41,.9)}
+.ss-frames figure{margin:0;border-right:1px solid rgba(43,41,41,.9);border-bottom:1px solid rgba(43,41,41,.9)}
+.ss-frames img{display:block;width:100%;height:auto}
+.ss-frames figcaption{padding:6px 10px 7px;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;border-top:1px solid rgba(43,41,41,.9)}
+.ss-band{width:100vw;margin-left:calc(50% - 50vw);background:var(--ss-or);color:var(--ss-cream);padding:clamp(56px,9vw,140px) max(24px,calc(50vw - 640px))}
+.ss-say{margin:0 auto;font-family:var(--title);font-size:clamp(32px,4.8vw,76px);line-height:1.02;text-align:center;max-width:16ch;text-wrap:balance}
+.ss-marks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,120px);max-width:880px;margin:clamp(40px,6vw,88px) auto 0}
+.ss-marks figure{margin:0;text-align:center}
+.ss-mk{display:block;width:100%;background:var(--ss-cream);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ss-marks figcaption{margin-top:18px;font-size:14px;font-weight:500}
+
+
+
+
+
+
+
+.ss-use{gap:clamp(12px,1.6vw,24px)}
+@media (max-width:700px){
+  .ss-draw{height:260vh}
+  .ss-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:18px}
+  .ss-paper{order:-1;width:min(100%,58vh)}
+  .ss-beats{margin-top:10px}.ss-count{margin-top:16px}.ss-hint{display:none}
+  .ss-frames{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.ss-system{position:relative;height:520vh;padding:0}
+.ss-sys-stage{position:sticky;top:var(--mh,72px);height:calc(100vh - var(--mh,72px));display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-block:clamp(20px,3.5vh,40px) 64px}
+.ss-sys-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 48px;align-items:end}
+.ss-sys-head p{margin:0;font-size:16px;line-height:1.5;max-width:40ch}
+.ss-sys-view{min-height:0;display:flex;align-items:center;justify-content:center;padding-block:clamp(8px,2vh,24px)}
+.ss-sys-view canvas{display:block;height:100%;max-height:100%;width:auto;max-width:100%;aspect-ratio:600/560}
+.ss-rail{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:64px;overflow:hidden}
+.ss-rail::before{content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:var(--ss-or)}
+.ss-pin{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:7px solid var(--ss-ink);border-bottom:0}
+.ss-track{position:absolute;left:50%;top:0;margin:0;padding:0;list-style:none;display:flex;will-change:transform}
+.ss-stop{position:relative;width:var(--gap,28vw);flex:none;margin-left:calc(var(--gap,28vw) / -2);margin-right:var(--gap-r,0)}
+.ss-stop + .ss-stop{margin-left:0}
+.ss-stop{display:flex;flex-direction:column;align-items:center}
+.ss-dot{width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--ss-cream);box-shadow:inset 0 0 0 1.5px var(--ss-ink);transition:background .3s,transform .3s}
+.ss-name{margin-top:12px;padding:4px 9px 3px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ss-ink);opacity:.45;transition:opacity .3s,background .3s,color .3s}
+.ss-stop.on .ss-dot{background:var(--ss-ink);transform:scale(1.25)}
+.ss-stop.on .ss-name{opacity:1;background:var(--ss-or);color:#fff}
+@media (max-width:700px){
+  .ss-system{height:460vh}
+  .ss-sys-head{grid-template-columns:minmax(0,1fr)}.ss-sys-head p{font-size:14px}
+  .ss-track{--gap:46vw}
+}
+
+.ss-sys-view{position:relative}
+.ss-spread{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;display:flex;align-items:center;justify-content:space-between;padding-inline:3.5vw;pointer-events:none;z-index:2}
+.ss-sp{margin:0;flex:none;width:var(--w);margin-top:calc(var(--y) * 1.35)}
+.ss-sp img{display:block;width:100%;height:auto;opacity:0;will-change:transform,opacity}
+@media (max-width:700px){
+  .ss-spread{flex-wrap:wrap;justify-content:center;align-content:center;gap:2vh 5vw;padding-inline:6vw}
+  .ss-sp{width:var(--mw);margin-top:0}
+}
+
+/* Radio Paradis: text sits on the page, held by hand-drawn signal lines that draw in on scroll */
+.rp-say{position:relative;width:100vw;margin-left:calc(50% - 50vw);padding:clamp(90px,12vw,190px) clamp(20px,8vw,140px);text-align:center;color:#0b0b0b;background:none}
+.rp-say .rp-big{position:relative;z-index:1}
+.rp-say-goal{display:flex;align-items:center;justify-content:center;padding:clamp(60px,8vw,120px) clamp(24px,5vw,72px);color:#0b0b0b}
+.rp-scrib{position:relative}
+.rp-scrib > svg.rp-lines{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
+.rp-lines path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rp-u,.rp-o{position:relative;white-space:nowrap}
+.rp-end .rp-cred{margin-top:clamp(18px,2.6vw,36px)}
+.rp-end .rp-scrib-t{width:fit-content;max-width:100%;margin-inline:auto}
+@media (max-width:700px){.rp-say{padding:120px 48px}.rp-say-goal{padding:96px 50px}}
+
+/* Radio Paradis text moments: textured black, the words in the colour of their line */
+.rp-say,.rp-say-goal{background:#0d0d0d url(assets/radio-paradis/grunge.jpg) center/cover no-repeat;color:var(--c,#2FB4CF)}
+.rp-say .rp-cred{color:#f4f1ea;opacity:.85}
+.rp-say,.rp-split.rp-scrib{overflow:hidden}
+.about-reel{margin:0 0 56px;width:100%}.about-reel video{display:block;width:100%;height:auto}
+</style></head><body>
+<title>UNLESS Studio Site</title>
+<meta name="claude:search" content="Portfolio website for UNLESS Studio, a film and design studio working with musicians, fashion and culture. Visitors browse films, design projects and the An Hour Is a Room artist portrait series, then get in touch. Editorial layout with large serif titles, moving video covers and small animated bugs.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="UNLESS Studio is a film and design studio. Music videos, fashion campaigns, artist portraits, branding and creative direction for musicians, fashion and culture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@300;500&family=Krona+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Caveat:wght@500&display=swap">
+<style>
+/* Layout: editorial grid held by whitespace; Mazius titles with italic emphasis, Cy for text. Motion: scramble-on-hover type, cursor-follow previews for video, a drifting poster field for design, and a fully branded An Hour Is a Room block */
+@font-face{font-family:"UL Mazius";src:local("Mazius Display Regular"),local("Mazius Display"),local("MaziusDisplay-Regular"),local("Mazius");font-style:normal;font-weight:400}
+@font-face{font-family:"UL Mazius";src:local("Mazius Display Italic"),local("MaziusDisplay-Italic"),local("Mazius Italic");font-style:italic;font-weight:400}
+@font-face{font-family:"UL Galgo";src:local("Galgo Regular"),local("Galgo"),local("Galgo-Regular");font-weight:400}
+@font-face{font-family:"UL Galgo";src:local("Galgo Medium"),local("Galgo-Medium");font-weight:500}
+@font-face{font-family:"UL Cy";src:local("Cy"),local("Cy Regular"),local("Cy-Regular");font-weight:400}
+@font-face{font-family:"UL Cy";src:local("Cy Medium"),local("Cy-Medium");font-weight:500}
+@font-face{font-family:"UL Cy";src:local("Cy Bold"),local("Cy-Bold");font-weight:700}
+:root{
+  --paper:#fbfaf8;
+  --ink:#111010;
+  --mint:#d8fdf6;
+  --title:"UL Mazius","Mazius Display",Georgia,"Times New Roman",serif;
+  --text:"UL Cy","Cy","Helvetica Neue",Arial,sans-serif;
+  --room-name:"UL Galgo","Galgo","Big Shoulders Display","Arial Narrow",sans-serif;
+  --room-badge:"Big Shoulders Display","Arial Narrow",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+em{font-style:italic}
+p,li,dd,figcaption,h1,h2,h3{text-wrap:pretty}
+.wrap{max-width:1320px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.small{font-size:13px;font-weight:500;letter-spacing:.02em}
+.sc{display:inline}
+
+/* Masthead */
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper)}
+.mast .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:16px;flex-wrap:wrap}
+.wm{display:block;line-height:0;text-decoration:none}
+.wm .mono{position:relative;display:block;width:46.8px;height:38px}
+.wm .mh{position:absolute;left:0;top:0;width:46.8px;height:38px;max-width:none}
+/* The bug is the monogram's Z left in place with the S turned 90deg and slid onto it */
+.wm .ms{clip-path:inset(0 23.5px 0 0);transform-origin:10.6px 19px;animation:monoS 14s cubic-bezier(.65,0,.35,1) infinite 2s}
+.wm .mz{clip-path:inset(0 0 0 23.3px);transform-origin:36px 19px;animation:monoZ 14s cubic-bezier(.65,0,.35,1) infinite 2s}
+.wm .meye{position:absolute;width:3.6px;height:3.6px;max-width:none;transform:scale(0);animation:monoEye 14s cubic-bezier(.34,1.56,.64,1) infinite 2s}
+@keyframes monoS{
+  0%,48%{transform:translateX(0) rotate(0)}
+  60%,86%{transform:translateX(12.6px) rotate(-90deg)}
+  98%,100%{transform:translateX(0) rotate(0)}
+}
+@keyframes monoZ{
+  0%,48%{transform:translateX(0)}
+  60%,86%{transform:translateX(-11.9px)}
+  98%,100%{transform:translateX(0)}
+}
+@keyframes monoEye{0%,61%{transform:scale(0)}65%,81%{transform:scale(1)}84%,100%{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.wm .ms,.wm .mz,.wm .meye{animation:none!important}}
+.mast nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.mast nav a{text-decoration:none;font-size:14px;font-weight:500}
+
+/* Opening: the studio sentence fills the hero; every word answers the cursor */
+.reel{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100vh + 500vh)}
+.reel-stage{position:sticky;top:var(--mh,72px);height:calc(100vh - var(--mh,72px));overflow:hidden;background:var(--paper);color:var(--ink)}
+.reel-track{position:absolute;inset:0;z-index:3}
+.reel h1{font-family:var(--title);font-weight:400;line-height:1;letter-spacing:.005em;margin:0;color:inherit}
+.reel-p{position:absolute;left:50%;top:50%;width:min(92vw,1500px);text-align:center;text-wrap:balance;transform:translate(-50%,-50%);will-change:transform,opacity}
+.reel .rp-long{font-size:clamp(44px,7.4vw,132px);line-height:1.02}
+.reel .rp-key{font-size:clamp(68px,13vw,236px);line-height:.98}.reel .rp-mid{font-size:clamp(68px,9.4vw,180px)}
+.reel h1 em .w{padding-right:.06em}
+.reel h1 .w{display:inline-block}
+.reel-g{position:absolute;inset:0;z-index:1;pointer-events:none}
+.reel-c{position:absolute;left:0;top:0;height:auto;will-change:transform;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.reel-hint{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);margin:0;font-size:13px;font-weight:500;letter-spacing:.04em;z-index:4;transition:opacity .4s}
+.reel.static{height:auto}.reel.static .reel-stage{position:relative;top:0;height:auto;padding:40px max(20px,4vw)}
+.reel.static .reel-track{position:static}.reel.static .reel-p{position:static;display:inline;transform:none;font-size:inherit;line-height:inherit;width:auto}.reel.static h1{text-wrap:balance;font-size:clamp(38px,6.3vw,116px);line-height:1.06}
+.reel.static .reel-g,.reel.static .reel-hint{display:none}
+.hero{padding-block:40px 0}
+.hero h1{font-family:var(--title);font-weight:400;font-size:clamp(38px,6.3vw,116px);line-height:1.06;letter-spacing:.012em;word-spacing:.06em;margin:0}
+.hero h1 em .w{padding-right:.06em;margin-right:.02em}
+.hero h1 .w{display:inline-block;transition:transform .6s cubic-bezier(.2,.7,.1,1)}
+.hero h1 .w:hover{font-style:italic;transform:translateY(-.05em)}
+.hero h1 em .w:hover{font-style:normal}
+
+/* Services: three words; their parts scatter out on hover */
+.trio{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto;padding-block:48px 28px}
+.dis{position:relative;height:250px;display:grid;place-items:center;text-align:center;cursor:default;outline-offset:6px}
+.dis h2{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(40px,4.4vw,68px);line-height:.98;transition:transform .6s cubic-bezier(.2,.7,.1,1),opacity .4s}
+.dis:hover h2,.dis:focus h2,.dis.open h2{font-style:italic;transform:scale(1.04)}
+.trio:has(.dis:hover) .dis:not(:hover) h2,.trio:has(.dis:focus) .dis:not(:focus) h2{opacity:0}
+.dis:hover,.dis:focus{z-index:2}
+.dis ul{list-style:none;margin:0;padding:0;position:absolute;inset:0;pointer-events:none}
+.dis li{position:absolute;left:50%;top:50%;white-space:nowrap;font-size:14px;line-height:1.15;font-weight:500;opacity:0;transform:scale(.9);transition:opacity .4s,transform .55s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--i,0) * 22ms)}
+.dis:hover li,.dis:focus li,.dis.open li{opacity:1;transform:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Bugs: small, built from the logo letters; each one half-peeks out from behind something, then hides again */
+.logo-wrap{position:relative}
+.rise{position:absolute;left:38.85%;bottom:18.3%;width:6%;height:19%;overflow:hidden;pointer-events:none}
+.rise img{position:absolute;left:0;bottom:0;width:clamp(29px,3.5vw,49px);height:auto;transform:translate(-105%,105%);animation:corner 9s cubic-bezier(.45,0,.25,1) infinite 1.5s}
+@keyframes corner{
+  0%,20%{transform:translate(-105%,105%)}
+  34%,50%{transform:translate(-30%,30%)}
+  64%,100%{transform:translate(-105%,105%)}
+}
+.poster .art{position:relative;z-index:1}
+.peek{position:absolute;z-index:0;left:16px;top:28%;width:44px;height:auto;max-width:none;pointer-events:none;transform:translateX(0) rotate(90deg);animation:peekside 10s cubic-bezier(.45,0,.25,1) infinite 3s}
+@keyframes peekside{
+  0%,20%{transform:translateX(0) rotate(90deg)}
+  34%,50%{transform:translateX(calc(-16px - 60%)) rotate(90deg)}
+  64%,100%{transform:translateX(0) rotate(90deg)}
+}
+.runway{position:relative;height:53px;margin-top:40px;pointer-events:none}
+.barpeek{position:absolute;left:74%;bottom:0;width:46px;height:53px;overflow:hidden}
+.barpeek img{position:absolute;left:5px;bottom:0;width:31px;height:auto;transform:translateY(102%);animation:barpeek 11s cubic-bezier(.45,0,.25,1) infinite 5s}
+@keyframes barpeek{
+  0%,20%{transform:translateY(102%)}
+  34%,50%{transform:translateY(40%)}
+  64%,100%{transform:translateY(102%)}
+}
+@media (prefers-reduced-motion:reduce){.rise img,.peek,.barpeek img{animation:none!important}}
+
+/* Section indicator: names the section you're in */
+.now{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;padding:8px 12px 7px;pointer-events:none}
+.now em{font-family:var(--title);font-size:15px}
+.link{font-weight:700;font-size:15px;text-decoration:none;padding-bottom:2px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 1px no-repeat;transition:background-size .3s}
+.link:hover{background-size:0 1px;background-position:100% 100%}
+
+/* Sections */
+section{padding-block:120px 0}
+.shead{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:end;margin-bottom:48px}
+.shead h2{grid-column:1 / span 8;margin:0;font-family:var(--title);font-weight:400;font-size:clamp(44px,6.6vw,100px);line-height:1;letter-spacing:-.01em}
+.shead p{grid-column:9 / span 4;margin:0;font-size:16px}
+
+
+/* Video: index with cursor-follow preview */
+.vlist{list-style:none;margin:0;padding:0}
+.vrow{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:baseline;text-decoration:none;padding-block:10px}
+.vrow h3{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(40px,7vw,112px);line-height:1;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.vrow:hover h3{font-style:italic;transform:translateX(24px)}
+.vrow .t{font-weight:500}
+.vrow .y{font-weight:400;text-align:right}
+.vlist:hover .vrow:not(:hover){opacity:.25}
+.vrow{transition:opacity .3s}
+.vinline{display:none}
+.follow{position:fixed;left:0;top:0;width:min(32vw,420px);aspect-ratio:16/9;background:var(--ink);color:var(--paper);pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.1,1);display:flex;flex-direction:column;justify-content:space-between;padding:14px;font-size:13px;font-weight:500}
+.follow.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.follow b{font-family:var(--title);font-weight:400;font-style:italic;font-size:30px;line-height:1}
+.follow{overflow:hidden}
+.follow.has-img{aspect-ratio:16/9;width:min(34vw,460px)}
+.follow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.follow img.show{opacity:1}
+.follow #fsub,.follow b{position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.follow.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 35%,transparent 60%,rgba(0,0,0,.45));pointer-events:none}
+.follow.has-img #fsub,.follow.has-img b{z-index:2}
+
+/* Design: drifting poster field */
+.field{position:relative;height:1180px}
+.poster{position:absolute;display:block;text-decoration:none;width:clamp(180px,22vw,300px);will-change:transform}
+.poster .art{aspect-ratio:4/5;background:var(--ink);color:var(--paper);display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:500;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.poster h3{margin:12px 0 0;font-family:var(--title);font-weight:400;font-size:30px;line-height:1}
+.poster p{margin:2px 0 0;font-size:14px;font-weight:500}
+.poster .art.has-img{padding:0;overflow:hidden}
+.poster .art.has-img img,.poster .art.has-img video{display:block;width:100%;height:100%;object-fit:cover}
+.poster:hover{z-index:5}
+.poster:hover .art{transform:rotate(0deg) scale(1.06)!important}
+.poster:hover h3{font-style:italic}
+.p1{left:0;top:40px}.p1 .art{transform:rotate(-4deg)}
+.p2{left:36%;top:0}.p2 .art{transform:rotate(3deg)}
+.p3{right:0;top:180px}.p3 .art{transform:rotate(-2deg)}
+.p4{left:12%;top:600px}.p4 .art{transform:rotate(2.5deg)}
+.p5{left:56%;top:660px}.p5 .art{transform:rotate(-3.5deg)}
+
+/* An Hour Is a Room: its own world */
+.room{background:var(--mint);color:var(--ink);padding-block:0 120px;margin-top:0;overflow:hidden}
+.marquee{background:var(--ink);color:var(--mint);font-family:var(--room-name);font-weight:500;font-size:clamp(44px,7vw,96px);line-height:1;white-space:nowrap;overflow:hidden;padding-block:10px 4px}
+.marquee .track{display:inline-flex;gap:40px;animation:slide 38s linear infinite;padding-left:40px}
+.marquee span::after{content:"/";margin-left:40px;opacity:.5}
+@keyframes slide{to{transform:translateX(-50%)}}
+.room .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:end;padding-block:72px 48px}
+.room .head .lockup{grid-column:1 / span 7}
+.badge{display:inline-block;background:var(--ink);color:#fff;font-family:var(--room-badge);font-weight:300;font-style:normal;text-transform:uppercase;line-height:.92;padding:14px 18px 10px;transform:skewX(-10deg)}
+.badge span{display:inline-block;transform:skewX(0)}
+.lockup .badge{font-size:clamp(56px,9vw,132px)}
+.room .head p{grid-column:9 / span 4;margin:0;font-size:17px}
+.fmt{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding:0;list-style:none}
+.fmt li{font-family:var(--text);font-weight:500;letter-spacing:.06em;font-size:24px;line-height:1;background:var(--ink);color:var(--mint);padding:6px 10px 3px}
+.eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
+.ep{display:block;text-decoration:none}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--ink);transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.ep:nth-child(odd) .thumb{transform:rotate(-1.5deg)}
+.ep:nth-child(even) .thumb{transform:rotate(1.5deg)}
+.ep:hover .thumb{transform:rotate(0) scale(1.02)}
+.thumb > img{display:block;width:100%;height:100%;object-fit:cover}
+.hiar-logo{display:block;width:clamp(220px,28vw,400px);height:auto;max-width:100%}
+.hiar-logo.big{width:clamp(150px,15vw,210px);margin:0!important}
+.series-page{padding-bottom:48px}
+html.is-series footer{margin-top:24px}
+.series-page .fmt{margin-top:0}
+.series-page .fmt li{font-size:13px;padding:6px 10px 5px}
+html.is-series body,html.is-series .mast,html.is-series body::before{background:var(--mint)}
+.sp-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:stretch;padding-block:64px 32px}
+.sp-intro{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;justify-self:end;width:var(--navw,420px);max-width:100%}
+.sp-intro p{margin:0;font-size:var(--introfs,12.5px);line-height:1.55}
+.sp-intro p:first-child{margin-top:-.28em}
+.sp-intro p:last-child{margin-bottom:-.32em}
+.sp-eps{margin-top:40px}
+.ep-next .thumb{background:var(--ink)}
+.ep-next .next-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:6%;color:var(--mint)}
+.nx-t{font-family:var(--title);font-size:clamp(34px,4.4vw,64px);line-height:1}
+.nx-s{font-size:15px;font-weight:500;max-width:34ch}
+.pj{padding-block:40px 40px}
+.pj-back{display:inline-block;font-size:13px;font-weight:500;text-decoration:none;margin-bottom:40px}
+.pj-back::before{content:"\2190\00a0"}
+.pj-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end;margin-bottom:56px}
+.pj-head h1{grid-column:1 / -1;margin:0;font-family:var(--title);font-weight:400;font-size:clamp(56px,10vw,160px);line-height:.95;letter-spacing:-.01em}
+.pj-lede{margin:0;font-size:19px;line-height:1.5;max-width:46ch}
+.pj-meta{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:14px}
+.pj-meta dt{font-weight:700;font-size:12px;letter-spacing:.04em;margin-bottom:2px}
+.pj-meta dd{margin:0}
+.pj-body{display:grid;gap:clamp(12px,1.6vw,24px)}
+.pj-f{margin:0}
+.pj-f img,.pj-f video{display:block;width:100%;height:auto;max-width:100%}
+.pj-foot{margin-top:48px}
+/* RevFest case study: brand text in Bricolage over cleared artwork */
+.rf{--rf-ink:#231f20;--rf-cream:#fefff1;--rf-peri:#6f8ff6;--rf-green:#4db37a;--rf-deep:#0f4a33;--rf-font:"Bricolage Grotesque","Arial Black",sans-serif}
+.rf-band{position:relative;margin:0;background-size:100% 100%;background-repeat:no-repeat;container-type:inline-size;color:inherit}
+.rf-in{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.rf-band h2{margin:0;font-family:var(--rf-font);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;text-transform:uppercase;line-height:.98;letter-spacing:0;text-wrap:balance}
+.rf-band p{margin:0;font-family:var(--rf-font);font-weight:600;font-variation-settings:"opsz" 14;text-wrap:pretty}
+.rf-intro{aspect-ratio:2000/1634;background-color:var(--rf-ink);color:var(--rf-peri);margin-top:clamp(16px,3vw,48px)}
+.rf-intro .rf-in{left:15.5%;right:15.5%;top:26.9%;bottom:27.2%;padding-inline:9%}
+.rf-intro h2{font-size:3.7cqw;max-width:20ch}
+.rf-intro p{font-size:1.12cqw;line-height:1.85;max-width:48ch;margin-top:3.4cqw}
+.rf-modular{aspect-ratio:2000/1162;background-color:var(--rf-cream)}
+.rf-modular .rf-in{left:37%;right:37%;top:24%;bottom:30%}
+.rf-modular h2{color:var(--rf-green);font-size:4.4cqw;line-height:.95}
+.rf-modular p{color:var(--rf-deep);font-size:1.12cqw;line-height:1.8;margin-top:2.6cqw;max-width:34ch}
+.pj-body.sm{gap:clamp(12px,1.6vw,24px)}
+.sm-dark{background:#0b0b0b}
+.sm-trim{overflow:hidden}
+.sm-band{background:var(--paper);color:var(--ink);padding:clamp(48px,9vw,140px) 0}
+.sm-big{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(30px,4.6vw,72px);line-height:1.04;max-width:18ch;text-wrap:balance}
+.sm-cap{background:var(--paper);color:var(--ink);font-size:13px;padding-top:10px}
+.sm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);padding-block:clamp(16px,3vw,48px)}
+.sm-p{margin:0}.sm-p img{display:block;width:100%;height:auto}
+.sm-p figcaption{font-size:13px;font-weight:500;padding-top:10px}.sm-p{outline:0}.sm-pi{position:relative;display:block}.sm-pi .sm-line{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .5s ease}.sm-p:hover .sm-line,.sm-p:focus-visible .sm-line,.sm-p.lit .sm-line{opacity:1}.sm-ln{display:block;font-weight:400;font-size:13px}
+.sm-street .pj-f img{aspect-ratio:3/2;object-fit:cover;object-position:center}
+.sm-street{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);align-items:start}
+@media (max-width:700px){.sm-grid{gap:10px}.sm-street{grid-template-columns:minmax(0,1fr)}}
+.sm-stack{position:relative;aspect-ratio:1400/550;overflow:hidden;margin:0}
+.sm-s{position:absolute;width:16%;box-shadow:0 10px 28px rgba(0,0,0,.28);will-change:transform,opacity}.sm-s img{display:block;width:100%;height:auto}.sm-s .sm-sl{position:absolute;inset:0;height:100%;opacity:0}
+.sm-s{transition:scale .4s cubic-bezier(.2,.7,.1,1),box-shadow .4s}.sm-s:hover{z-index:20;scale:1.08;box-shadow:0 18px 44px rgba(0,0,0,.36)}.sm-s .sm-hl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s;pointer-events:none}.sm-s:hover .sm-hl{opacity:1}
+@media (max-width:700px){.sm-stack{aspect-ratio:16/10}.sm-s{width:19%}}
+.gc-say{padding:clamp(40px,7vw,110px) 0}.gc-say p{margin:0;font-family:var(--title);font-size:clamp(30px,4.4vw,68px);line-height:1.05;max-width:22ch;text-wrap:balance}
+.gc .pj-f figcaption{font-size:13px;font-weight:500;padding-top:8px}
+.gc-fun{position:relative}.pj-body .gc-fun{padding-block:clamp(20px,3vw,40px)}.gc-fun .gc-say{padding-top:clamp(24px,4vw,56px)}.gc-fun .pj-row{position:relative;z-index:1}
+.gc-fl{position:absolute;height:auto;z-index:2;pointer-events:none;animation:gcDrift 10s ease-in-out infinite alternate}
+@keyframes gcDrift{0%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(10px,-16px) rotate(5deg)}100%{transform:translate(-8px,8px) rotate(-2deg)}}
+.gc-lan{position:relative}.gc-lanyard{position:absolute;left:0;top:0;width:100%;height:auto;margin-top:40%;pointer-events:none;z-index:3}
+.gd{position:relative;height:calc(100vh + 300vh);width:100vw;margin-left:calc(50% - 50vw);background:#262527;color:#ecebe8}
+.gd-stage{position:sticky;top:var(--mh,72px);height:calc(100vh - var(--mh,72px));overflow:hidden}
+.gd-card{position:absolute;left:0;top:0;margin:0;will-change:transform;box-shadow:0 18px 44px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
+.gd-card img{display:block;width:100%;height:100%;object-fit:cover}
+@font-face{font-family:"UL Cakra";src:url("assets/fonts/cakra-normal.woff2") format("woff2"),local("Cakra Normal"),local("Cakra-Normal"),local("Cakra");font-display:swap}
+.gd-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;margin:0;width:min(92vw,1100px);text-align:center;font-family:"UL Cakra","Cakra Normal","Cakra",var(--text);font-size:clamp(30px,5.4vw,84px);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.gd{height:auto}.gd-stage{position:relative;top:0;height:80vh}}
+.gc-plain{max-width:980px;margin:clamp(24px,5vw,72px) auto;width:100%}
+@media (prefers-reduced-motion:reduce){.gc-fl{animation:none}}
+@media (max-width:700px){.gc-fl-x{display:none}.gc-fun .gc-fl{width:56px!important}}
+.pj-row.rf-end{gap:0;background:#faf8df}
+.rf .pj-f video,.rf .pj-f img{display:block}
+.pj-body.rf{gap:0}
+@media (max-width:760px){
+  .rf-intro,.rf-modular{aspect-ratio:auto;min-height:0;background-size:cover;background-position:center;padding:64px 18px}
+  .rf-intro .rf-in,.rf-modular .rf-in{position:static;padding:28px 20px}
+  .rf-intro .rf-in{background:rgba(35,31,32,.94)}
+  .rf-modular .rf-in{background:rgba(254,255,241,.95)}
+  .rf-intro h2,.rf-modular h2{font-size:30px}
+  .rf-band p{font-size:14px;margin-top:16px;line-height:1.6}
+  .rf-end{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+.pj-meta .wide{grid-column:1 / -1}
+
+/* Radio Paradis case study: brand text set as live text */
+.rp{--rp-blue:#2FB4CF;--rp-red:#CF332F;--rp-yel:#CCA42F;--rp-blk:#0e0e0e;--rp-wide:"Mattone","Mattone Bold","Krona One","Arial Black",sans-serif}
+.rp-band{position:relative;margin:0;padding:clamp(40px,7vw,110px) clamp(20px,8vw,140px);text-align:center;overflow:hidden;color:#0b0b0b}
+.rp-band::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.rp-band > *{position:relative}
+.rp-blue{background:var(--rp-blue)}
+.rp-red{background:var(--rp-red)}
+.rp-black{background:var(--rp-blk);color:var(--rp-red);padding-left:0;padding-right:0;padding-bottom:0}
+.rp-black::before{mix-blend-mode:screen;opacity:.08;filter:invert(1)}
+.rp-big,.rp-head{margin:0 auto;font-family:var(--rp-wide);text-transform:uppercase;line-height:1.12;letter-spacing:.01em;text-wrap:balance}
+.rp-big{font-size:clamp(20px,3vw,46px);max-width:24ch}
+.rp-head{font-size:clamp(18px,2.6vw,40px);max-width:26ch;padding-inline:clamp(20px,6vw,100px);margin-bottom:clamp(8px,2vw,24px)}
+.rp-black img{display:block;width:100%;height:auto}
+.rp-goal{margin:0 auto;font-family:var(--rp-wide);font-size:clamp(20px,2.6vw,40px);line-height:1.15;max-width:12ch;text-wrap:balance}
+.rp-mark{background:linear-gradient(transparent 82%,var(--rp-yel) 82%,var(--rp-yel) 90%,transparent 90%);padding-inline:.06em}
+.rp-ring{display:inline-block;border:3px solid var(--rp-yel);border-radius:50%;padding:0 .18em;margin:-.1em -.06em;transform:rotate(-4deg)}
+.rp-cred{margin:clamp(20px,3vw,40px) 0 0;font-family:var(--rp-wide);font-size:clamp(12px,1.2vw,18px);text-transform:uppercase;letter-spacing:.06em}
+.rp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.rp-split .rp-band{display:flex;align-items:center;justify-content:center}
+.rp-dark{background:var(--rp-blk)}
+.rp-dark img{height:100%;object-fit:cover}
+.rp-type{background:var(--rp-blk)}
+.rp-type figcaption{color:var(--rp-blue);font-size:14px;padding:0 clamp(20px,4vw,48px) 20px;text-align:center}
+.rp-pal{list-style:none;margin:0;padding:0 clamp(20px,4vw,48px) clamp(24px,4vw,48px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,28px)}
+.rp-pal li{background:var(--c);color:var(--t,#fff);aspect-ratio:1/1.1;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(10px,1.4vw,20px);font-size:13px}
+.rp-pal b{font-family:var(--rp-wide);font-weight:400;font-size:clamp(12px,1.5vw,22px);margin-top:2px}
+.pj-row{display:flex;gap:clamp(12px,1.6vw,24px);align-items:flex-start}
+.pj-row .pj-f{flex-basis:0;min-width:0}
+@media (max-width:700px){.pj-row,.rp-split{display:grid;grid-template-columns:minmax(0,1fr)}.rp-pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html.is-proj footer{margin-top:24px}
+.more{display:flex;gap:20px;align-items:baseline;flex-wrap:wrap;margin-top:44px}
+.more .link{font-size:17px}
+.more span{font-size:15px}
+.ep-all .thumb{background:var(--ink)}
+.ep-all .all{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:6%}
+.ep-all .all .badge{position:static;font-size:clamp(28px,3.6vw,52px);padding:10px 14px 7px;background:var(--mint);color:var(--ink)}
+.ep-all .go{color:var(--mint);font-weight:500;font-size:15px}
+.thumb .still{position:absolute;inset:0 0 0 30%;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px;color:var(--mint);font-size:12px;font-weight:500}
+.thumb .panel{position:absolute;inset:0 48% 0 0;background:var(--mint);clip-path:polygon(0 0,100% 0,78% 100%,0 100%);transition:clip-path .5s cubic-bezier(.2,.7,.1,1)}
+.ep:hover .panel{clip-path:polygon(0 0,88% 0,64% 100%,0 100%)}
+.thumb .nm{position:absolute;left:5%;top:5%;font-family:var(--room-name);font-size:clamp(40px,5.6vw,84px);line-height:.86;transform:rotate(-5deg);transform-origin:left top;max-width:42%}
+.thumb .badge{position:absolute;left:3%;bottom:4%;font-size:clamp(18px,2.4vw,34px);padding:8px 10px 5px}
+.thumb .dur{position:absolute;right:10px;top:10px;background:var(--ink);color:var(--mint);font-weight:500;font-size:12px;padding:3px 7px}
+.ep .cap{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:500}
+.ep .desc{margin:6px 0 0;font-size:15px;line-height:1.4}
+.ep .cap b{font-family:var(--room-name);font-weight:500;font-size:30px;line-height:1}
+.next{margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:baseline}
+.next .small{grid-column:1 / span 3}
+.next p{grid-column:4 / span 9;margin:0;font-family:var(--room-name);font-size:clamp(40px,6vw,88px);line-height:.95}
+
+/* About + contact */
+.aboutpage{padding-block:56px 0}
+.atitle{margin:0 0 56px;font-family:var(--title);font-weight:400;font-size:clamp(48px,8.4vw,136px);line-height:1;letter-spacing:.005em}
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.about div{grid-column:5 / span 7}
+.about p{margin:0 0 16px;font-size:21px;line-height:1.5}
+.ask{margin:0 0 28px;font-family:var(--title);font-weight:400;font-size:clamp(44px,6.6vw,100px);line-height:1;letter-spacing:-.01em}
+.pitch{list-style:none;margin:0;padding:0;position:relative;overflow:hidden;height:2.3em;font-family:var(--title);font-size:clamp(28px,3.8vw,56px);line-height:1.1;max-width:34ch}
+.pitch li{position:absolute;inset:0 auto auto 0;padding-bottom:.08em;visibility:hidden;transform:translateY(105%);text-wrap:balance}
+.pitch li.on{visibility:visible;transform:none;transition:transform .75s cubic-bezier(.65,0,.35,1)}
+.pitch li.out{visibility:visible;transform:translateY(-105%);transition:transform .75s cubic-bezier(.65,0,.35,1)}
+.shoot{margin:56px 0 6px;font-weight:500;font-size:16px}
+.big{display:block;font-family:var(--title);font-size:clamp(40px,8.4vw,132px);line-height:1;margin:0 0 40px;user-select:all;word-break:break-word;cursor:copy}
+.big:hover{font-style:italic}
+.lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.lines a{text-decoration:none}
+.lines a:hover{font-style:italic}
+.lines b{display:block;font-weight:700;font-size:13px;margin-bottom:2px}
+footer{margin-top:120px;overflow:hidden}
+.endmark{margin:0;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:8px 0}
+.endmark video{display:block;width:100%;max-width:100%;height:auto;mix-blend-mode:darken}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
+
+@media (max-width:900px){
+  .sp-head{grid-template-columns:minmax(0,1fr)}
+  .pj-head{grid-template-columns:minmax(0,1fr)}
+  .sp-intro{justify-self:start;width:auto}
+  .shead h2,.shead p,.room .head .lockup,.room .head p,.about div,.next .small,.next p{grid-column:1 / -1}
+  .lines,.eps{grid-template-columns:minmax(0,1fr);gap:32px}
+  .trio{grid-template-columns:minmax(0,1fr);gap:0;padding-block:56px 24px}
+  .dis{height:300px}
+  .vrow{grid-template-columns:minmax(0,1fr);gap:4px}
+  .vrow .y{text-align:left}
+  .vinline{display:flex;aspect-ratio:16/9;background:var(--ink);color:var(--paper);align-items:flex-end;padding:10px;font-size:12px;font-weight:500;margin-top:10px;max-width:100%}
+  img.vinline{display:block;width:100%;height:auto;aspect-ratio:16/9;padding:0;object-fit:cover}
+  .vlist:hover .vrow:not(:hover){opacity:1}
+  .field{height:auto;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+  .poster{position:relative;flex:0 0 68%;scroll-snap-align:start;transform:none!important}
+  section{padding-block:80px 0}
+  .room{margin-top:80px}
+}
+@media (hover:none){
+  .follow{display:none}
+  .dis{height:auto;padding-block:20px;place-items:start;text-align:left}
+  .dis ul{position:static;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px}
+  .dis li{position:static;opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .poster{transform:none!important}
+}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="wm" href="#top" aria-label="UNLESS Studio home"><span class="mono">
+      <img class="mh ms" src="assets/unless-monogram.png" alt="UNLESS" width="240" height="195">
+      <img class="mh mz" src="assets/unless-monogram.png" alt="" width="240" height="195">
+      <img class="meye" src="assets/bugs/eye-1.png" alt="" style="left:21.7px;top:8.4px"><img class="meye" src="assets/bugs/eye-2.png" alt="" style="left:14.35px;top:16px">
+    </span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#series" data-scramble>An Hour Is a Room</a></li>
+        <li><a href="#shot-by-us" data-scramble>Shot by Us</a></li>
+        <li><a href="#designed-by-us" data-scramble>Designed by Us</a></li>
+        <li><a href="#about" data-scramble>About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div id="homeview">
+  <div class="reel" id="studio" data-label="UNLESS">
+    <div class="reel-stage">
+      <div class="reel-g" data-g="films"><img class="reel-c" src="assets/film/guitar.jpg" alt="A guitarist mid-song at the microphone in stage haze, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/moby.jpg" alt="Moby at a table of Georgian food in An Hour Is a Room, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/stage.jpg" alt="A musician silhouetted in light beams on stage beside the drum kit, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/rooftop.jpg" alt="Behind the scenes of a night rooftop shoot above the city, glitter-covered performer on a plinth under blue light, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/night.jpg" alt="Two women in metallic tops laughing on a night out, film still" width="1280" height="720" loading="lazy" decoding="async"></div>
+      <div class="reel-g" data-g="identities"><img class="reel-c" src="assets/radio-paradis/juin-poster.jpg" alt="Radio Paradis June programme poster, Mois de Juin sur la Radio, clipped to a gate" width="1200" height="1500" loading="lazy" decoding="async"><img class="reel-c" src="assets/radio-paradis/08-qr.jpg" alt="Radio Paradis red poster with tear-off Maintenant en direct QR codes" width="2000" height="1882" loading="lazy" decoding="async"><img class="reel-c" src="assets/radio-paradis/03-sweatshirt.jpg" alt="Radio Paradis sweatshirt" width="1200" height="1393" loading="lazy" decoding="async"><video class="reel-c" src="assets/radio-paradis/06-program.mp4" poster="assets/radio-paradis/06-program-poster.jpg" width="1440" height="1200" muted loop playsinline autoplay preload="metadata" aria-label="Radio Paradis show programme posts, animated"></video><img class="reel-c" src="assets/radio-paradis/10-cassettes.jpg" alt="Radio Paradis cassette social posts" width="2000" height="1357" loading="lazy" decoding="async"></div>
+      <div class="reel-g" data-g="campaigns"><img class="reel-c" src="assets/campaign/bougainvillea.jpg" alt="A woman in white lace resting on a garden chair under bougainvillea, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/reading.jpg" alt="A woman in a pink petal dress reading in a garden among hedges, fashion campaign shot on film" width="1400" height="928" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/seated.jpg" alt="A woman in white lace seated by a piano in a panelled room, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/columns.jpg" alt="A woman in a white lace dress leaning on a fluted column, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/coat.jpg" alt="A woman in a jacquard coat and lace shorts against a panelled wall, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"></div>
+      <div class="reel-g" data-g="universes"><video class="reel-c" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 title animation"></video><img class="reel-c" src="assets/revfest/u-signage.jpg" alt="RevFest activation posters for the Gong puppy lounge and the Women in Revenue beauty bar, clipped to a grid on a blue wall" width="960" height="1200" loading="lazy" decoding="async"><img class="reel-c" src="assets/revfest/u-badges.jpg" alt="RevFest 2026 name badge and Wi-Fi badge on embroidered lanyards" width="960" height="1200" loading="lazy" decoding="async"><img class="reel-c" src="assets/revfest/u-host.jpg" alt="The RevFest host on stage at Elsewhere, Brooklyn, in front of the Welcome to RevFest 2026 screen" width="960" height="1200" loading="lazy" decoding="async"><video class="reel-c" src="assets/revfest/u-deck.mp4" poster="assets/revfest/u-deck-poster.jpg" width="640" height="800" muted loop playsinline autoplay preload="metadata" aria-label="RevFest presentation slides pulling back into a wall of the deck system"></video></div>
+      <div class="reel-track">
+    <h1 id="lead"><span class="reel-p rp-long">Born between places, we’re a nomadic studio shaping</span> <span class="reel-p rp-key" data-g="films"><em>films</em>,</span> <span class="reel-p rp-key" data-g="identities"><em>identities</em>,</span> <span class="reel-p rp-key" data-g="campaigns"><em>campaigns</em>,</span> <span class="reel-p rp-key rp-mid" data-g="universes">and <em>visual universes</em></span> <span class="reel-p rp-long">for music, fashion, and brands that know the force of a <em>strong image.</em></span></h1>
+      </div>
+      <p class="reel-hint" aria-hidden="true">Scroll</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="trio" aria-label="Services">
+      <div class="dis" tabindex="0">
+        <h2>Film</h2>
+        <ul>
+          <li>Directing</li>
+          <li>Cinematography</li>
+          <li>Music videos</li>
+          <li>Fashion films</li>
+          <li>Campaign films</li>
+          <li>Brand films</li>
+          <li>Restaurant &amp; hospitality</li>
+          <li>Artist portraits</li>
+          <li>Documentary</li>
+          <li>Interviews</li>
+          <li>Live &amp; tour films</li>
+          <li>Social cutdowns</li>
+          <li>Editing</li>
+          <li>Color grading</li>
+        </ul>
+      </div>
+      <div class="dis" tabindex="0">
+        <h2>Design</h2>
+        <ul>
+          <li>Brand identity</li>
+          <li>Logos &amp; monograms</li>
+          <li>Typography</li>
+          <li>Album &amp; single art</li>
+          <li>Posters</li>
+          <li>Festival identities</li>
+          <li>Event graphics</li>
+          <li>Merch</li>
+          <li>Packaging</li>
+          <li>Editorial &amp; print</li>
+          <li>Zines</li>
+          <li>Social templates</li>
+          <li>Motion graphics</li>
+          <li>Signage &amp; wayfinding</li>
+        </ul>
+      </div>
+      <div class="dis" tabindex="0">
+        <h2>Creative<br><em>Direction</em></h2>
+        <ul>
+          <li>Campaign concepts</li>
+          <li>Art direction</li>
+          <li>Visual worlds</li>
+          <li>Release rollouts</li>
+          <li>Moodboards</li>
+          <li>Treatments</li>
+          <li>Pitch decks</li>
+          <li>Casting</li>
+          <li>Styling direction</li>
+          <li>Location scouting</li>
+          <li>Shoot production</li>
+          <li>Content strategy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="runway" aria-hidden="true">
+    <div class="barpeek"><img src="assets/bugs/bug-34.png" alt=""></div>
+  </div>
+  <section id="an-hour-is-a-room" data-label="An Hour Is a Room" class="room" aria-label="An Hour Is a Room">
+    <div class="marquee" aria-hidden="true"><div class="track">
+      <span>Phum Viphurit</span><span>L'Impératrice</span><span>Mélanie Pain</span><span>Nouvelle Vague</span><span>Moby</span><span>Hooverphonic</span><span>Marlon Magnée</span>
+      <span>Phum Viphurit</span><span>L'Impératrice</span><span>Mélanie Pain</span><span>Nouvelle Vague</span><span>Moby</span><span>Hooverphonic</span><span>Marlon Magnée</span>
+    </div></div>
+    <div class="wrap">
+      <div class="head">
+        <div class="lockup">
+          <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo.png" alt="An Hour Is a Room" width="685" height="547"></h2>
+        </div>
+        <p>A portrait series produced by UNLESS. We spend one unscripted hour with a musician and film whatever happens in it. Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon.</p>
+      </div>
+      <div class="eps">
+        <a class="ep" href="https://www.youtube.com/watch?v=_YUx_AP7KUg" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/moby.jpg" alt="Moby, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">12:47</span></div><div class="cap"><b>Moby</b><span>Full film</span></div><p class="desc">Breaking bread at a vegan spot in Tbilisi, Georgia</p></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=OVNbzT3XHXM" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/limperatrice.jpg" alt="L'Impératrice, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">14:55</span></div><div class="cap"><b>L'Impératrice</b><span>Full film</span></div><p class="desc">The whole band, loose in a Bangkok night market, Thailand</p></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=0kJnRCcmuLI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/phum-viphurit.jpg" alt="Phum Viphurit, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">17:12</span></div><div class="cap"><b>Phum Viphurit</b><span>Full film</span></div><p class="desc">Iced coffee and a slow afternoon in Bangkok, Thailand</p></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=BiQE-bokF3c" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/nouvelle-vague.jpg" alt="Nouvelle Vague, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">7:49</span></div><div class="cap"><b>Nouvelle Vague</b><span>Full film</span></div><p class="desc">The last hour before the curtain in Istanbul, Turkey</p></a>
+      </div>
+      <div class="more"><a class="link" href="#series" data-scramble>See every episode</a><span>7 artists so far, filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</span></div>
+    </div>
+  </section>
+
+  <section id="shot-by-us" data-label="Shot by <em>Us</em>">
+    <div class="wrap">
+      <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
+      <ul class="vlist">
+        <li><a class="vrow" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-prev="for Laughter" data-imgs="assets/piacere/laughter.jpg" data-sub="Piacere · 0:42">
+          <h3 data-scramble>Your Meeting Place for <em>Laughter</em></h3><span class="t">Piacere, restaurant campaign</span><span class="y">0:42</span>
+          <img class="vinline" src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></a></li>
+        <li><a class="vrow" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-prev="for Rituals" data-imgs="assets/piacere/rituals.jpg" data-sub="Piacere · 0:40">
+          <h3 data-scramble>Your Meeting Place for <em>Rituals</em></h3><span class="t">Piacere, restaurant campaign</span><span class="y">0:40</span>
+          <img class="vinline" src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></a></li>
+        <li><a class="vrow" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" data-prev="for Ideas" data-imgs="assets/piacere/ideas.jpg" data-sub="Piacere · 0:41">
+          <h3 data-scramble>Your Meeting Place for <em>Ideas</em></h3><span class="t">Piacere, restaurant campaign</span><span class="y">0:41</span>
+          <img class="vinline" src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"></a></li>
+        <li><div class="vrow" data-prev="JUINI" data-sub="Fall/Winter fashion film · coming soon" data-imgs="assets/piacere/juini.jpg">
+          <h3 data-scramble>JUINI <em>Fall/Winter</em></h3><span class="t">Fashion film</span><span class="y">Coming soon</span>
+          <img class="vinline" src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="designed-by-us" data-label="Designed by <em>Us</em>">
+    <div class="wrap">
+      <h2 class="sr">Designed by Us: identities, posters and artwork</h2>
+      <div class="field">
+        <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity for Go Nimbly · 2026</p></a>
+        <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster series, studio project · 2026</p></a>
+        <a class="poster p3" href="#georgian-culture-days" data-speed=".16"><div class="art has-img"><video class="cover-vid" src="assets/gcd/cover.mp4" poster="assets/gcd/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Georgian Culture Days festival identity: hand-painted Georgian motifs around the wordmark"></video></div><h3 data-scramble>Georgian Culture Days</h3><p>Festival identity</p></a>
+        <a class="poster p4" href="#radio-paradis" data-speed="-.12"><img class="peek" src="assets/bugs/bug-32.png" alt="" aria-hidden="true"><div class="art has-img"><video class="cover-vid" src="assets/radio-paradis/cover.mp4" poster="assets/radio-paradis/cover-poster.jpg" width="600" height="748" muted loop playsinline autoplay preload="metadata" aria-label="I listen to Radio Paradis stickers piling up"></video></div><h3 data-scramble>Radio Paradis</h3><p>Identity for a Paris community radio · 2026</p></a>
+        <a class="poster p5" href="#sou-studios" data-speed=".06"><div class="art has-img"><video class="cover-vid" src="assets/sou/cover.mp4" poster="assets/sou/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Sou Studios logo animation: a hand-drawn circle of people turns into a sun, then into the Sou Studios wordmark, in orange over a foggy landscape"></video></div><h3 data-scramble>Sou Studios</h3><p>Identity and hand-drawn logo animation</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-label="Contact">
+    <div class="wrap">
+      <h2 class="ask">So, what are we <em>making?</em></h2>
+      <ul class="pitch" aria-label="Things we can make together">
+        <li class="on">A campaign that has your restaurant fully booked by <em>Friday.</em></li>
+        <li>A music video your fans pause on <em>every frame.</em></li>
+        <li>A fashion film Gen Z actually watches past the first <em>three seconds.</em></li>
+        <li>Album art that ends up on someone&rsquo;s wall. Possibly their <em>arm.</em></li>
+        <li>A launch film your competitors screenshot and send to their <em>whole team.</em></li>
+        <li>A festival identity people wear home on a <em>tote bag.</em></li>
+      </ul>
+      <p class="shoot">Whatever it is, shoot us an email.</p>
+      <span class="big" id="mail" data-scramble>hello@unless.studio</span>
+      <div class="lines">
+        <div><b>Phone</b>+995 579 36 0101<br>+995 574 53 04 04</div>
+        <div><b>Instagram</b><a href="https://www.instagram.com/unless.studio" target="_blank" rel="noopener" data-scramble>@unless.studio</a></div>
+        <div><b>LinkedIn</b><a href="https://www.linkedin.com/company/unless-studio" target="_blank" rel="noopener" data-scramble>UNLESS Studio</a></div>
+        <div><b>YouTube</b><a href="https://www.youtube.com/@UNLESSSTUDIO" target="_blank" rel="noopener" data-scramble>@UNLESSSTUDIO</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="seriesview" hidden>
+  <section id="series-page" class="room series-page" data-label="An Hour Is a Room" aria-labelledby="series-title">
+    <div class="wrap">
+      <div class="sp-head">
+        <h1 id="series-title" style="margin:0"><img class="hiar-logo big" src="assets/hiar-logo.png" alt="An Hour Is a Room" width="685" height="547"></h1>
+        <div class="sp-intro">
+          <p>An Hour Is a Room is a portrait series produced by UNLESS. Each artist gives us one unscripted hour, in a place of their choosing. There is no interview, no script and nothing staged. A two-person crew follows with handheld cameras, and the hour is shaped into a short cinematic portrait.</p>
+          <p>Every film is released on our channels and the artist's own. So far the series has been to Tbilisi, Istanbul, Bangkok, Berlin, and Saigon.</p>
+        </div>
+      </div>
+      <div class="eps sp-eps">
+          <a class="ep" href="https://www.youtube.com/watch?v=_YUx_AP7KUg" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/moby.jpg" alt="Moby, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">12:47</span></div><div class="cap"><b>Moby</b><span>Full film</span></div><p class="desc">Breaking bread at a vegan spot in Tbilisi, Georgia</p></a>
+          <a class="ep" href="https://www.youtube.com/watch?v=OVNbzT3XHXM" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/limperatrice.jpg" alt="L'Impératrice, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">14:55</span></div><div class="cap"><b>L'Impératrice</b><span>Full film</span></div><p class="desc">The whole band, loose in a Bangkok night market, Thailand</p></a>
+          <a class="ep" href="https://www.youtube.com/watch?v=0kJnRCcmuLI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/phum-viphurit.jpg" alt="Phum Viphurit, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">17:12</span></div><div class="cap"><b>Phum Viphurit</b><span>Full film</span></div><p class="desc">Iced coffee and a slow afternoon in Bangkok, Thailand</p></a>
+          <a class="ep" href="https://www.youtube.com/watch?v=BiQE-bokF3c" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/nouvelle-vague.jpg" alt="Nouvelle Vague, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">7:49</span></div><div class="cap"><b>Nouvelle Vague</b><span>Full film</span></div><p class="desc">The last hour before the curtain in Istanbul, Turkey</p></a>
+          <a class="ep" href="https://www.youtube.com/watch?v=lg7pCj8XuiI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/melanie-pain.jpg" alt="Mélanie Pain, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">10:11</span></div><div class="cap"><b>Mélanie Pain</b><span>Full film</span></div><p class="desc">Warming up for a solo show in Istanbul, Turkey</p></a>
+          <div class="ep"><div class="thumb"><img src="assets/eps/hooverphonic.jpg" alt="Hooverphonic, An Hour Is a Room" width="1280" height="720" loading="lazy"></div><div class="cap"><b>Hooverphonic</b><span></span></div><p class="desc">Wandering the festival grounds they played in Tbilisi, Georgia</p></div>
+          <a class="ep" href="https://www.youtube.com/watch?v=BYM1NUifMb0" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/marlon-magnee.jpg" alt="Marlon Magnée, La Femme, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">7:54</span></div><div class="cap"><b>Marlon Magnée, La Femme</b><span>Full film</span></div><p class="desc">Digging through the crates at a Berlin record shop, Germany</p></a>
+          <div class="ep ep-next"><div class="thumb"><div class="next-in"><span class="nx-t">Your hour<br><em>next?</em></span><span class="nx-s">Artists, managers and labels: write to <b>hello@unless.studio</b></span></div></div><div class="cap"><b>Get in the room</b><span>We film wherever you are</span></div></div>
+      </div>
+      <div class="more"><a class="link" href="https://www.youtube.com/@UNLESSSTUDIO" target="_blank" rel="noopener" data-scramble>Watch on YouTube</a><a class="link" href="#top" data-scramble>Back to the studio</a></div>
+    </div>
+  </section>
+</div>
+<div id="rpview" class="pjview" hidden>
+  <article id="radio-paradis-page" class="pj" data-label="Radio <em>Paradis</em>">
+    <div class="wrap">
+      <a class="pj-back" href="#designed-by-us">Designed by Us</a>
+      <header class="pj-head">
+        <h1>Radio <em>Paradis</em></h1>
+        <p class="pj-lede">A visual identity exploration for a community web radio in the 10th arrondissement of Paris, built to turn a neighbourhood station into a home for the city's emerging music.</p>
+        <dl class="pj-meta">
+          <div><dt>Client</dt><dd>Radio Paradis, Paris</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Scope</dt><dd>Identity, typography, posters, social, motion, merch</dd></div>
+          <div><dt>Studio</dt><dd>UNLESS</dd></div>
+        </dl>
+      </header>
+      <div class="pj-body rp">
+        <figure class="pj-f"><img src="assets/radio-paradis/01-street.jpg" alt="Radio Paradis wordmark on a red card over a Paris street near the Opéra" width="2000" height="1532" loading="lazy"></figure>
+        <section class="rp-say rp-scrib" data-col="#2FB4CF" data-seed="3" style="--c:#2FB4CF"><p class="rp-big rp-scrib-t">A local community radio centred on bringing music lovers together in the 10th arrondissement of Paris.</p></section>
+        <figure class="pj-f"><video src="assets/radio-paradis/11-stickers.mp4" poster="assets/radio-paradis/11-stickers-poster.jpg" width="1440" height="1000" muted loop playsinline preload="none" aria-label="Animated Radio Paradis sticker set"></video></figure>
+        <figure class="pj-f"><video src="assets/radio-paradis/09-alecoute.mp4" poster="assets/radio-paradis/09-alecoute-poster.jpg" width="1440" height="1200" muted loop playsinline preload="none" aria-label="Animated À l’écoute social post with a cassette"></video></figure>
+        <div class="rp-split rp-scrib" data-col="#CF332F" data-seed="7" style="--c:#CF332F">
+          <section class="rp-say-goal"><p class="rp-goal rp-scrib-t">The goal: position Radio Paradis as a hip, modern, youth-centred radio station.</p></section>
+          <figure class="pj-f rp-dark"><img src="assets/radio-paradis/03-sweatshirt.jpg" alt="White Radio Paradis sweatshirt with an outlined wordmark and a red signal line" width="1200" height="1393" loading="lazy"></figure>
+        </div>
+        <div class="pj-row">
+          <figure class="pj-f" style="flex-grow:1.2"><video src="assets/radio-paradis/06-program.mp4" poster="assets/radio-paradis/06-program-poster.jpg" width="1280" height="1066" muted loop playsinline preload="none" aria-label="Animated monthly programme for Radio Paradis"></video></figure>
+          <figure class="pj-f" style="flex-grow:1.063"><img src="assets/radio-paradis/08-qr.jpg" alt="Fréquence du quartier poster with tear-off QR codes on a chain-link fence" width="2000" height="1882" loading="lazy"></figure>
+        </div>
+        <figure class="pj-f"><img src="assets/radio-paradis/07-posters.jpg" alt="Mois de Juin programme poster and Écouter en direct poster on a fence" width="2000" height="1357" loading="lazy"></figure>
+        <figure class="pj-f"><img src="assets/radio-paradis/10-cassettes.jpg" alt="Cassette-themed social posts for À l’écoute" width="2000" height="1357" loading="lazy"></figure>
+        <section class="rp-say rp-end rp-scrib" data-col="#E2B227" data-seed="11" style="--c:#E2B227"><div class="rp-scrib-t"><p class="rp-big">A visual identity exploration for Radio Paradis, in the 10th arrondissement of Paris.</p><p class="rp-cred">Created by UNLESS</p></div></section>
+      </div>
+      <div class="more pj-foot"><a class="link" href="https://www.behance.net/gallery/245852467/Radio-Paradis-Visual-Identity-Exploration" target="_blank" rel="noopener" data-scramble>View on Behance</a><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
+    </div>
+  </article>
+</div>
+<div id="rfview" class="pjview" hidden>
+  <article id="revfest-page" class="pj" data-label="RevFest">
+    <div class="wrap">
+      <a class="pj-back" href="#designed-by-us">Designed by Us</a>
+      <header class="pj-head">
+        <h1>Rev<em>Fest</em> 2026</h1>
+        <p class="pj-lede">A festival identity for the least corporate tech event we know. For RevFest 2026, Go Nimbly's revenue festival at Elsewhere in Brooklyn, we built a full visual world of running rabbits, modular florals and glowing gradients, all orbiting around speed and momentum.</p>
+        <dl class="pj-meta">
+          <div><dt>Client</dt><dd>Go Nimbly</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Venue</dt><dd>Elsewhere, Bushwick, Brooklyn</dd></div>
+          <div><dt>Motion</dt><dd>Diane Lee</dd></div>
+          <div class="wide"><dt>Scope</dt><dd>Logo system, visual identity, modular illustration system, slide deck design, animations for screens, signage, maps, merchandise</dd></div>
+        </dl>
+      </header>
+      <div class="pj-body rf">
+        <figure class="pj-f"><video src="assets/revfest/welcome.mp4" poster="assets/revfest/welcome-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Animated Welcome to RevFest 2026 opening screen"></video></figure>
+        <section class="rf-band rf-intro" style="background-image:url(assets/revfest/intro-bg.jpg)"><div class="rf-in">
+          <h2>An immersive festival identity system designed for Go Nimbly.</h2>
+          <p>RevFest brings together revenue leaders, operators, founders and major voices in tech inside Elsewhere, a Bushwick nightclub, shaped by live music, community, flash tattoos and festival energy.</p>
+        </div></section>
+        <figure class="pj-f"><video src="assets/revfest/deck.mp4" poster="assets/revfest/deck-poster.jpg" width="1536" height="1080" muted loop playsinline preload="none" aria-label="Wall of animated RevFest keynote slides with stats, charts and floral frames"></video></figure>
+        <figure class="pj-f"><video src="assets/revfest/loop.mp4" poster="assets/revfest/loop-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Transition loop: a rabbit runs past a floating floral pedestal"></video></figure>
+        <section class="rf-band rf-modular" style="background-image:url(assets/revfest/modular-bg.jpg)"><div class="rf-in">
+          <h2>Modular by design</h2>
+          <p>The floral elements are built as modular compositions that scale in both density and complexity to suit each use case. Floating pedestals act as movable building blocks that can shift, layer and interact within the layout.</p>
+        </div></section>
+        <figure class="pj-f"><img src="assets/revfest/lanyards.jpg" alt="RevFest 2026 name badge and lanyard, with a QR code and a running rabbit on the back" width="2000" height="1780" loading="lazy"></figure>
+        <figure class="pj-f"><img src="assets/revfest/map.jpg" alt="RevFest venue map across three floors of Elsewhere, shown on a tablet" width="2000" height="1739" loading="lazy"></figure>
+        <figure class="pj-f"><img src="assets/revfest/activations.jpg" alt="Activation signs: Beauty Bar with Women in Revenue, a nue way to connect, Color Analysis with Clay, the Puppy Lounge with Gong, Snake Portraits with Qobra, Accord Cafe" width="2000" height="2070" loading="lazy"></figure>
+        <figure class="pj-f"><video src="assets/revfest/pedestals.mp4" poster="assets/revfest/pedestals-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Main transition: a rabbit leaps between two floral pedestals"></video></figure>
+        <div class="pj-row rf-end">
+          <figure class="pj-f" style="flex-grow:.75"><video src="assets/revfest/sizzle.mp4" poster="assets/revfest/sizzle-poster.jpg" width="1080" height="1440" muted loop playsinline preload="none" aria-label="RevFest 2026 event footage: the stage, screens and signage in use at Elsewhere"></video></figure>
+          <figure class="pj-f" style="flex-grow:.864"><video src="assets/revfest/thankyou.mp4" poster="assets/revfest/thankyou-poster.jpg" width="1080" height="1250" muted loop playsinline preload="none" aria-label="Thank-you screens for the sponsors and Go Nimbly"></video></figure>
+        </div>
+      </div>
+      <div class="more pj-foot"><a class="link" href="https://www.behance.net/gallery/254628709/RevFest-2026-Brand-Identity" target="_blank" rel="noopener" data-scramble>View on Behance</a><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
+    </div>
+  </article>
+</div>
+<div id="smview" class="pjview" hidden>
+  <article id="seoul-metroline-page" class="pj" data-label="Seoul <em>Metroline</em>">
+    <div class="wrap">
+      <a class="pj-back" href="#designed-by-us">Designed by Us</a>
+      <header class="pj-head">
+        <h1>Seoul <em>Metroline</em></h1>
+        <p class="pj-lede">This series reinterprets Seoul’s metro map as an abstract design system. Lines, nodes, and intersections are isolated from their informational role and recomposed as spatial elements.</p>
+        <dl class="pj-meta">
+          <div><dt>Project</dt><dd>Poster series, nine posters</dd></div>
+          <div><dt>City</dt><dd>Seoul, South Korea</dd></div>
+          <div><dt>Scope</dt><dd>Poster system, typography, cartographic abstraction, motion</dd></div>
+          <div><dt>Studio</dt><dd>UNLESS</dd></div>
+        </dl>
+      </header>
+      <div class="pj-body sm">
+        <figure class="pj-f sm-stack" role="img" aria-label="The nine Seoul Metroline posters landing in line order, Line 1 to Line 9, each briefly showing its metro line before it fades"><span class="sm-s" style="left:14%;top:26%"><img src="assets/seoul/p-time-repeats.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-time-repeats.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:21%;top:10%"><img src="assets/seoul/p-circular-logic.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-circular-logic.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:28%;top:30%"><img src="assets/seoul/p-symmetry-is-control.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-symmetry-is-control.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:35%;top:12%"><img src="assets/seoul/p-fluid-motion.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-fluid-motion.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:42%;top:24%"><img src="assets/seoul/p-parallel-lives.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-parallel-lives.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:49%;top:14%"><img src="assets/seoul/p-in-circulation.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-in-circulation.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:56%;top:28%"><img src="assets/seoul/p-oblique-system.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-oblique-system.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:63%;top:10%"><img src="assets/seoul/p-inheritance.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-inheritance.png" alt="" width="793" height="1224" decoding="async"></span><span class="sm-s" style="left:70%;top:22%"><img src="assets/seoul/p-express.jpg" alt="" width="793" height="1224" decoding="async"><img class="sm-sl" src="assets/seoul/line-express.png" alt="" width="793" height="1224" decoding="async"></span></figure>
+        <section class="sm-band"><p class="sm-big">The project examines how infrastructural logic can operate as a <em>visual language.</em></p></section>
+        <figure class="pj-f sm-trim"><video src="assets/seoul/process.mp4" poster="assets/seoul/process-poster.jpg" width="1354" height="852" muted loop playsinline controls preload="none" aria-label="Process film: the Seoul metro map is stripped down to isolated lines and nodes, which become the poster compositions"></video><figcaption class="sm-cap">From map to poster: the process, with sound.</figcaption></figure>
+        <div class="sm-grid">
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-time-repeats.jpg" alt="Grey poster with Seoul street photographs, a red dot and the lines The axis of continuity, Progress is a beautiful stalemate and Time repeats until it forgets why" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-time-repeats.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 1</span>Time Repeats Until It Forgets Why</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-circular-logic.jpg" alt="Black poster with Circular Logic in tall green gradient letters over a circle holding an ink painting of a plum branch, and Infinite motion mistaken for purpose" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-circular-logic.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 2</span>Circular Logic</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-symmetry-is-control.jpg" alt="Pale grey poster: a target ring with a red dot, the words Symmetry Is Control, and 95 Minutes set in a pixel stencil face across a dark band" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-symmetry-is-control.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 3</span>Symmetry Is Control</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-fluid-motion.jpg" alt="Split black and white poster: Fluid Motion across the top, a burst of fine lines meeting at a mirrored centre, and the line The curve is an apology for ambition" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-fluid-motion.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 4</span>Fluid Motion</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-parallel-lives.jpg" alt="Brown night sky over dark tower blocks, with Thousands of trajectories, none colliding set vertically and Closeness without connection beside it" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-parallel-lives.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 5</span>Parallel Lives</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-in-circulation.jpg" alt="White and grey poster with an orange tower rising into a radiating ring, Subterranean harmony and In circulation in black and orange type" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-in-circulation.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 6</span>In Circulation</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-oblique-system.jpg" alt="Black poster of rotated, motion-blurred type: Oblique System, Chaos follows, Form of alignment and To see, with red bars and fine red lines" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-oblique-system.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 7</span>Oblique System</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-inheritance.jpg" alt="Black poster with orange wireframe lines converging on an eye, repeating text The future built on the bones of efficiency, and Inheritance in large orange letters" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-inheritance.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 8</span>Inheritance</figcaption></figure>
+          <figure class="sm-p" tabindex="0"><span class="sm-pi"><img src="assets/seoul/p-express.jpg" alt="Grid of repeated Acceleration is the last form of belief over cream, a red sun and Express in distressed red type, with Speed is how the city avoids reflection" width="793" height="1224" loading="lazy"><img class="sm-line" src="assets/seoul/line-express.png" alt="" aria-hidden="true" width="793" height="1224" loading="lazy"></span><figcaption><span class="sm-ln">Line 9</span>Express</figcaption></figure>
+        </div>
+        <figure class="pj-f sm-trim"><video src="assets/seoul/framed.mp4" poster="assets/seoul/framed-poster.jpg" width="1320" height="862" muted loop playsinline preload="none" aria-label="Seoul Metroline posters cycling on two steel poster stands against a concrete wall"></video></figure>
+        <div class="sm-street">
+          <figure class="pj-f"><img src="assets/seoul/street-fluid-motion.jpg" alt="Fluid Motion poster lying on asphalt beside a yellow road line and a manhole cover" width="1800" height="1213" loading="lazy"></figure>
+          <figure class="pj-f"><img src="assets/seoul/street-inheritance.jpg" alt="Inheritance poster lying on a dark steel tread plate" width="1800" height="1173" loading="lazy"></figure>
+          <figure class="pj-f"><img src="assets/seoul/street-express.jpg" alt="Express poster lying on a grey steel tread plate floor" width="1800" height="1201" loading="lazy"></figure>
+          <figure class="pj-f"><img src="assets/seoul/street-circular-logic.jpg" alt="Circular Logic poster lying on asphalt across white road markings" width="1800" height="1327" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="more pj-foot"><a class="link" href="https://www.behance.net/gallery/242792975/Seoul-Metroline-Poster-System-Cartographic-Abstraction" target="_blank" rel="noopener" data-scramble>View on Behance</a><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
+    </div>
+  </article>
+</div>
+<div id="gcview" class="pjview" hidden>
+  <article id="georgian-culture-days-page" class="pj" data-label="Georgian <em>Culture Days</em>">
+    <div class="wrap">
+      <a class="pj-back" href="#designed-by-us">Designed by Us</a>
+      <header class="pj-head">
+        <h1>Georgian <em>Culture Days</em></h1>
+        <p class="pj-lede">The visual identity for Sufra Festival: Georgian Culture Days in Tallinn, Estonia celebrates the warmth, vibrancy, and richness of Georgian culture through a bold and contemporary graphic&nbsp;language.</p>
+        <dl class="pj-meta">
+          <div><dt>Client</dt><dd>Sufra Festival</dd></div>
+          <div><dt>Where</dt><dd>Kultuurikatel, Tallinn, Estonia</dd></div>
+          <div><dt>Dates</dt><dd>16 to 17 May 2026</dd></div>
+          <div><dt>Studio</dt><dd>UNLESS</dd></div>
+          <div class="wide"><dt>Scope</dt><dd>Visual identity, typography, illustration, collage system, posters, social, motion, merchandise</dd></div>
+        </dl>
+      </header>
+      <div class="pj-body gc">
+        <figure class="pj-f"><video src="assets/gcd/wordmark.mp4" poster="assets/gcd/wordmark-poster.jpg" width="1000" height="800" muted loop playsinline preload="metadata" aria-label="Animated Georgian Culture Days wordmark with the qvevri photo, grapes, the eye and brush arches"></video></figure>
+        <section class="gc-fun">
+          <div class="pj-row">
+          <figure class="pj-f" style="flex-grow:1"><video src="assets/gcd/stand.mp4" poster="assets/gcd/stand-poster.jpg" width="1000" height="800" muted loop playsinline preload="none" aria-label="Animated festival poster on a steel stand, its collage pieces shifting"></video></figure>
+          <figure class="pj-f" style="flex-grow:1"><video src="assets/gcd/words.mp4" poster="assets/gcd/words-poster.jpg" width="1000" height="800" muted loop playsinline preload="none" aria-label="Animated statement set in Cakra Normal with a khinkali illustration"></video></figure>
+        </div>
+          <img class="gc-fl" src="assets/gcd/el/grapes.webp" alt="" aria-hidden="true" style="right:1.2%;top:-5%;width:clamp(70px,8vw,120px);animation-duration:9s;animation-delay:0s">
+          <img class="gc-fl" src="assets/gcd/el/arch-red.webp" alt="" aria-hidden="true" style="left:44%;top:-6%;width:clamp(60px,7vw,105px);animation-duration:11s;animation-delay:-3s">
+          <img class="gc-fl" src="assets/gcd/el/khinkali-1.webp" alt="" aria-hidden="true" style="left:1.2%;top:-5%;width:clamp(50px,5vw,80px);animation-duration:8s;animation-delay:-1s">
+          <img class="gc-fl" src="assets/gcd/el/eye.webp" alt="" aria-hidden="true" style="right:1.2%;top:64%;width:clamp(90px,11vw,170px);animation-duration:12s;animation-delay:-5s">
+          <img class="gc-fl gc-fl-x" src="assets/gcd/el/dots.webp" alt="" aria-hidden="true" style="left:48.6%;top:40%;width:clamp(28px,3vw,46px);animation-duration:7s;animation-delay:-2s">
+          <img class="gc-fl" src="assets/gcd/el/khinkali-2.webp" alt="" aria-hidden="true" style="left:1.2%;top:68%;width:clamp(50px,5vw,82px);animation-duration:10s;animation-delay:-4s">
+          <img class="gc-fl" src="assets/gcd/el/y-yellow.webp" alt="" aria-hidden="true" style="left:46.5%;top:80%;width:clamp(60px,6vw,96px);animation-duration:13s;animation-delay:-6s">
+          <img class="gc-fl gc-fl-x" src="assets/gcd/el/arch-blue.webp" alt="" aria-hidden="true" style="right:22%;top:88%;width:clamp(60px,6vw,100px);animation-duration:9.5s;animation-delay:-2.5s">
+          <img class="gc-fl gc-fl-x" src="assets/gcd/el/specks.webp" alt="" aria-hidden="true" style="left:22%;top:90%;width:clamp(36px,3.4vw,56px);animation-duration:8.5s;animation-delay:-7s">
+        </section>
+        <div class="gc-lan"><figure class="pj-f"><img src="assets/gcd/mk-flatlay.jpg" alt="A clear zip bag of Georgian Culture Days stickers beside the printed portrait and square posters on a deep green table" width="3400" height="2291" loading="lazy"></figure><img class="gc-lanyard" src="assets/gcd/lanyard.webp" alt="Black Georgian Culture Days crew badge on a lanyard, its cord looped on the table and the badge dropped across the photos below" width="2800" height="1820" loading="lazy"></div>
+        <div class="pj-row">
+          <figure class="pj-f" style="flex-grow:1"><img src="assets/gcd/world-billboard.jpg" alt="Georgian Culture Days billboard above the Viru Keskus entrance in Tallinn" width="1360" height="1700" loading="lazy"><figcaption>Viru Keskus, Tallinn</figcaption></figure>
+          <figure class="pj-f" style="flex-grow:1"><img src="assets/gcd/world-tee.jpg" alt="Black festival T-shirt printed with the Georgian Culture Days collage" width="1360" height="1700" loading="lazy"><figcaption>Festival tee</figcaption></figure>
+        </div>
+        <div class="gd" id="gcDay">
+          <div class="gd-stage">
+            <figure class="gd-card"><img src="assets/gcd/day/day-1-singers.jpg" alt="Four singers in black chokha performing Georgian polyphony under a Georgian flag on a stone wall" width="1000" height="1500" loading="lazy" decoding="async"></figure>
+            <figure class="gd-card"><img src="assets/gcd/day/day-2-hall.jpg" alt="The Kultuurikatel hall from above: a giant Georgian flag draped over the crowd, stalls and a polyphony choir" width="1000" height="1500" loading="lazy" decoding="async"></figure>
+            <figure class="gd-card"><img src="assets/gcd/day/day-3-dance.jpg" alt="Dancers in traditional Georgian dress performing under the draped flag while guests film on their phones" width="1000" height="1500" loading="lazy" decoding="async"></figure>
+            <figure class="gd-card"><img src="assets/gcd/day/day-4-khinkali.jpg" alt="A chef in an embroidered Georgian cap holding a steaming tray of khinkali" width="1000" height="1500" loading="lazy" decoding="async"></figure>
+            <figure class="gd-card"><img src="assets/gcd/day/day-5-crew.jpg" alt="Two crew members raising bottles of Georgian wine at the wine stall, wearing the crew badges" width="1000" height="1500" loading="lazy" decoding="async"></figure>
+            <p class="gd-cap"><span>On the day</span><br><span>Sufra Festival</span><br><span>Kultuurikatel, Tallinn</span><br><span>16 to 17 May 2026</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="more pj-foot"><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
+    </div>
+  </article>
+</div>
+<div id="ssview" class="pjview" hidden>
+  <article id="sou-studios-page" class="pj ss" data-label="Sou <em>Studios</em>">
+    <div class="wrap">
+      <a class="pj-back" href="#designed-by-us">Designed by Us</a>
+      <header class="pj-head">
+        <h1>Sou <em>Studios</em></h1>
+        <p class="pj-lede">Sou Studios is a documentary production studio in Los Angeles focused on people, memory and collaboration, making socially driven films rooted in community and shared authorship. We built its identity around a single image: a circle of people holding&nbsp;hands.</p>
+        <dl class="pj-meta">
+          <div><dt>Client</dt><dd>Sou Studios, Los Angeles</dd></div>
+          <div><dt>Animation</dt><dd>Hand-drawn, frame by frame, 24&nbsp;fps</dd></div>
+          <div class="wide"><dt>Scope</dt><dd>Logo system, emblems, hand-drawn logo animation, business cards and stationery</dd></div>
+        </dl>
+      </header>
+      <div class="pj-body ss-body">
+        <figure class="pj-f ss-hero"><video src="assets/sou/hero.mp4" poster="assets/sou/hero-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="The Sou Studios logo animation in orange over a foggy landscape: a hand-drawn circle of people holding hands turns into a sun, and the sun settles into the Sou Studios wordmark"></video></figure>
+
+        <section class="ss-draw" id="ssDraw" aria-label="The logo animation, drawing by drawing">
+          <div class="ss-stage">
+            <div class="ss-copy">
+              <h2 class="ss-k">Drawn by hand, frame by&nbsp;frame</h2>
+              <ol class="ss-beats">
+                <li class="on">A circle of people, holding&nbsp;hands.</li>
+                <li>The circle turns and becomes a&nbsp;sun.</li>
+                <li>The sun settles into the&nbsp;name.</li>
+              </ol>
+              <p class="ss-count"><span class="ss-n" id="ssN">041</span><span class="ss-of">&nbsp;/ 392</span><span class="ss-fps">24 fps</span></p>
+              <p class="ss-hint">Scroll to turn the drawings</p>
+            </div>
+            <div class="ss-paper"><canvas id="ssCanvas" width="960" height="960" role="img" aria-label="Frames of the Sou Studios logo animation, turned by scrolling"></canvas></div>
+          </div>
+        </section>
+
+        <section class="ss-strip" aria-label="Twelve consecutive drawings from the circle turning into the sun">
+          <p class="ss-label">One turn, drawing by drawing. Frames 133 to&nbsp;185.</p>
+          <div class="ss-frames"><figure><img src="assets/sou/f00.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>133</figcaption></figure><figure><img src="assets/sou/f01.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>142</figcaption></figure><figure><img src="assets/sou/f02.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>148</figcaption></figure><figure><img src="assets/sou/f03.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>152</figcaption></figure><figure><img src="assets/sou/f04.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>156</figcaption></figure><figure><img src="assets/sou/f05.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>161</figcaption></figure><figure><img src="assets/sou/f06.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>166</figcaption></figure><figure><img src="assets/sou/f07.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>171</figcaption></figure><figure><img src="assets/sou/f08.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>175</figcaption></figure><figure><img src="assets/sou/f09.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>179</figcaption></figure><figure><img src="assets/sou/f10.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>182</figcaption></figure><figure><img src="assets/sou/f11.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>185</figcaption></figure></div>
+        </section>
+
+        <section class="ss-system" id="ssSys" aria-labelledby="ssSysT">
+          <div class="ss-sys-stage">
+            <div class="ss-sys-head"><h2 id="ssSysT" class="ss-k">The logo system</h2><p>A flexible system with a human touch and a textured feel, built to evolve and to carry soul, togetherness and&nbsp;growth.</p></div>
+            <div class="ss-sys-view"><div class="ss-spread" id="ssSpread" aria-hidden="true"><figure class="ss-sp" style="--w:21vw;--mw:54vw;--y:-9%;--r:-2.5deg"><img src="assets/sou/lk-horizontal.png" alt="" width="1247" height="194" loading="lazy"></figure><figure class="ss-sp" style="--w:13.5vw;--mw:25vw;--y:4%;--r:1.5deg"><img src="assets/sou/lk-vertical.png" alt="" width="1202" height="1817" loading="lazy"></figure><figure class="ss-sp" style="--w:16.5vw;--mw:36vw;--y:-14%;--r:-1deg"><img src="assets/sou/lk-emblem.png" alt="" width="913" height="688" loading="lazy"></figure><figure class="ss-sp" style="--w:12.5vw;--mw:28vw;--y:15%;--r:2.5deg"><img src="assets/sou/lk-stacked.png" alt="" width="885" height="662" loading="lazy"></figure><figure class="ss-sp" style="--w:19vw;--mw:46vw;--y:-3%;--r:-1.8deg"><img src="assets/sou/lk-badge.png" alt="" width="1100" height="562" loading="lazy"></figure></div><canvas id="ssSysCanvas" width="1200" height="1120" role="img" aria-label="The Sou Studios logo shapeshifting through its lockups: horizontal wordmark, stacked wordmark, vertical badge lockup, horizontal badge lockup, primary emblem logo, and the full system"></canvas></div>
+            <div class="ss-rail" aria-hidden="true"><span class="ss-pin"></span><ol class="ss-track" id="ssTrack"><li class="ss-stop on"><span class="ss-dot"></span><span class="ss-name">Horizontal wordmark</span></li><li class="ss-stop"><span class="ss-dot"></span><span class="ss-name">Stacked wordmark</span></li><li class="ss-stop"><span class="ss-dot"></span><span class="ss-name">Vertical badge lockup</span></li><li class="ss-stop"><span class="ss-dot"></span><span class="ss-name">Horizontal badge lockup</span></li><li class="ss-stop"><span class="ss-dot"></span><span class="ss-name">Primary emblem logo</span></li><li class="ss-stop"><span class="ss-dot"></span><span class="ss-name">The full system</span></li></ol></div>
+            <ul class="sr"><li>Horizontal wordmark</li><li>Stacked wordmark</li><li>Vertical badge lockup</li><li>Horizontal badge lockup</li><li>Primary emblem logo</li><li>The full system</li></ul>
+          </div>
+        </section>
+
+        <div class="pj-row ss-use">
+          <figure class="pj-f" style="flex-grow:1"><img src="assets/sou/envelope.jpg" alt="Sou Studios business cards on cream stock, printed in orange and ink, resting on a handmade orange envelope" width="1799" height="2250" loading="lazy"></figure>
+          <figure class="pj-f" style="flex-grow:1"><img src="assets/sou/cards.jpg" alt="Black Sou Studios business cards with a blind-embossed logo, front and back, on Sou orange" width="1800" height="2250" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="more pj-foot"><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
+    </div>
+  </article>
+</div>
+<div id="aboutview" hidden>
+  <section id="studio-about" class="aboutpage" data-label="About">
+    <div class="wrap">
+      <h1 class="atitle">Two sisters, <em>no fixed address.</em></h1>
+      <figure class="about-reel"><video id="aboutReel" src="assets/about-reel.mp4" poster="assets/about-reel-poster.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="UNLESS in motion: the bug monogram opens into the SZ heart, the heart fills with flashes of this year's work, then the full UNLESZ wordmark unfolds from it"></video></figure>
+      <div class="about"><div>
+        <p>UNLESS is a global, nomadic design and production studio founded by two sisters whose backgrounds in film, design and architecture are united by a commitment to conceptual rigor.</p>
+        <p>The same people who pitch the idea direct it, shoot it, edit it and design around it.</p>
+      </div></div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<div class="now" id="now" aria-hidden="true">Studio</div>
+<div class="follow" id="follow" aria-hidden="true"><img id="fimg-a" alt=""><img id="fimg-b" alt=""><span id="fsub"></span><b id="ftitle"></b></div>
+
+<footer>
+  <div class="endmark"><div class="logo-wrap"><div class="rise" aria-hidden="true"><img src="assets/bugs/bug-31.png" alt=""></div><video id="endlogo" src="assets/unless-logo.mp4" poster="assets/unless-logo-poster.jpg" width="1440" height="400" autoplay muted loop playsinline preload="auto" aria-label="UNLESS"></video></div></div>
+  <div class="wrap small"><span>© 2026 UNLESS LLC</span><span>Film, Design, Creative Direction</span></div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"UNLESS Studio",
+  "url":"https://unless.studio",
+  "email":"hello@unless.studio",
+  "description":"Film and design studio making music videos, fashion campaigns, artist portraits, branding and creative direction for musicians, fashion and culture.",
+  "sameAs":["https://www.youtube.com/@UNLESSSTUDIO","https://www.instagram.com/unless.studio","https://www.linkedin.com/company/unless-studio","https://www.facebook.com/unlessstudio","https://www.behance.net/unless-studio"],
+  "knowsAbout":["Music videos","Fashion films","Artist portraits","Brand identity","Album artwork","Poster design","Creative direction","Color grading"]
+}
+</script>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function textNodes(el){
+    var out=[], w=document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    while(w.nextNode()){ if(w.currentNode.nodeValue.trim()) out.push(w.currentNode); }
+    return out;
+  }
+  function mix(str){
+    var a = str.split('');
+    for(var i=a.length-1;i>0;i--){ var j=(Math.random()*(i+1))|0, t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a.join('');
+  }
+  // Letters of each word trade places, then slide back into order from left to right
+  function rearrange(el){
+    if(reduce || el._busy) return;
+    el._busy = true;
+    var nodes = textNodes(el);
+    var orig = nodes.map(function(n){ return n.nodeValue; });
+    var dur = 620, start = performance.now(), last = 0;
+    function frame(now){
+      var p = Math.min(1,(now-start)/dur);
+      if(now-last > 65 || p===1){
+        last = now;
+        nodes.forEach(function(n,i){
+          n.nodeValue = orig[i].split(/(\s+|[,.'’()@]+)/).map(function(tok){
+            if(tok.length < 2 || /^[\s,.'’()@]+$/.test(tok)) return tok;
+            var keep = Math.floor(Math.pow(p,1.4) * tok.length * 1.05);
+            return tok.slice(0,keep) + mix(tok.slice(keep));
+          }).join('');
+        });
+      }
+      if(p<1) requestAnimationFrame(frame);
+      else { nodes.forEach(function(n,i){ n.nodeValue = orig[i]; }); el._busy=false; }
+    }
+    requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('[data-scramble]').forEach(function(el){
+    var host = el.closest('a, .poster, .vrow') || el;
+    host.addEventListener('mouseenter', function(){ rearrange(el); });
+    host.addEventListener('focus', function(){ rearrange(el); }, true);
+  });
+
+  // Every word of the opening sentence answers the cursor
+  var lead = document.getElementById('lead');
+  textNodes(lead).forEach(function(n){
+    var frag = document.createDocumentFragment();
+    n.nodeValue.split(/(\s+)/).forEach(function(part){
+      if(!part) return;
+      if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(part)); return; }
+      var w = document.createElement('span'); w.className='w'; w.textContent = part; frag.appendChild(w);
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+  lead.querySelectorAll('em .w').forEach(function(w){ w.addEventListener('mouseenter', function(){ rearrange(w); }); });
+
+  // Service words orbit their discipline on a loose, irregular ellipse; overlaps are pushed outward until clear
+  var trio = document.querySelector('.trio');
+  function ring(){
+    var flat = window.matchMedia && matchMedia('(hover: none)').matches;
+    var wr = trio.parentElement.getBoundingClientRect();
+    var minX = wr.left + 16, maxX = wr.right - 16;
+    trio.querySelectorAll('.dis').forEach(function(d){
+      var lis = [].slice.call(d.querySelectorAll('li')), n = lis.length;
+      if(flat){ lis.forEach(function(li){ li.style.left=''; li.style.top=''; }); return; }
+      var dr = d.getBoundingClientRect(), h = d.querySelector('h2');
+      var cx = dr.width/2, cy = dr.height/2;
+      var hw = h.offsetWidth*1.05/2, hh = h.offsetHeight*1.05/2;
+      var rx = hw + 56, ry = hh + 40;
+      var it = lis.map(function(li, i){
+        return { li:li, w:li.offsetWidth, h:li.offsetHeight,
+          th: -Math.PI/2 + (i + .5) * 2*Math.PI/n + (((i*7) % 5) - 2) * .05,
+          k: (i % 2 ? 1.3 : 1) + ((i*13) % 7) / 40 };
+      });
+      function pos(o){
+        var c = Math.cos(o.th), sn = Math.sin(o.th);
+        o.x = cx + rx*o.k*c - o.w*(.5 - .5*c);
+        o.y = cy + ry*o.k*sn - o.h*(.5 - .5*sn);
+        o.x = Math.max(minX - dr.left, Math.min(maxX - dr.left - o.w, o.x));
+      }
+      it.forEach(pos);
+      function hit(a, b){ return a.x < b.x + b.w + 12 && b.x < a.x + a.w + 12 && a.y < b.y + b.h + 6 && b.y < a.y + a.h + 6; }
+      var word = { x: cx - hw - 10, y: cy - hh - 8, w: hw*2 + 20, h: hh*2 + 16 };
+      for(var pass = 0; pass < 120; pass++){
+        var moved = false;
+        for(var i = 0; i < it.length; i++){
+          if(hit(it[i], word)){ it[i].k += .04; pos(it[i]); moved = true; }
+          for(var j = i + 1; j < it.length; j++){
+            if(hit(it[i], it[j])){ var o = it[j].k >= it[i].k ? it[j] : it[i]; o.k += .04; o.th += (o === it[j] ? .02 : -.02); pos(o); moved = true; }
+          }
+        }
+        if(!moved) break;
+      }
+      it.forEach(function(o, i){ o.li.style.left = o.x.toFixed(1)+'px'; o.li.style.top = o.y.toFixed(1)+'px'; o.li.style.setProperty('--i', i); });
+    });
+  }
+  ring();
+  window.addEventListener('resize', ring);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(ring);
+
+  // Services open on tap where there is no hover
+  document.querySelectorAll('.dis').forEach(function(d){
+    d.addEventListener('click', function(){ d.classList.toggle('open'); });
+  });
+
+  // Rotating pitches in the contact section: the box fits the longest line
+  var pitches = [].slice.call(document.querySelectorAll('.pitch li')), pi = 0;
+  var pbox = document.querySelector('.pitch');
+  function fitPitch(){ var m = 0; pitches.forEach(function(li){ m = Math.max(m, li.offsetHeight); }); if(m) pbox.style.height = m+'px'; }
+  fitPitch(); window.addEventListener('resize', fitPitch);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitPitch);
+  if(!reduce && pitches.length > 1){
+    setInterval(function(){
+      var cur = pitches[pi]; pi = (pi+1) % pitches.length; var nxt = pitches[pi];
+      cur.classList.remove('on'); cur.classList.add('out');
+      setTimeout(function(){ cur.classList.remove('out'); }, 760);
+      nxt.classList.add('on');
+    }, 3200);
+  }
+
+  // Two views: home and about (the about view carries contact)
+  var homeV = document.getElementById('homeview'), aboutV = document.getElementById('aboutview'), seriesV = document.getElementById('seriesview');
+  var projects = {'radio-paradis':[document.getElementById('rpview'),'Radio <em>Paradis</em>'], 'revfest':[document.getElementById('rfview'),'Rev<em>Fest</em>'], 'seoul-metroline':[document.getElementById('smview'),'Seoul <em>Metroline</em>'], 'georgian-culture-days':[document.getElementById('gcview'),'Georgian <em>Culture Days</em>'], 'sou-studios':[document.getElementById('ssview'),'Sou <em>Studios</em>']};
+  function route(){
+    var h = location.hash.replace('#','');
+    var about = h === 'about', series = h === 'series', proj = projects[h] || null;
+    homeV.hidden = about || series || !!proj; aboutV.hidden = !about; seriesV.hidden = !series;
+    Object.keys(projects).forEach(function(k){
+      var v = projects[k][0], on = (k === h); v.hidden = !on;
+      v.querySelectorAll('video').forEach(function(el){ if(on && !reduce){ el.preload='auto'; var p=el.play(); if(p&&p.catch)p.catch(function(){}); } else { el.pause(); } });
+    });
+    document.documentElement.classList.toggle('is-series', series);
+    document.documentElement.classList.toggle('is-proj', !!proj); document.documentElement.classList.toggle('is-ss', h === 'sou-studios'); if(h === 'sou-studios' && window.ssStart) window.ssStart();
+    if(proj){ window.scrollTo(0,0); setNow(proj[1]); return; }
+    var ar = document.getElementById('aboutReel');
+    if(ar){ if(about && !reduce){ try{ ar.currentTime = 0; }catch(e){} var pp = ar.play(); if(pp && pp.catch) pp.catch(function(){}); } else { ar.pause(); } }
+    if(about){ window.scrollTo(0,0); setNow('About'); return; }
+    if(series){ window.scrollTo(0,0); setNow('An Hour Is a Room'); requestAnimationFrame(fitIntro); return; }
+    ring(); fitPitch();
+    var t = h && document.getElementById(h);
+    if(t) requestAnimationFrame(function(){ t.scrollIntoView(); });
+  }
+  window.addEventListener('hashchange', route);
+
+  // Cover videos stay still for viewers who prefer less motion
+  if(reduce){ document.querySelectorAll('.cover-vid').forEach(function(v){ v.removeAttribute('autoplay'); try{ v.pause(); }catch(e){} }); }
+
+  // Closing logo: hold the first frame for viewers who prefer less motion
+  var endlogo = document.getElementById('endlogo');
+  if(reduce && endlogo){ endlogo.removeAttribute('autoplay'); try{ endlogo.pause(); }catch(e){} }
+
+  // Series page intro: same width and left edge as the nav, same height as the logo
+  function fitIntro(){
+    var intro = document.querySelector('.sp-intro'), logo = document.querySelector('.hiar-logo.big'), nav = document.querySelector('.mast nav ul');
+    if(!intro || !logo || !nav || intro.offsetParent === null) return;
+    if(window.innerWidth <= 900){ intro.style.removeProperty('--navw'); return; }
+    intro.style.setProperty('--navw', nav.getBoundingClientRect().width + 'px');
+    var h = logo.getBoundingClientRect().height, fs = 13;
+    intro.style.setProperty('--introfs', fs + 'px');
+    var ps = intro.querySelectorAll('p');
+    function natural(){ var t = 0; ps.forEach(function(p){ t += p.getBoundingClientRect().height; }); return t; }
+    while(natural() > h - 14 && fs > 10.5){ fs -= .25; intro.style.setProperty('--introfs', fs + 'px'); }
+  }
+  window.addEventListener('resize', fitIntro);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitIntro);
+
+  // Section indicator
+  var now = document.getElementById('now');
+  var current = '';
+  function setNow(label){
+    if(label===current) return; current = label;
+    now.innerHTML = label; rearrange(now);
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) setNow(e.target.dataset.label); });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('[data-label]').forEach(function(el){ io.observe(el); });
+  }
+  route(); ring(); fitPitch();
+
+
+
+  // Cursor-follow preview for video rows
+  var f = document.getElementById('follow'), ft = document.getElementById('ftitle'), fs = document.getElementById('fsub');
+  var mx=0,my=0,x=0,y=0,on=false, swapT=null, fa=document.getElementById('fimg-a'), fb=document.getElementById('fimg-b');
+  document.querySelectorAll('.vrow[data-imgs]').forEach(function(r){ r.dataset.imgs.split(',').forEach(function(u){ var im=new Image(); im.src=u; }); });
+  document.querySelectorAll('.vrow').forEach(function(r){
+    r.addEventListener('mouseenter', function(){
+      ft.textContent=r.dataset.prev; fs.textContent=r.dataset.sub;
+      var list = (r.dataset.imgs||'').split(',').filter(Boolean);
+      clearInterval(swapT); fa.classList.remove('show'); fb.classList.remove('show');
+      f.classList.toggle('has-img', list.length>0);
+      if(list.length){
+        var k=0, cur=fa, nxt=fb;
+        cur.src=list[0]; cur.classList.add('show');
+        if(list.length>1){
+          swapT=setInterval(function(){ k=(k+1)%list.length; nxt.src=list[k]; nxt.classList.add('show'); cur.classList.remove('show'); var t=cur; cur=nxt; nxt=t; }, 1400);
+        }
+      }
+      f.classList.add('on'); on=true;
+    });
+    r.addEventListener('mouseleave', function(){ f.classList.remove('on'); on=false; clearInterval(swapT); });
+  });
+  window.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; });
+  function loop(){
+    x += (mx-x)*0.14; y += (my-y)*0.14;
+    f.style.left = x+'px'; f.style.top = y+'px';
+    requestAnimationFrame(loop);
+  }
+  if(!reduce) loop(); else f.style.display='none';
+
+  // Drifting poster field
+  var posters = [].slice.call(document.querySelectorAll('.poster'));
+  function drift(){
+    if(window.innerWidth > 900){
+      var vh = window.innerHeight;
+      posters.forEach(function(p){
+        var r = p.getBoundingClientRect();
+        var d = (r.top + r.height/2 - vh/2) * parseFloat(p.dataset.speed||0);
+        p.style.transform = 'translateY('+d.toFixed(1)+'px)';
+      });
+    }
+  }
+  if(!reduce){ window.addEventListener('scroll', function(){ requestAnimationFrame(drift); }, {passive:true}); drift(); }
+
+  // Copy email
+  var mail = document.getElementById('mail');
+  mail.addEventListener('click', function(){
+    try{ navigator.clipboard.writeText('hello@unless.studio').catch(function(){}); }catch(e){}
+  });
+})();
+</script>
+
+
+<script>
+{
+  // Seoul Metroline: the nine posters land in line order, each flashing its metro line, hold, then clear and start again
+  const stack = document.querySelector('.sm-stack');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let held = false;
+  if (stack) stack.querySelectorAll('.sm-s').forEach(card => {
+    const l = card.querySelector('.sm-sl');
+    if (l) { const h = l.cloneNode(); h.className = 'sm-hl'; card.appendChild(h); }
+  });
+  if (stack && !still && stack.animate) {
+    const cards = [...stack.querySelectorAll('.sm-s')], n = cards.length, dur = 9000, anims = [];
+    cards.forEach((card, i) => {
+      const a = .03 + i * .045, b = a + .07, c = .74 + (n - 1 - i) * .018, d = c + .05;
+      anims.push(card.animate([
+        { offset: 0, opacity: 0, transform: 'translateY(14%) scale(.96)' },
+        { offset: a, opacity: 0, transform: 'translateY(14%) scale(.96)', easing: 'cubic-bezier(.2,.8,.2,1)' },
+        { offset: b, opacity: 1, transform: 'translateY(0) scale(1)' },
+        { offset: c, opacity: 1, transform: 'translateY(0) scale(1)', easing: 'cubic-bezier(.6,0,.8,.2)' },
+        { offset: d, opacity: 0, transform: 'translateY(-8%) scale(.98)' },
+        { offset: 1, opacity: 0, transform: 'translateY(-8%) scale(.98)' }
+      ], { duration: dur, iterations: Infinity }));
+      const l = card.querySelector('.sm-sl');
+      if (l) anims.push(l.animate([
+        { offset: 0, opacity: 0 }, { offset: b - .02, opacity: 0 }, { offset: b + .02, opacity: 1 },
+        { offset: b + .11, opacity: 1 }, { offset: b + .17, opacity: 0 }, { offset: 1, opacity: 0 }
+      ], { duration: dur, iterations: Infinity }));
+    });
+    let inView = false;
+    const stackSeen = new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; anims.forEach(an => inView && !held ? an.play() : an.pause()); }));
+    stack.addEventListener('mouseenter', () => { held = true; anims.forEach(an => an.pause()); });
+    stack.addEventListener('mouseleave', () => { held = false; if (inView) anims.forEach(an => an.play()); });
+    stackSeen.observe(stack);
+  }
+  // On touch screens there is no hover: each poster shows its line once as it scrolls into view
+  if (window.matchMedia('(hover: none)').matches && !still) {
+    const lineSeen = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const f = e.target; lineSeen.unobserve(f); f.classList.add('lit');
+      setTimeout(() => f.classList.remove('lit'), 1800);
+    }), { threshold: .6 });
+    document.querySelectorAll('.sm-p').forEach(f => lineSeen.observe(f));
+  }
+}
+</script>
+
+
+
+<script>
+{
+  // Georgian Culture Days, "on the day": the stage pins while the photos slide in from the right and stack
+  const sec = document.getElementById('gcDay');
+  if (sec) {
+    const stage = sec.querySelector('.gd-stage'), cards = [...sec.querySelectorAll('.gd-card')], n = cards.length;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rot = [-4, 3, -2, 4, -3], lift = [10, -14, 6, -8, 12];
+    let L = [];
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    function layout() {
+      const mast = document.querySelector('.mast'); document.documentElement.style.setProperty('--mh', (mast ? mast.offsetHeight : 72) + 'px');
+      const W = stage.clientWidth, H = stage.clientHeight;
+      let ch = Math.min(H * .74, W * .62 * 1.5), cw = ch * 2 / 3;
+      if (W < 700) { cw = Math.min(W * .56, H * .5); ch = cw * 1.5; }
+      const step = Math.min(cw * .74, (W * .92 - cw) / (n - 1)), x0 = (W - (cw + step * (n - 1))) / 2, y0 = (H - ch) / 2 - H * .03;
+      L = cards.map((c, i) => { c.style.width = cw + 'px'; c.style.height = ch + 'px'; c.style.zIndex = i + 1; return { x: x0 + step * i, y: y0 + lift[i], r: rot[i], from: W + 60 }; });
+      draw();
+    }
+    function draw() {
+      const r = sec.getBoundingClientRect(), span = sec.offsetHeight - stage.offsetHeight;
+      const p = still ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+      cards.forEach((c, i) => {
+        const t = ease(Math.min(1, Math.max(0, (p * 1.08 - i / n) * n))), d = L[i]; if (!d) return;
+        const x = d.from + (d.x - d.from) * t, rr = d.r + 9 * (1 - t);
+        c.style.transform = 'translate(' + x.toFixed(1) + 'px,' + d.y.toFixed(1) + 'px) rotate(' + rr.toFixed(2) + 'deg)';
+      });
+    }
+    let ticking = false;
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { draw(); ticking = false; }); } }, { passive: true });
+    const daySized = new ResizeObserver(layout); daySized.observe(stage);
+    window.addEventListener('hashchange', () => setTimeout(layout, 60));
+    layout();
+  }
+}
+</script>
+
+<script>
+{
+  // Opening reel: the studio line travels sideways; each discipline brings its own work and colour
+  const reel = document.getElementById('studio');
+  if (reel && reel.classList.contains('reel')) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) reel.classList.add('static');
+    else {
+      const stage = reel.querySelector('.reel-stage'), hint = reel.querySelector('.reel-hint');
+      const phrases = [...reel.querySelectorAll('.reel-p')];
+      const colors = { films: [15,15,16], identities: [47,180,207], campaigns: [248,242,218], universes: [112,124,226] };
+      const paper = [251,250,248], ink = [17,16,16], light = [244,242,238];
+      const slots = [[-.34,-.3,-6],[.0,-.36,3],[.34,-.29,-3],[-.22,.32,4],[.25,.33,-5]];
+      const groups = {}; reel.querySelectorAll('.reel-g').forEach(g => groups[g.dataset.g] = [...g.querySelectorAll('.reel-c')]);
+      const keyed = phrases.map((el, i) => ({ el, i, cards: groups[el.dataset.g] || [], col: colors[el.dataset.g] }));
+      let W = 0, H = 0, HOLD = 0, MOVE = 0, total = 0;
+      const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      function layout() {
+        const mast = document.querySelector('.mast'); document.documentElement.style.setProperty('--mh', (mast ? mast.offsetHeight : 72) + 'px');
+        W = stage.clientWidth; H = stage.clientHeight;
+        HOLD = H * .45; MOVE = H * .55;           // each phrase rests, then the next one slides in
+        total = phrases.length * HOLD + (phrases.length - 1) * MOVE;
+        reel.style.height = (stage.offsetHeight + total) + 'px';
+        const small = W < 700;
+        keyed.forEach(k => k.cards.forEach((c, i) => {
+          const r = (+c.getAttribute('width')) / (+c.getAttribute('height'));
+          const h = (small ? H * .19 : H * .3) * (r > 1.2 ? .82 : 1.12), w = h * r;
+          c.style.width = w + 'px';
+          const sl = slots[i]; c._x = W * (.5 + sl[0] * (small ? 1.25 : 1)) - w / 2; c._y = H * (.5 + sl[1] * (small ? 1.1 : 1)) - h / 2; c._r = sl[2]; c._k = 1 + ((i * 7) % 5) * .09;
+        }));
+        draw();
+      }
+      // scroll -> phrase position f (0..n-1), resting on whole numbers
+      function phase(sc) {
+        const step = HOLD + MOVE, n = Math.floor(sc / step), rem = sc - n * step;
+        if (n >= phrases.length - 1) return phrases.length - 1;
+        return rem <= HOLD ? n : n + (1 - Math.cos(Math.PI * (rem - HOLD) / MOVE)) / 2;
+      }
+      function render(sc) {
+        const f = phase(sc);
+        hint.style.opacity = sc < 40 ? 1 : 0;
+        let wsum = 0, acc = [0, 0, 0];
+        keyed.forEach(k => {
+          const d = k.i - f;                                  // >0 waiting on the right, <0 gone to the left
+          const vis = Math.abs(d) < 1.05;
+          k.el.style.visibility = vis ? 'visible' : 'hidden';
+          if (vis) { k.el.style.transform = 'translate(calc(-50% + ' + (d * W * 1.02).toFixed(1) + 'px),-50%)'; k.el.style.opacity = (1 - Math.min(1, Math.abs(d)) * .35).toFixed(3); }
+          if (!k.col) return;
+          const t = -d;                                       // -1 arriving, 0 resting, +1 leaving
+          const wv = Math.max(0, 1 - Math.abs(t));
+          if (wv > 0) { acc = acc.map((v, i) => v + k.col[i] * wv); wsum += wv; }
+          k.cards.forEach(c => {
+            const tt = Math.max(-1.4, Math.min(1.4, t * c._k));
+            const lift = Math.sign(tt) * ease(Math.min(1, Math.max(0, Math.abs(tt) * 1.3 - .3))) * H * 1.15;
+            c.style.transform = 'translate(' + (c._x - tt * W * .18).toFixed(1) + 'px,' + (c._y - lift).toFixed(1) + 'px) rotate(' + (c._r + tt * 10).toFixed(2) + 'deg)';
+            c.style.visibility = Math.abs(tt) > 1.3 ? 'hidden' : 'visible';
+          });
+        });
+        let bg = paper;
+        if (wsum > 0) { const m = acc.map(v => v / wsum); bg = mix(paper, m, Math.min(1, wsum)); }
+        const lum = (bg[0] * .299 + bg[1] * .587 + bg[2] * .114) / 255;
+        stage.style.background = 'rgb(' + bg.join(',') + ')';
+        stage.style.color = 'rgb(' + (lum < .55 ? light : ink).join(',') + ')';
+      }
+      // smoothed scroll: the reel eases toward where the page is, so wheel steps glide instead of jumping
+      let cur = 0, snap = true, running = false, last = 0;
+      const targetSc = () => Math.min(total, Math.max(0, -reel.getBoundingClientRect().top));
+      function step(t) {
+        const tg = targetSc(), dt = last ? Math.min(64, t - last) : 16.7; last = t;
+        cur += (tg - cur) * (1 - Math.pow(1 - .1, dt / 16.7));
+        if (Math.abs(tg - cur) < .3) cur = tg;
+        render(cur);
+        if (cur !== tg) requestAnimationFrame(step); else { running = false; last = 0; }
+      }
+      function draw() {
+        if (snap) { snap = false; cur = targetSc(); render(cur); return; }
+        if (!running) { running = true; requestAnimationFrame(step); }
+      }
+      window.addEventListener('scroll', draw, { passive: true });
+      const reelSized = new ResizeObserver(layout); reelSized.observe(stage);
+      window.addEventListener('hashchange', () => setTimeout(layout, 60));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+      layout();
+    }
+  }
+}
+</script>
+
+<script>
+/* Sou Studios: scroll turns the hand-drawn frames, one drawing at a time */
+(function(){
+  var sec = document.getElementById('ssDraw'), cv = document.getElementById('ssCanvas');
+  if (!sec || !cv) return;
+  var ctx = cv.getContext('2d'), num = document.getElementById('ssN'), beats = sec.querySelectorAll('.ss-beats li');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var meta = null, sheets = [], cur = 0, target = 0, running = false, last = -1, started = false;
+  var START = 40;  // the first frames are a single stroke; begin where the circle appears
+  function frameAt(sc){ return START + sc * (meta.n - 1 - START); }
+  function cellAt(f){ var d = meta.idx[Math.min(Math.max(0, f), meta.n - 1)], img = sheets[Math.floor(d / meta.per)], k = d % meta.per; return (img && img.complete && img.naturalWidth) ? [img, (k % meta.cols) * meta.cell, Math.floor(k / meta.cols) * meta.cell] : null; }
+  function paint(f){
+    if (!meta) return;
+    var f0 = Math.floor(f), fr = f - f0, A = cellAt(f0), B = fr > .02 ? cellAt(f0 + 1) : null, c = meta.cell;
+    if (!A) return;
+    ctx.globalAlpha = 1; ctx.drawImage(A[0], A[1], A[2], c, c, 0, 0, cv.width, cv.height);
+    if (B) { ctx.globalAlpha = fr; ctx.drawImage(B[0], B[1], B[2], c, c, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
+    num.textContent = String(f0 + 1).padStart(3, '0');
+    var b = f0 < 150 ? 0 : (f0 < 262 ? 1 : 2);
+    beats.forEach(function(li, i){ li.classList.toggle('on', i === b); });
+  }
+  function progress(){
+    var r = sec.getBoundingClientRect(), span = sec.offsetHeight - window.innerHeight;
+    return Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+  }
+  function step(){
+    target = progress();
+    cur += (target - cur) * (reduce ? 1 : .09);
+    if (Math.abs(target - cur) < .0002) cur = target;
+    var f = frameAt(cur), q = Math.round(f * 20); if (q !== last) { last = q; paint(f); }
+    if (cur !== target) requestAnimationFrame(step); else running = false;
+  }
+  function kick(){ if (!meta || sec.offsetParent === null) return; if (!running) { running = true; requestAnimationFrame(step); } }
+  window.ssStart = function(){
+    if (started) { last = -1; kick(); return; } started = true;
+    fetch('assets/sou/draw.json').then(function(r){ return r.json(); }).then(function(m){
+      meta = m;
+      for (var i = 0; i < m.sheets; i++) { var im = new Image(); im.decoding = 'async'; im.onload = function(){ last = -1; kick(); }; im.src = 'assets/sou/draw-' + i + '.webp'; sheets.push(im); }
+    }).catch(function(){});
+  };
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', function(){ last = -1; kick(); });
+  if (location.hash === '#sou-studios') window.ssStart();
+})();
+</script>
+
+<script>
+/* Sou Studios logo system: scroll scrubs the real shapeshifts (dissolving between drawings) while the named rail
+   slides under a fixed pointer; at the end the five lockups fly out into a loose row across the screen */
+(function(){
+  var sec = document.getElementById('ssSys'), cv = document.getElementById('ssSysCanvas'), track = document.getElementById('ssTrack'), spread = document.getElementById('ssSpread');
+  if (!sec || !cv || !track) return;
+  var ctx = cv.getContext('2d'), stops = track.querySelectorAll('.ss-stop'), sp = spread ? [].slice.call(spread.querySelectorAll('img')) : [];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOLD = [[0,24],[30,56],[62,90],[95,120],[127,152]], H = .32, LAST = 152;
+  var ease = function(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; };
+  var clamp = function(v){ return Math.min(1, Math.max(0, v)); };
+  // k runs 0..5: holds sit on each dot, shapeshifts sit between dots
+  function at(k){
+    var i = Math.min(5, Math.max(0, Math.round(k))), dk = k - i;
+    if (i === 5 || (i === 4 && dk > H)) { var u = clamp((k - 4 - H) / (1 - 2*H)); return { f: LAST, r: 4 + ease(u), s: i === 5 && dk >= -H ? 1 : ease(u) }; }
+    if (Math.abs(dk) <= H || (i === 0 && dk < 0)) {
+      var h = HOLD[i], t = i === 0 ? clamp(k / H) : clamp((dk + H) / (2*H));
+      return { f: h[0] + (h[1] - h[0]) * t, r: i, s: 0, m: 0 };
+    }
+    var a = dk > 0 ? i : i - 1, v = (k - a - H) / (1 - 2*H);
+    return { f: HOLD[a][1] + (HOLD[a+1][0] - HOLD[a][1]) * v, r: a + ease(v), s: 0, m: 1 };
+  }
+  var meta = null, sheets = [], cur = 0, running = false, lastKey = '', loading = false, offs = [];
+  function prog(){ var r = sec.getBoundingClientRect(), span = sec.offsetHeight - window.innerHeight; return clamp(-r.top / Math.max(1, span)); }
+  function gapPx(){ return stops[0].getBoundingClientRect().width || window.innerWidth * .28; }
+  function cell(f){
+    var d = meta.idx[Math.min(Math.max(0, f), meta.n - 1)], im = sheets[Math.floor(d / meta.per)], c = d % meta.per;
+    return (im && im.complete && im.naturalWidth) ? [im, (c % meta.cols) * meta.w, Math.floor(c / meta.cols) * meta.h] : null;
+  }
+  function paint(f, morph){
+    if (!meta) return;
+    if (morph) f = Math.round(f);
+    var f0 = Math.floor(f), fr = clamp((f - f0 - .3) / .4), A = cell(f0), B = fr > .02 ? cell(f0 + 1) : null;
+    if (!A) return;
+    var key = f0 + ':' + (B ? fr.toFixed(2) : 0); if (key === lastKey) return; lastKey = key;
+    ctx.globalAlpha = 1; ctx.drawImage(A[0], A[1], A[2], meta.w, meta.h, 0, 0, cv.width, cv.height);
+    if (B) { ctx.globalAlpha = fr; ctx.drawImage(B[0], B[1], B[2], meta.w, meta.h, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; }
+  }
+  // where each lockup sits in the row, measured from the centre of the view, so it can fly out from there
+  function measure(){
+    if (!spread) return;
+    var box = cv.getBoundingClientRect(), cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+    sp.forEach(function(img){ var t = img.style.transform; img.style.transform = 'none'; var r = img.getBoundingClientRect(); img.style.transform = t; offs.push(0); img._dx = r.left + r.width / 2 - cx; img._dy = r.top + r.height / 2 - cy; img._r = img.parentNode.style.getPropertyValue('--r') || '0deg'; });
+  }
+  function render(p){
+    var k = p * 5, st = at(k);
+    track.style.transform = 'translateX(' + (-st.r * gapPx()).toFixed(1) + 'px)';
+    var on = Math.round(st.r); stops.forEach(function(li, i){ li.classList.toggle('on', i === on); });
+    paint(st.f, st.m);
+    var s = st.s;
+    cv.style.opacity = (1 - clamp(s * 1.6)).toFixed(3);
+    sp.forEach(function(img, i){
+      var e = ease(clamp(s * 1.35 - i * .07)), rot = parseFloat(img._r) || 0;
+      img.style.opacity = clamp(e * 1.6).toFixed(3);
+      img.style.transform = 'translate(' + (-(img._dx || 0) * (1 - e)).toFixed(1) + 'px,' + (-(img._dy || 0) * (1 - e)).toFixed(1) + 'px) scale(' + (.35 + .65 * e).toFixed(3) + ') rotate(' + (rot * e).toFixed(2) + 'deg)';
+    });
+  }
+  function step(){ var t = prog(); cur += (t - cur) * (reduce ? 1 : .085); if (Math.abs(t - cur) < .0002) cur = t; render(cur); if (cur !== t) requestAnimationFrame(step); else running = false; }
+  function kick(){ if (sec.offsetParent === null) return; load(); if (!running) { running = true; requestAnimationFrame(step); } }
+  function relayout(){ lastKey = ''; measure(); kick(); }
+  function load(){
+    if (loading) return; loading = true;
+    sp.forEach(function(img){ img.loading = 'eager'; });
+    fetch('assets/sou/sys.json').then(function(r){ return r.json(); }).then(function(m){
+      meta = m;
+      for (var i = 0; i < m.sheets; i++) { var im = new Image(); im.decoding = 'async'; im.onload = function(){ lastKey = ''; kick(); }; im.src = 'assets/sou/sys-' + i + '.webp'; sheets.push(im); }
+    }).catch(function(){ loading = false; });
+    measure();
+  }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', relayout);
+  window.addEventListener('hashchange', function(){ setTimeout(relayout, 80); });
+  if (window.ResizeObserver) new ResizeObserver(relayout).observe(cv);
+  setTimeout(kick, 300);
+})();
+</script>
+
+<script>
+/* Radio Paradis: one textured line per block of text, one colour, drawn as a single sweeping gesture:
+   in from beyond the screen edge, generous loops, around the words without touching them, and away.
+   A smooth spline through a handful of points keeps it flowing; the texture comes from a rough-edge filter. */
+(function(){
+  var hosts = [].slice.call(document.querySelectorAll('.rp-scrib'));
+  if (!hosts.length) return;
+  var NS = 'http://www.w3.org/2000/svg', reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // centripetal Catmull-Rom: passes through every point, never kinks or overshoots into a knot
+  function spline(P, per){
+    var out = [], ext = [P[0]].concat(P, [P[P.length - 1]]);
+    function tj(ti, a, b){ return ti + Math.pow(Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-3, .5); }
+    for (var i = 1; i < ext.length - 2; i++) {
+      var p0 = ext[i-1], p1 = ext[i], p2 = ext[i+1], p3 = ext[i+2];
+      var t0 = 0, t1 = tj(t0, p0, p1), t2 = tj(t1, p1, p2), t3 = tj(t2, p2, p3);
+      var n = Math.max(6, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / per));
+      for (var k = (i === 1 ? 0 : 1); k <= n; k++) {
+        var t = t1 + (t2 - t1) * k / n, pt = [];
+        for (var d = 0; d < 2; d++) {
+          var A1 = (t1 - t) / (t1 - t0) * p0[d] + (t - t0) / (t1 - t0) * p1[d], A2 = (t2 - t) / (t2 - t1) * p1[d] + (t - t1) / (t2 - t1) * p2[d], A3 = (t3 - t) / (t3 - t2) * p2[d] + (t - t2) / (t3 - t2) * p3[d];
+          var B1 = (t2 - t) / (t2 - t0) * A1 + (t - t0) / (t2 - t0) * A2, B2 = (t3 - t) / (t3 - t1) * A2 + (t - t1) / (t3 - t1) * A3;
+          pt.push((t2 - t) / (t2 - t1) * B1 + (t - t1) / (t2 - t1) * B2);
+        }
+        out.push(pt);
+      }
+    }
+    return out;
+  }
+  function toPath(pts){ var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1); for (var i = 1; i < pts.length; i++) d += 'L' + pts[i][0].toFixed(1) + ' ' + pts[i][1].toFixed(1); return d; }
+  // gestures, written against the text box: [x along width, x margins, y along height, y margins]
+  // the ends ('in' / 'out') sit beyond the screen edge
+  var GESTURES = {
+    3: { in: [-1, 0, -1.7], out: [1, 1, 1.4], pts: [          // down from the top left, a loop beside the words, over the top, down the right, a loop under the corner, away right
+      [0,-1.7, 0,-1.4], [0,-.7, 0,-.6], [0,-.9, .55,0], [0,-1.8, 1,.3], [0,-3, .75,0], [0,-2.5, .22,0], [0,-1, .3,0],
+      [.12,0, 0,-1.1], [.5,0, 0,-1.4], [.9,0, 0,-1.15], [1,1.1, .3,0], [1,.9, 1,.7], [.88,0, 1,1.6], [.72,0, 1,1.15], [.8,0, 1,.65], [.97,0, 1,1.05], [1,1.6, 1,1.5] ] },
+    7: { in: [-1, 0, .04], out: [-1, 0, .98], block: true, pts: [   // a loose lasso: over the top, around, back up the left, then curling away down the left
+      [0,-1.3, 0,-1.5], [.45,0, 0,-1.35], [1,1, 0,-.6], [1,1.35, .55,0], [.85,0, 1,1.2], [.3,0, 1,1.3], [0,-1.1, .78,0], [0,-1.25, .2,0], [.12,0, 0,-.95],
+      [0,-1.2, 0,-.8], [0,-2, .35,0], [0,-1.8, 1,.8], [0,-1.2, 1,2] ] },
+    11: { in: [-1, 0, -1.8], out: [1, 1, -1.7], pts: [         // dives in from the top left, a big loop low on the left, glides under, rises up the right, loops once and flies off
+      [0,-1.5, 0,-1.2], [0,-1, .35,0], [0,-1.3, .85,0], [0,-2.2, 1,.5], [0,-3.2, .6,0], [0,-2.1, .28,0], [0,-1, 1,.6],
+      [.3,0, 1,1.4], [.75,0, 1,1.3], [1,1, 1,.4], [1,1.4, .35,0], [1,1, 0,-1.2], [1,.25, 0,-.75], [1,.9, 0,-.15], [1,1.8, 0,-.9] ] }
+  };
+  function build(h){
+    var svg = h._svg;
+    if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'rp-lines'); svg.setAttribute('aria-hidden', 'true'); h.appendChild(svg); h._svg = svg; }
+    var hb = h.getBoundingClientRect(), W = hb.width, H = hb.height; if (!W) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var seed = +h.dataset.seed || 3, G = GESTURES[seed] || GESTURES[3], small = window.innerWidth < 700;
+    var tEl = h.querySelector('.rp-scrib-t'), t = tEl.getBoundingClientRect();
+    var blk = (tEl.closest('section') || h).getBoundingClientRect(), bTop = blk.top - hb.top, bH = blk.height;
+    var tx = t.left - hb.left, ty = t.top - hb.top, tw = t.width, th = t.height;
+    var m = Math.min(90, Math.max(small ? 16 : 40, tw * .1)), mv = Math.min(70, Math.max(small ? 16 : 26, th * .22));
+    // lines enter and leave just past the edge of their black panel (the screen edge for full-width bands)
+    var left = G.block ? blk.left - hb.left - 40 : -hb.left - 40, right = window.innerWidth - hb.left + 40;
+    function P(n){ return [tx + n[0] * tw + n[1] * m, ty + n[2] * th + n[3] * mv]; }
+    function edge(e){ var x = e[0] < 0 ? left : right, y = G.block ? bTop + e[2] * bH : ty + (e[2] < 0 ? e[2] * mv : th + e[2] * mv); return [x, y]; }
+    var nodes = [edge(G.in)].concat(G.pts.map(P), [edge(G.out)]);
+    if (!G.block) { nodes[0][1] = ty + G.in[2] * mv; nodes[nodes.length - 1][1] = G.out[2] < 0 ? ty + G.out[2] * mv : ty + th + G.out[2] * mv; }
+    var pts = spline(nodes, 4);
+    svg.textContent = '';
+    var id = 'rpRough' + seed, defs = document.createElementNS(NS, 'defs');
+    defs.innerHTML = '<filter id="' + id + '" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="' + seed + '"/><feDisplacementMap in="SourceGraphic" scale="' + (small ? 1.5 : 2) + '" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    svg.appendChild(defs);
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', toPath(pts)); p.setAttribute('stroke', h.dataset.col || '#2FB4CF'); p.setAttribute('stroke-width', small ? 1.5 : 1.9);
+    p.setAttribute('filter', 'url(#' + id + ')');
+    svg.appendChild(p);
+    var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+    h._p = p; h._len = len; h._cur = h._cur || 0; h._drawn = -1;
+  }
+  function progress(h){ var r = h.getBoundingClientRect(), vh = window.innerHeight; return Math.min(1, Math.max(0, (vh - r.top) / (vh * .48 + r.height * .5))); }
+  var running = false;
+  function step(){
+    var again = false;
+    hosts.forEach(function(h){
+      if (!h._p || h.offsetParent === null) return;
+      var t = reduce ? 1 : progress(h); h._cur += (t - h._cur) * (reduce ? 1 : .08);
+      if (Math.abs(t - h._cur) < .0005) h._cur = t; else again = true;
+      if (Math.abs(h._cur - h._drawn) > .0005) { h._drawn = h._cur; h._p.style.strokeDashoffset = (h._len * (1 - h._cur)).toFixed(1); }
+    });
+    if (again) requestAnimationFrame(step); else running = false;
+  }
+  function kick(){ if (!running) { running = true; requestAnimationFrame(step); } }
+  function layout(){ hosts.forEach(function(h){ if (h.offsetParent !== null) build(h); }); kick(); }
+  window.addEventListener('scroll', kick, { passive: true });
+  var tmr; window.addEventListener('resize', function(){ clearTimeout(tmr); tmr = setTimeout(layout, 120); });
+  window.addEventListener('hashchange', function(){ setTimeout(layout, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  setTimeout(layout, 300);
+})();
+</script>
+</body></html>
