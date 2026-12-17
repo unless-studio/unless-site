@@ -261,21 +261,23 @@ section{padding-block:120px 0}
 .follow.has-img #fsub,.follow.has-img b{z-index:2}
 
 /* Design: drifting poster field */
-.field{position:relative;height:1180px}
-.poster{position:absolute;display:block;text-decoration:none;width:clamp(180px,22vw,300px);will-change:transform}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 32px;margin-bottom:clamp(40px,6vw,96px)}
+.dhead h2{font-size:clamp(52px,10vw,168px);white-space:nowrap}
+.dhead p{font-size:clamp(15px,1.3vw,18px);padding-bottom:.6em}
+/* Design portfolio: two large staggered columns, the right one set lower */
+.field{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,7vw,140px);row-gap:clamp(64px,9vw,160px);padding-bottom:clamp(120px,16vw,280px)}
+.poster{position:relative;display:block;text-decoration:none;width:100%;will-change:transform}
+.poster:nth-child(even){top:clamp(120px,16vw,280px)}
 .poster .art{aspect-ratio:4/5;background:var(--ink);color:var(--paper);display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:500;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
-.poster h3{margin:12px 0 0;font-family:var(--title);font-weight:400;font-size:30px;line-height:1}
-.poster p{margin:2px 0 0;font-size:14px;font-weight:500}
+.poster h3{margin:22px 0 0;font-family:var(--title);font-weight:400;font-size:clamp(36px,4.2vw,68px);line-height:1}
+.poster p{margin:8px 0 0;font-size:16px;font-weight:500}
 .poster .art.has-img{padding:0;overflow:hidden}
 .poster .art.has-img img,.poster .art.has-img video{display:block;width:100%;height:100%;object-fit:cover}
 .poster:hover{z-index:5}
-.poster:hover .art{transform:rotate(0deg) scale(1.06)!important}
+.poster:hover .art{transform:rotate(0deg) scale(1.03)!important}
 .poster:hover h3{font-style:italic}
-.p1{left:0;top:40px}.p1 .art{transform:rotate(-4deg)}
-.p2{left:36%;top:0}.p2 .art{transform:rotate(3deg)}
-.p3{right:0;top:180px}.p3 .art{transform:rotate(-2deg)}
-.p4{left:12%;top:600px}.p4 .art{transform:rotate(2.5deg)}
-.p5{left:56%;top:660px}.p5 .art{transform:rotate(-3.5deg)}
+.p1 .art{transform:rotate(-1.5deg)}.p2 .art{transform:rotate(1.2deg)}.p3 .art{transform:rotate(-1deg)}.p4 .art{transform:rotate(1.5deg)}.p5 .art{transform:rotate(-1.2deg)}
+.p5{grid-column:1 / span 1}
 
 /* An Hour Is a Room: its own world */
 .room{background:var(--mint);color:var(--ink);padding-block:0 120px;margin-top:0;overflow:hidden}
@@ -475,8 +477,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .vinline{display:flex;aspect-ratio:16/9;background:var(--ink);color:var(--paper);align-items:flex-end;padding:10px;font-size:12px;font-weight:500;margin-top:10px;max-width:100%}
   img.vinline{display:block;width:100%;height:auto;aspect-ratio:16/9;padding:0;object-fit:cover}
   .vlist:hover .vrow:not(:hover){opacity:1}
-  .field{height:auto;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
-  .poster{position:relative;flex:0 0 68%;scroll-snap-align:start;transform:none!important}
+  .field{grid-template-columns:minmax(0,1fr);row-gap:56px;padding-bottom:0}
+  .poster{transform:none!important}
+  .poster:nth-child(even){top:0}
   section{padding-block:80px 0}
   .room{margin-top:80px}
 }
@@ -503,8 +506,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <nav aria-label="Main">
       <ul>
         <li><a href="#series" data-scramble>An Hour Is a Room</a></li>
-        <li><a href="#shot-by-us" data-scramble>Shot by Us</a></li>
         <li><a href="#designed-by-us" data-scramble>Designed by Us</a></li>
+        <li><a href="#shot-by-us" data-scramble>Shot by Us</a></li>
         <li><a href="#about" data-scramble>About</a></li>
       </ul>
     </nav>
@@ -550,6 +553,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </div>
   </section>
 
+  <section id="designed-by-us" data-label="Designed by <em>Us</em>">
+    <div class="wrap">
+      <header class="shead dhead"><h2>Designed by <em>Us</em></h2><p>Identities, posters and artwork</p></header>
+      <div class="field">
+        <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity for Go Nimbly · 2026</p></a>
+        <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster series, studio project · 2026</p></a>
+        <a class="poster p3" href="#georgian-culture-days" data-speed=".16"><div class="art has-img"><video class="cover-vid" src="assets/gcd/cover.mp4" poster="assets/gcd/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Georgian Culture Days festival identity: hand-painted Georgian motifs around the wordmark"></video></div><h3 data-scramble>Georgian Culture Days</h3><p>Festival identity</p></a>
+        <a class="poster p4" href="#radio-paradis" data-speed="-.12"><img class="peek" src="assets/bugs/bug-32.png" alt="" aria-hidden="true"><div class="art has-img"><video class="cover-vid" src="assets/radio-paradis/cover.mp4" poster="assets/radio-paradis/cover-poster.jpg" width="600" height="748" muted loop playsinline autoplay preload="metadata" aria-label="I listen to Radio Paradis stickers piling up"></video></div><h3 data-scramble>Radio Paradis</h3><p>Identity for a Paris community radio · 2026</p></a>
+        <a class="poster p5" href="#sou-studios" data-speed=".06"><div class="art has-img"><video class="cover-vid" src="assets/sou/cover.mp4" poster="assets/sou/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Sou Studios logo animation: a hand-drawn circle of people turns into a sun, then into the Sou Studios wordmark, in orange over a foggy landscape"></video></div><h3 data-scramble>Sou Studios</h3><p>Identity and hand-drawn logo animation</p></a>
+      </div>
+    </div>
+  </section>
+
   <section id="shot-by-us" data-label="Shot by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
@@ -567,19 +583,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
           <h3 data-scramble>JUINI <em>Fall/Winter</em></h3><span class="t">Fashion film</span><span class="y">Coming soon</span>
           <img class="vinline" src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div></li>
       </ul>
-    </div>
-  </section>
-
-  <section id="designed-by-us" data-label="Designed by <em>Us</em>">
-    <div class="wrap">
-      <h2 class="sr">Designed by Us: identities, posters and artwork</h2>
-      <div class="field">
-        <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity for Go Nimbly · 2026</p></a>
-        <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster series, studio project · 2026</p></a>
-        <a class="poster p3" href="#georgian-culture-days" data-speed=".16"><div class="art has-img"><video class="cover-vid" src="assets/gcd/cover.mp4" poster="assets/gcd/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Georgian Culture Days festival identity: hand-painted Georgian motifs around the wordmark"></video></div><h3 data-scramble>Georgian Culture Days</h3><p>Festival identity</p></a>
-        <a class="poster p4" href="#radio-paradis" data-speed="-.12"><img class="peek" src="assets/bugs/bug-32.png" alt="" aria-hidden="true"><div class="art has-img"><video class="cover-vid" src="assets/radio-paradis/cover.mp4" poster="assets/radio-paradis/cover-poster.jpg" width="600" height="748" muted loop playsinline autoplay preload="metadata" aria-label="I listen to Radio Paradis stickers piling up"></video></div><h3 data-scramble>Radio Paradis</h3><p>Identity for a Paris community radio · 2026</p></a>
-        <a class="poster p5" href="#sou-studios" data-speed=".06"><div class="art has-img"><video class="cover-vid" src="assets/sou/cover.mp4" poster="assets/sou/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Sou Studios logo animation: a hand-drawn circle of people turns into a sun, then into the Sou Studios wordmark, in orange over a foggy landscape"></video></div><h3 data-scramble>Sou Studios</h3><p>Identity and hand-drawn logo animation</p></a>
-      </div>
     </div>
   </section>
 
