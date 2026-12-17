@@ -617,7 +617,22 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
 .field.films .poster:nth-child(even){top:clamp(60px,8vw,140px)}
 .poster.film .art{aspect-ratio:16/9}
 div.poster.film{cursor:default}
+/* Design: the last two projects sit centred under the three above */
+@media (min-width:901px){
+  #designed-by-us .field{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #designed-by-us .poster{grid-column:span 2}
+  #designed-by-us .poster.p4{grid-column:2 / span 2}
+  #designed-by-us .poster.p4,#designed-by-us .poster.p5{top:calc(clamp(60px,8vw,140px) + clamp(40px,4vw,72px))}
+}
 @media (max-width:700px){.field.films{grid-template-columns:minmax(0,1fr)}.field.films .poster:nth-child(even){top:0}}
+
+/* Film cards: each column moves as one, so the gaps stay even; a little more air above the services statement */
+.field.films{row-gap:clamp(40px,5vw,80px)}
+@media (min-width:901px){.svc{padding-top:calc(clamp(110px,13vw,220px) + clamp(60px,6.5vw,110px))}}
+
+/* Opening reel: room for the italic f's overhang, so the sliding word never clips or breaks it */
+.reel h1 em .w{padding-left:.14em;margin-left:-.14em;font-variant-ligatures:none}
+.reel-p{overflow:visible}
 </style>
 
 <header class="mast">
@@ -707,10 +722,10 @@ div.poster.film{cursor:default}
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
       <p class="eyebrow">/03 Film campaigns</p>
       <div class="field films">
-        <a class="poster film" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener"><div class="art has-img"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Laughter</em></h3><p>Restaurant campaign film · Piacere</p></a>
-        <a class="poster film" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener"><div class="art has-img"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Rituals</em></h3><p>Restaurant campaign film · Piacere</p></a>
-        <a class="poster film" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener"><div class="art has-img"><img src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Ideas</em></h3><p>Restaurant campaign film · Piacere</p></a>
-        <div class="poster film"><div class="art has-img"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div>
+        <a class="poster film" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-speed=".04"><div class="art has-img"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Laughter</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <a class="poster film" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-speed=".02"><div class="art has-img"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Rituals</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <a class="poster film" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" data-speed=".04"><div class="art has-img"><img src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Ideas</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <div class="poster film" data-speed=".02"><div class="art has-img"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div>
       </div>
       <ul class="vlist" hidden>
         <li><a class="vrow" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-prev="for Laughter" data-imgs="assets/piacere/laughter.jpg" data-sub="Piacere · 0:42">
