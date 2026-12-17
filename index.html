@@ -1613,25 +1613,24 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
       // 1. the two corners fold down to meet in the middle
       fl.animate([{transform:'rotate3d(1,-1,0,0deg)',filter:'brightness(1)'},{transform:'rotate3d(1,-1,0,-95deg)',filter:'brightness(.86)',offset:.5},{transform:'rotate3d(1,-1,0,-180deg)',filter:'brightness(.95)'}],{duration:520,easing:ease,fill:'forwards'});
       fr.animate([{transform:'rotate3d(1,1,0,0deg)',filter:'brightness(1)'},{transform:'rotate3d(1,1,0,-95deg)',filter:'brightness(.86)',offset:.5},{transform:'rotate3d(1,1,0,-180deg)',filter:'brightness(.95)'}],{duration:520,delay:90,easing:ease,fill:'forwards'});
-      // 2. the sheet creases down the middle and the wings lift
+      // 2. a quick crease down the middle as the wings lift
       setTimeout(function(){
-        L.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(32deg)'}],{duration:560,easing:ease,fill:'forwards'});
-        [bl, fl].forEach(function(el, i){ el.animate([{filter:i ? 'brightness(.95)' : 'brightness(1)'},{filter:'brightness(1.02)'}],{duration:560,fill:'forwards'}); });
-        [br, fr].forEach(function(el, i){ el.animate([{filter:i ? 'brightness(.95)' : 'brightness(1)'},{filter:'brightness(.88)'}],{duration:560,fill:'forwards'}); });
-        R.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-32deg)'}],{duration:560,easing:ease,fill:'forwards'});
-        sheet.animate([{transform:'translate3d(0,0,0) rotateZ(-1deg) rotateX(0deg) scale(1)'},{transform:'translate3d(0,2vh,0) rotateZ(-3deg) rotateX(56deg) scale(.62)'}],{duration:600,easing:ease,fill:'forwards'});
-      }, 650);
-      // 3. a short pull back, then the plane glides off up and to the right
+        var q = {duration:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
+        L.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(32deg)'}], q);
+        R.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-32deg)'}], q);
+        [bl, fl].forEach(function(el, i){ el.animate([{filter:i ? 'brightness(.95)' : 'brightness(1)'},{filter:'brightness(1.02)'}], q); });
+        [br, fr].forEach(function(el, i){ el.animate([{filter:i ? 'brightness(.95)' : 'brightness(1)'},{filter:'brightness(.88)'}], q); });
+        sheet.animate([{transform:'translate3d(0,0,0) rotateZ(-1deg) rotateX(0deg) scale(1)'},{transform:'translate3d(0,0,0) rotateZ(-1deg) rotateX(56deg) scale(.6)'}], q);
+      }, 620);
+      // 3. straight off, fast, up and to the right
       setTimeout(function(){
         var a = sheet.animate([
-          {transform:'translate3d(0,2vh,0) rotateZ(-3deg) rotateX(56deg) scale(.62)'},
-          {transform:'translate3d(-3vw,5vh,0) rotateZ(-10deg) rotateX(58deg) scale(.6)',offset:.16,easing:'cubic-bezier(.4,0,.6,1)'},
-          {transform:'translate3d(22vw,-18vh,0) rotateZ(34deg) rotateX(60deg) rotateY(-8deg) scale(.44)',offset:.55,easing:'cubic-bezier(.3,0,.7,1)'},
-          {transform:'translate3d(58vw,-62vh,0) rotateZ(46deg) rotateX(62deg) rotateY(6deg) scale(.24)'}
-        ],{duration:1900,easing:'cubic-bezier(.45,0,.6,1)',fill:'forwards'});
-        scene.animate([{opacity:1},{opacity:1,offset:.72},{opacity:0}],{duration:1900,fill:'forwards'});
+          {transform:'translate3d(0,0,0) rotateZ(-1deg) rotateX(56deg) scale(.6)'},
+          {transform:'translate3d(70vw,-85vh,0) rotateZ(40deg) rotateX(60deg) scale(.2)'}
+        ],{duration:620,easing:'cubic-bezier(.55,0,.85,.4)',fill:'forwards'});
+        scene.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:620,fill:'forwards'});
         a.onfinish = function(){ scene.remove(); then(); };
-      }, 1320);
+      }, 880);
     }
     f.addEventListener('submit', function(e){
       e.preventDefault();
