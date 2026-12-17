@@ -229,6 +229,7 @@ p,li,dd,figcaption,h1,h2,h3{text-wrap:pretty}
 /* Section indicator: names the section you're in */
 .now{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:15;background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;padding:8px 12px 7px;pointer-events:none}
 .now em{font-family:var(--title);font-size:15px}
+.now{transition:opacity .3s}.now.gone{opacity:0}
 .link{font-weight:700;font-size:15px;text-decoration:none;padding-bottom:2px;background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 1px no-repeat;transition:background-size .3s}
 .link:hover{background-size:0 1px;background-position:100% 100%}
 
@@ -536,7 +537,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 
 /* ===== Layout notes taken from off.site: numbered mono labels, a scroll-lit statement, inset black panels ===== */
-:root{--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"IBM Plex Mono",Consolas,monospace;--inset:clamp(10px,1.6vw,24px)}
+:root{--mono:var(--text);--inset:clamp(10px,1.6vw,24px)}
 .eyebrow{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
 .room .head .eyebrow{grid-column:1 / -1;margin:0}
 .eyebrow.rule{border-top:1px solid currentColor;padding-top:12px;width:max-content;min-width:110px;align-self:start;margin-top:.9em}
@@ -547,7 +548,7 @@ footer .small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-t
 .link,.more .link{display:inline-block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px 11px;border:1px solid currentColor;background:none;transition:background-color .25s,color .25s}
 .link:hover{background:var(--ink);color:var(--paper);background-size:auto}
 .more{display:flex;flex-wrap:wrap;gap:10px}
-.svc{padding-block:clamp(110px,13vw,220px)}
+.svc{padding-block:clamp(110px,13vw,220px) clamp(40px,5vw,80px)}
 .svc-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px 40px}
 .svc .svc-say{font-size:clamp(38px,5.6vw,92px);line-height:1.02;max-width:none;text-wrap:pretty}
 .svc-say .lw{opacity:.16;transition:opacity .45s ease}
@@ -556,7 +557,7 @@ footer .small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-t
 .svc-list.on{opacity:1}
 @media (max-width:700px){.svc-grid{grid-template-columns:minmax(0,1fr)}.eyebrow.rule{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.svc-say .lw,.svc-list{opacity:1}}
-.fog{height:clamp(140px,20vw,300px);background:radial-gradient(120% 100% at 50% 100%,#c9c3bc 0%,#e6e2dc 42%,rgba(251,250,248,0) 78%)}
+.fog{height:clamp(220px,30vw,460px);background:radial-gradient(130% 100% at 50% 100%,#a39c94 0%,#cfc9c2 38%,#e9e5e0 62%,rgba(251,250,248,0) 88%)}
 #contact{margin-inline:var(--inset)}
 #contact .link:hover{background:var(--paper);color:var(--ink)}
 footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
@@ -592,6 +593,9 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
 .gc .pj-f figcaption{font-size:14px}
 /* labels */
 .ss-frames figcaption,.ss-name,#seriesview .ep .cap span{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+
+/* labels and buttons are set in Cy: small, medium weight, uppercase, lightly spaced */
+.eyebrow,.room .head p.eyebrow,.cf-play,footer .small,.lines b,.pj-meta dt,.now,.link,.more .link,.thumb .dur,.ss-frames figcaption,.ss-name,#seriesview .ep .cap span,#an-hour-is-a-room .ep .cap span{font-size:12px;font-weight:500;letter-spacing:.06em}
 </style>
 
 <header class="mast">
@@ -671,7 +675,7 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
       <p class="eyebrow rule">What we do</p>
       <div>
         <p class="svc-say">From the first idea to the last frame, the same people pitch it, <em>direct it, shoot it, edit it</em> and design around it.</p>
-        <ul class="svc-list"><li>Music videos</li><li>Fashion films</li><li>Artist portraits</li><li>Campaigns</li><li>Brand identity</li><li>Album artwork</li><li>Posters</li><li>Motion</li><li>Creative direction</li></ul>
+        <ul class="svc-list"><li>Music videos</li><li>Fashion films</li><li>Artist portraits</li><li>Campaigns</li><li>Brand identity</li><li>Album artwork</li><li>Creative direction</li></ul>
       </div>
     </div>
   </section>
@@ -679,7 +683,7 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
   <section id="shot-by-us" data-label="Shot by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
-      <p class="eyebrow">/03 Film</p>
+      <p class="eyebrow">/03 Film campaigns</p>
       <div class="camp-head"><h3 class="camp-t">Your Meeting Place <em>for…</em></h3><p>Piacere, restaurant campaign. One line, three films: concept, direction, shoot and edit by UNLESS.</p></div>
       <ul class="camp-films">
         <li><a class="cf" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" aria-label="Your Meeting Place for Laughter, Piacere, 0:42, on YouTube"><div class="cf-art"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"><span class="cf-play">Play film</span></div><div class="cf-cap"><b data-scramble>Laughter</b><span>0:42</span></div></a></li>
@@ -1219,6 +1223,9 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
       es.forEach(function(e){ if(e.isIntersecting) setNow(e.target.dataset.label); });
     }, {rootMargin:'-45% 0px -50% 0px'});
     document.querySelectorAll('[data-label]').forEach(function(el){ io.observe(el); });
+    // At the bottom of the page the corner label steps aside, so it never shows a stale section over the footer
+    var foot = document.querySelector('footer');
+    if(foot) new IntersectionObserver(function(es){ es.forEach(function(e){ now.classList.toggle('gone', e.isIntersecting); }); }).observe(foot);
   }
   route(); fitPitch();
 
