@@ -864,6 +864,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 /* the folding sheet, built from paper panels at send time */
 .pp-scene{position:fixed;inset:0;perspective:1600px;pointer-events:none;z-index:60;filter:drop-shadow(0 0 .6px rgba(40,30,20,.35)) drop-shadow(0 14px 16px rgba(40,30,20,.16))}
 .pp-sheet,.pp-g{position:absolute;transform-style:preserve-3d}
+.pp-plane{position:absolute;width:120px;height:48px}.pp-plane svg{display:block}
 .pp-g{inset:0}
 .pp-sheet i{position:absolute;inset:0;background:var(--paper);background-color:#f8f5ef;backface-visibility:visible}
 .pp-sheet i.f{box-shadow:inset 0 0 40px rgba(60,50,30,.06)}
@@ -1599,7 +1600,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
       var scene = document.createElement('div'); scene.className = 'pp-scene';
       scene.style.perspectiveOrigin = (r.left + r.width / 2) + 'px ' + (r.top + r.height / 2) + 'px';
       var sheet = document.createElement('div'); sheet.className = 'pp-sheet';
-      sheet.style.cssText = 'left:' + (r.left + r.width / 2 - W / 2) + 'px;top:' + (r.top + r.height / 2 - H / 2) + 'px;width:' + W + 'px;height:' + H + 'px;transform-origin:' + m + 'px ' + (H * .45) + 'px';
+      sheet.style.cssText = 'left:' + (r.left + r.width / 2 - W / 2) + 'px;top:' + (r.top + r.height / 2 - H / 2) + 'px;width:' + W + 'px;height:' + H + 'px;transform-origin:' + (m / 2) + 'px ' + (H / 2) + 'px';
       scene.appendChild(sheet);
       // two halves, each a body panel plus a top corner that folds in to the centre line
       var L = group(sheet, m, 0), R = group(sheet, m, 0);
@@ -1613,24 +1614,39 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
       // 1. the two corners fold down to meet in the middle
       fl.animate([{transform:'rotate3d(1,-1,0,0deg)',filter:'brightness(1)'},{transform:'rotate3d(1,-1,0,-95deg)',filter:'brightness(.86)',offset:.5},{transform:'rotate3d(1,-1,0,-180deg)',filter:'brightness(.95)'}],{duration:520,easing:ease,fill:'forwards'});
       fr.animate([{transform:'rotate3d(1,1,0,0deg)',filter:'brightness(1)'},{transform:'rotate3d(1,1,0,-95deg)',filter:'brightness(.86)',offset:.5},{transform:'rotate3d(1,1,0,-180deg)',filter:'brightness(.95)'}],{duration:520,delay:90,easing:ease,fill:'forwards'});
-      // 2. a quick crease down the middle as the wings lift
+      // 2. the right half folds over onto the left along the centre crease
       setTimeout(function(){
-        var q = {duration:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'};
-        L.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(32deg)'}], q);
-        R.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-32deg)'}], q);
-        [bl, fl].forEach(function(el, i){ el.animate([{filter:i ? 'brightness(.95)' : 'brightness(1)'},{filter:'brightness(1.02)'}], q); });
-        [br, fr].forEach(function(el, i){ el.animate([{filter:i ? 'brightness(.95)' : 'brightness(1)'},{filter:'brightness(.88)'}], q); });
-        sheet.animate([{transform:'translate3d(0,0,0) rotateZ(-1deg) rotateX(0deg) scale(1)'},{transform:'translate3d(0,0,0) rotateZ(-1deg) rotateX(56deg) scale(.6)'}], q);
+        var q = {duration:300,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'};
+        R.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}], q);
+        [br, fr].forEach(function(el){ el.animate([{filter:'brightness(1)'},{filter:'brightness(.8)',offset:.5},{filter:'brightness(.93)'}], q); });
       }, 620);
-      // 3. straight off, fast, up and to the right
+      // 3. it turns on its side and shrinks to plane size, where a crisp side-view paper plane takes over
+      var sl = r.left + r.width / 2 - W / 2, st = r.top + r.height / 2 - H / 2;
+      var tx = r.left + r.width / 2, ty = Math.max(140, Math.min(r.top + r.height / 2, innerHeight * .52));
+      var dx = tx - (sl + m / 2), dy = ty - (st + H / 2), side = 'rotateZ(90deg) scale(' + (40 / m) + ',' + (118 / H) + ')';
+      var plane = document.createElement('div'); plane.className = 'pp-plane';
+      plane.style.cssText = 'left:' + (tx - 60) + 'px;top:' + (ty - 24) + 'px';
+      plane.innerHTML = '<svg viewBox="0 0 120 48" width="120" height="48" aria-hidden="true">' +
+        '<polygon points="4,6 30,27 14,25" fill="#d9d2c5"/>' +
+        '<polygon points="30,27 118,30 24,45" fill="#e6e0d4"/>' +
+        '<polygon points="4,6 118,30 30,27" fill="#faf7f1"/>' +
+        '<polyline points="4,6 118,30 24,45 30,27 4,6" fill="none" stroke="rgba(40,30,20,.28)" stroke-width=".7" stroke-linejoin="round"/>' +
+        '<line x1="30" y1="27" x2="118" y2="30" stroke="rgba(40,30,20,.22)" stroke-width=".6"/></svg>';
       setTimeout(function(){
-        var a = sheet.animate([
-          {transform:'translate3d(0,0,0) rotateZ(-1deg) rotateX(56deg) scale(.6)'},
-          {transform:'translate3d(70vw,-85vh,0) rotateZ(40deg) rotateX(60deg) scale(.2)'}
-        ],{duration:620,easing:'cubic-bezier(.55,0,.85,.4)',fill:'forwards'});
-        scene.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:620,fill:'forwards'});
+        sheet.animate([{transform:'translate3d(0,0,0) rotateZ(-1deg) scale(1,1)',opacity:1},{transform:'translate3d(' + dx + 'px,' + dy + 'px,0) ' + side,opacity:1,offset:.8},{transform:'translate3d(' + dx + 'px,' + dy + 'px,0) ' + side,opacity:0}],{duration:420,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+        scene.appendChild(plane);
+        plane.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:420,fill:'forwards'});
+      }, 930);
+      // 4. a beat, then it dips, tips its nose up and shoots off to the right
+      setTimeout(function(){
+        var a = plane.animate([
+          {transform:'translate(0,0) rotate(0deg)'},
+          {transform:'translate(-14px,8px) rotate(4deg)',offset:.2},
+          {transform:'translate(70vw,-42vh) rotate(-20deg) scale(.8)'}
+        ],{duration:650,easing:'cubic-bezier(.5,0,.8,.45)',fill:'forwards'});
+        scene.animate([{opacity:1},{opacity:1,offset:.8},{opacity:0}],{duration:650,fill:'forwards'});
         a.onfinish = function(){ scene.remove(); then(); };
-      }, 880);
+      }, 1480);
     }
     f.addEventListener('submit', function(e){
       e.preventDefault();
