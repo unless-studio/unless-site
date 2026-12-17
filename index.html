@@ -248,6 +248,25 @@ section{padding-block:120px 0}
 .vrow .y{font-weight:400;text-align:right}
 .vlist:hover .vrow:not(:hover){opacity:.25}
 .vrow{transition:opacity .3s}
+/* Shot by Us: the Piacere campaign shown as one series of films, the next film below */
+.camp-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 48px;align-items:end;margin-bottom:clamp(28px,3.5vw,48px)}
+.camp-t{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(44px,6.6vw,100px);line-height:1;letter-spacing:-.01em}
+.camp-head p{margin:0;font-size:16px;max-width:36ch}
+.camp-films{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.cf{display:block;text-decoration:none}
+.cf-art{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.cf-art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.cf:hover .cf-art img,.cf:focus-visible .cf-art img{transform:scale(1.04)}
+.cf-play{position:absolute;left:14px;bottom:14px;background:var(--paper);color:var(--ink);font-size:13px;font-weight:500;padding:6px 10px 5px;transition:background .3s,color .3s}
+.cf:hover .cf-play{background:var(--ink);color:var(--paper)}
+.cf-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.cf-cap b{font-family:var(--title);font-weight:400;font-style:italic;font-size:clamp(28px,2.8vw,44px);line-height:1}
+.cf-cap span{font-size:14px;font-weight:500}
+.camp-next{margin-top:clamp(56px,7vw,104px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end}
+.camp-next img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.camp-next h3{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(36px,4.6vw,72px);line-height:1}
+.camp-next p{margin:10px 0 0;font-size:15px;font-weight:500}
+@media (max-width:700px){.camp-head,.camp-next{grid-template-columns:minmax(0,1fr)}.camp-films{grid-template-columns:minmax(0,1fr);gap:36px}.cf-art{aspect-ratio:16/9}}
 .vinline{display:none}
 .follow{position:fixed;left:0;top:0;width:min(32vw,420px);aspect-ratio:16/9;background:var(--ink);color:var(--paper);pointer-events:none;z-index:20;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.1,1);display:flex;flex-direction:column;justify-content:space-between;padding:14px;font-size:13px;font-weight:500}
 .follow.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
@@ -278,6 +297,11 @@ section{padding-block:120px 0}
 .poster:hover h3{font-style:italic}
 .p1 .art{transform:rotate(-1.5deg)}.p2 .art{transform:rotate(1.2deg)}.p3 .art{transform:rotate(-1deg)}.p4 .art{transform:rotate(1.5deg)}.p5 .art{transform:rotate(-1.2deg)}
 
+
+/* Services break between design and film */
+.svc-say{margin:0;font-family:var(--title);font-weight:400;font-size:clamp(34px,5vw,80px);line-height:1.04;max-width:20ch;text-wrap:balance}
+.svc-list{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;font-size:15px;font-weight:500}
+.svc-list li+li::before{content:"\00b7";margin:0 12px}
 
 /* An Hour Is a Room: its own world */
 .room{background:var(--mint);color:var(--ink);padding-block:0 120px;margin-top:0;overflow:hidden}
@@ -502,6 +526,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   *,*::before,*::after{animation:none!important;transition:none!important}
   .poster{transform:none!important}
 }
+
+/* ===== Layout notes taken from off.site: numbered mono labels, a scroll-lit statement, inset black panels ===== */
+:root{--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"IBM Plex Mono",Consolas,monospace;--inset:clamp(10px,1.6vw,24px)}
+.eyebrow{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;margin:0 0 20px}
+.room .head .eyebrow{grid-column:1 / -1;margin:0}
+.eyebrow.rule{border-top:1px solid currentColor;padding-top:12px;width:max-content;min-width:110px;align-self:start;margin-top:.9em}
+.pj-meta dt,.lines b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.now{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.cf-play{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+footer .small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.link,.more .link{display:inline-block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px 11px;border:1px solid currentColor;background:none;transition:background-color .25s,color .25s}
+.link:hover{background:var(--ink);color:var(--paper);background-size:auto}
+.more{display:flex;flex-wrap:wrap;gap:10px}
+.svc{padding-block:clamp(110px,13vw,220px)}
+.svc-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:20px 40px}
+.svc .svc-say{font-size:clamp(38px,5.6vw,92px);line-height:1.02;max-width:none;text-wrap:pretty}
+.svc-say .lw{opacity:.16;transition:opacity .45s ease}
+.svc-say .lw.on{opacity:1}
+.svc-list{opacity:.16;transition:opacity .6s ease}
+.svc-list.on{opacity:1}
+@media (max-width:700px){.svc-grid{grid-template-columns:minmax(0,1fr)}.eyebrow.rule{margin-top:0}}
+@media (prefers-reduced-motion:reduce){.svc-say .lw,.svc-list{opacity:1}}
+.fog{height:clamp(140px,20vw,300px);background:radial-gradient(120% 100% at 50% 100%,#c9c3bc 0%,#e6e2dc 42%,rgba(251,250,248,0) 78%)}
+#contact{margin-inline:var(--inset)}
+#contact .link:hover{background:var(--paper);color:var(--ink)}
+footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
 </style>
 
 <header class="mast">
@@ -546,6 +596,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </div></div>
     <div class="wrap">
       <div class="head">
+        <p class="eyebrow">/01 An Hour Is a Room</p>
         <div class="lockup">
           <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo.png" alt="An Hour Is a Room" width="685" height="547"></h2>
         </div>
@@ -564,6 +615,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <section id="designed-by-us" data-label="Designed by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Designed by Us: identities, posters and artwork</h2>
+      <p class="eyebrow">/02 Design</p>
       <div class="field">
         <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity, motion and signage · Brooklyn</p></a>
         <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster system and motion · Seoul</p></a>
@@ -574,10 +626,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </div>
   </section>
 
+  <section class="svc" aria-label="What we do">
+    <div class="wrap svc-grid">
+      <p class="eyebrow rule">What we do</p>
+      <div>
+        <p class="svc-say">From the first idea to the last frame, the same people pitch it, <em>direct it, shoot it, edit it</em> and design around it.</p>
+        <ul class="svc-list"><li>Music videos</li><li>Fashion films</li><li>Artist portraits</li><li>Campaigns</li><li>Brand identity</li><li>Album artwork</li><li>Posters</li><li>Motion</li><li>Creative direction</li></ul>
+      </div>
+    </div>
+  </section>
+
   <section id="shot-by-us" data-label="Shot by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
-      <ul class="vlist">
+      <p class="eyebrow">/03 Film</p>
+      <div class="camp-head"><h3 class="camp-t">Your Meeting Place <em>for…</em></h3><p>Piacere, restaurant campaign. One line, three films: concept, direction, shoot and edit by UNLESS.</p></div>
+      <ul class="camp-films">
+        <li><a class="cf" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" aria-label="Your Meeting Place for Laughter, Piacere, 0:42, on YouTube"><div class="cf-art"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"><span class="cf-play">Play film</span></div><div class="cf-cap"><b data-scramble>Laughter</b><span>0:42</span></div></a></li>
+        <li><a class="cf" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" aria-label="Your Meeting Place for Rituals, Piacere, 0:40, on YouTube"><div class="cf-art"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"><span class="cf-play">Play film</span></div><div class="cf-cap"><b data-scramble>Rituals</b><span>0:40</span></div></a></li>
+        <li><a class="cf" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" aria-label="Your Meeting Place for Ideas, Piacere, 0:41, on YouTube"><div class="cf-art"><img src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"><span class="cf-play">Play film</span></div><div class="cf-cap"><b data-scramble>Ideas</b><span>0:41</span></div></a></li>
+      </ul>
+      <div class="camp-next"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"><div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div></div>
+      <ul class="vlist" hidden>
         <li><a class="vrow" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-prev="for Laughter" data-imgs="assets/piacere/laughter.jpg" data-sub="Piacere · 0:42">
           <h3 data-scramble>Your Meeting Place for <em>Laughter</em></h3><span class="t">Piacere, restaurant campaign</span><span class="y">0:42</span>
           <img class="vinline" src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></a></li>
@@ -594,8 +664,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     </div>
   </section>
 
+  <div class="fog" aria-hidden="true"></div>
   <section id="contact" data-label="Contact">
     <div class="wrap">
+      <p class="eyebrow">/04 Contact</p>
       <h2 class="ask">So, what are we <em>making?</em></h2>
       <ul class="pitch" aria-label="Things we can make together">
         <li class="on">A campaign that has your restaurant fully booked by <em>Friday.</em></li>
@@ -1005,6 +1077,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     window.addEventListener('scroll', q, {passive:true}); window.addEventListener('resize', q);
     window.addEventListener('hashchange', function(){ setTimeout(check, 80); });
     setInterval(q, 600); check();
+  })();
+
+  // Services statement: words light up in reading order as the block scrolls through the screen
+  (function(){
+    var say = document.querySelector('.svc .svc-say'), list = document.querySelector('.svc .svc-list'); if(!say) return;
+    var walker = document.createTreeWalker(say, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function(w){
+        if(!w) return;
+        if(/^\s+$/.test(w)){ frag.appendChild(document.createTextNode(w)); return; }
+        var sp = document.createElement('span'); sp.className = 'lw'; sp.textContent = w; frag.appendChild(sp);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    var words = [].slice.call(say.querySelectorAll('.lw'));
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function lit(){
+      var r = say.getBoundingClientRect(), vh = window.innerHeight;
+      var p = still ? 1 : (vh * .85 - r.top) / (r.height + vh * .35);
+      var k = Math.round(Math.max(0, Math.min(1, p)) * words.length);
+      words.forEach(function(w, i){ w.classList.toggle('on', i < k); });
+      if(list) list.classList.toggle('on', k >= words.length);
+    }
+    var q = 0; window.addEventListener('scroll', function(){ if(!q) q = requestAnimationFrame(function(){ q = 0; lit(); }); }, {passive:true});
+    window.addEventListener('resize', lit); lit();
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
