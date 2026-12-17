@@ -649,7 +649,7 @@ div.poster.film{cursor:default}
 @media (hover:none){.pj-nav img{width:48px;height:48px;opacity:1}.pj-nav .pv img{margin-right:12px}.pj-nav .nx img{margin-left:12px}}
 
 /* An Hour Is a Room intro: a short Mazius statement under a thin rule, the cities as a label */
-.room .head .room-intro{grid-column:8 / span 5;align-self:end;border-top:1px solid currentColor;padding-top:18px}
+.room .head .room-intro{grid-column:8 / span 5;align-self:end}
 .room .head .room-intro .room-say{margin:0;font-family:var(--title);font-weight:400;font-size:var(--t-sm);line-height:1.1;text-wrap:pretty}
 .room .head .room-intro .room-where{margin:18px 0 0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:900px){.room .head .room-intro{grid-column:1 / -1}}
@@ -657,7 +657,7 @@ div.poster.film{cursor:default}
 /* An Hour Is a Room on black: paper text, mint stays as the accent */
 #an-hour-is-a-room.room{background:var(--ink);color:var(--paper)}
 #an-hour-is-a-room .marquee{background:var(--mint);color:var(--ink)}
-#an-hour-is-a-room .hiar-logo{filter:invert(1)}
+#an-hour-is-a-room .head .hiar-logo{filter:none;background:var(--mint);padding:clamp(14px,1.6vw,24px)}
 #an-hour-is-a-room .ep .cap span{background:var(--mint);color:var(--ink);border-color:var(--mint)}
 #an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:transparent;color:var(--mint)}
 #an-hour-is-a-room :focus-visible{outline-color:var(--paper)}
@@ -739,7 +739,7 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
         <a class="ep" href="https://www.youtube.com/watch?v=0kJnRCcmuLI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/phum-viphurit.jpg" alt="Phum Viphurit, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">17:12</span></div><div class="cap"><b>Phum Viphurit</b><span>Full film</span></div><p class="desc">Iced coffee and a slow afternoon in Bangkok, Thailand</p></a>
         <a class="ep" href="https://www.youtube.com/watch?v=BiQE-bokF3c" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/nouvelle-vague.jpg" alt="Nouvelle Vague, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">7:49</span></div><div class="cap"><b>Nouvelle Vague</b><span>Full film</span></div><p class="desc">The last hour before the curtain in Istanbul, Turkey</p></a>
       </div>
-      <div class="more"><a class="link" href="#series" data-scramble>See every episode</a><span>Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</span></div>
+      <div class="more"><a class="link" href="#series" data-scramble>See every episode</a></div>
     </div>
   </section>
   <div class="dk-out" aria-hidden="true"></div>
