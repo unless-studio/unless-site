@@ -820,56 +820,14 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 .pfs-card.wide .pf-cap h3{margin-top:10px}
 @media (max-width:700px){.pfs{height:auto!important}.pfs-stage{position:static;height:auto;overflow:visible;display:grid;gap:40px}.pfs-card{position:static;transform:none!important;width:auto!important}.pfs-card .pf-cap{opacity:1!important}}
 
-/* ===== About: the polaroid, and a handwritten note that folds into a paper plane ===== */
-@font-face{font-family:"UL Hand";src:url(assets/fonts/homemade-apple-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{--hand:var(--title);--pen:#1b2236;
-  --paper:#f8f5ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E")}
-.ab-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+/* ===== About: the polaroid ===== */
+.ab-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center;margin-bottom:clamp(80px,10vw,150px)}
 .ab-row>div{grid-column:auto}
 .polaroid{position:relative;margin:0;justify-self:center;width:min(100%,400px);transform:rotate(3deg);transition:transform .6s cubic-bezier(.2,.7,.1,1);filter:drop-shadow(0 18px 30px rgba(0,0,0,.22))}
 .polaroid img{display:block;width:100%;height:auto}
 .polaroid:hover{transform:rotate(0deg) translateY(-6px) scale(1.02)}
 .tape{position:absolute;left:50%;top:-14px;width:34%;height:34px;transform:translateX(-50%) rotate(-4deg);background:rgba(236,230,214,.78);box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:1;clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
-/* the note: a sheet of heavy cotton stationery, printed letterhead, written in pen */
-.note-wrap{position:relative;margin-block:clamp(80px,10vw,150px) clamp(60px,8vw,120px);display:grid;justify-items:center;gap:clamp(24px,3vw,40px)}
-.note-h{margin:0;font-family:var(--title);font-weight:400;font-size:var(--t-md);line-height:1.05;text-align:center}
-.hand{font-family:var(--hand);font-style:italic;font-weight:400;color:var(--pen)}
-.note-fly{display:flex;justify-content:center;width:100%}
-.note{position:relative;box-sizing:border-box;width:min(100%,500px);aspect-ratio:1/1.32;display:flex;flex-direction:column;
-  padding:clamp(26px,4vw,40px) clamp(24px,4vw,44px) clamp(24px,3.5vw,36px);background:var(--paper);transform:rotate(-1deg);
-  box-shadow:0 0 0 1px rgba(60,50,30,.05),0 2px 3px rgba(40,30,20,.06),0 22px 44px -12px rgba(40,30,20,.22),0 48px 80px -40px rgba(40,30,20,.18)}
-.note>*{transition:opacity .3s}
-.note-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;margin-bottom:26px;border-bottom:1px solid rgba(27,34,54,.14)}
-.note-head b{font-family:var(--title);font-weight:400;font-size:20px;letter-spacing:.02em;color:#111}
-.note-head span,.note-lbl,.note-foot small{font-family:var(--text);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(17,16,16,.5)}
-.note p{margin:0}
-.note-dear{font-size:19px;line-height:36px}
-.note textarea,.note input{display:block;width:100%;border:0;outline:0;background:transparent;resize:none;padding:0;margin:0;font-family:var(--hand);font-style:italic;font-size:20px;line-height:36px;color:var(--pen);caret-color:var(--pen)}
-.note textarea{flex:1;min-height:144px;overflow:hidden}
-.note ::placeholder{color:rgba(27,34,54,.3)}
-.note-sign{display:grid;grid-template-columns:76px 1fr;align-items:end;border-bottom:1px solid rgba(27,34,54,.14);margin-top:6px}
-.note-sign .note-lbl{padding-bottom:9px}
-.note-sign input{line-height:40px}
-.note-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:26px}
-.note-foot small{max-width:30ch;line-height:1.5;letter-spacing:.04em;text-transform:none;font-size:12px}
-.note-send{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:1px solid var(--pen);
-  font-family:var(--text);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-align:center;line-height:1.3;color:var(--pen);transition:background .3s,color .3s,transform .4s cubic-bezier(.2,.7,.1,1)}
-.note-send:hover,.note-send:focus-visible{background:var(--pen);color:#f8f5ef;transform:rotate(-8deg)}
-.note-err{margin:12px 0 0 !important;font-family:var(--text);font-size:12px;font-weight:500;color:#a3271e}
-.note.blank>*{opacity:0}
-.note.gone{visibility:hidden}
-.note-done{text-align:center;display:grid;gap:22px;justify-items:center;min-height:200px;align-content:center}
-.note-done p{margin:0;font-size:22px;line-height:1.6}
-.note-done[hidden]{display:none}
-/* the folding sheet, built from paper panels at send time */
-.pp-scene{position:fixed;inset:0;perspective:1600px;pointer-events:none;z-index:60;filter:drop-shadow(0 0 .6px rgba(40,30,20,.35)) drop-shadow(0 14px 16px rgba(40,30,20,.16))}
-.pp-sheet,.pp-g{position:absolute;transform-style:preserve-3d}
-.pp-plane{position:absolute;width:132px;height:53px}.pp-plane svg{display:block}
-.pp-g{inset:0}
-.pp-sheet i{position:absolute;inset:0;background:var(--paper);background-color:#f8f5ef;backface-visibility:visible}
-.pp-sheet i.f{box-shadow:inset 0 0 40px rgba(60,50,30,.06)}
 @media (max-width:900px){.ab-row{grid-template-columns:minmax(0,1fr)}.polaroid{width:min(82%,360px)}}
-@media (max-width:560px){.note{aspect-ratio:auto}.note textarea{font-size:16px}.note-send{width:80px;height:80px}}
 @media (prefers-reduced-motion:reduce){.polaroid,.polaroid:hover{transition:none}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
@@ -1261,19 +1219,6 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
         <p>The same people who pitch the idea direct it, shoot it, edit it and design around it.</p>
       </div>
       <figure class="polaroid"><span class="tape" aria-hidden="true"></span><img src="assets/about/polaroid.jpg" alt="A Polaroid of two young women with long curly hair, one in a brown camisole and one in a white off-shoulder top, in front of a weathered wall and an ornate wrought-iron door" width="900" height="1094" loading="lazy"></figure></div>
-
-      <div class="note-wrap" id="note">
-        <p class="note-h">Shoot us a <em>message.</em></p>
-        <div class="note-fly"><form class="note" id="noteForm" novalidate>
-          <div class="note-head"><b>UNLESS</b><span>hello@unless.studio</span></div>
-          <label class="sr" for="noteMsg">Your message</label>
-          <textarea id="noteMsg" rows="4" placeholder="tell us what you're making..." required></textarea>
-          <div class="note-sign"><label class="note-lbl" for="noteName">From</label><input id="noteName" type="text" autocomplete="name" placeholder="your name"></div>
-          <div class="note-sign"><label class="note-lbl" for="noteMail">Reply to</label><input id="noteMail" type="email" autocomplete="email" placeholder="you@email.com" required></div>
-          <div class="note-foot"><small>Goes straight to our inbox.</small><button type="submit" class="note-send">Fold<br>&amp; send</button></div>
-          <p class="note-err" id="noteErr" role="alert" hidden></p>
-        </form></div>
-        <div class="note-done" id="noteDone" hidden><p class="hand">Sent. We'll write back soon.</p><button type="button" class="link" id="noteAgain">Write another</button></div>
       </div>
     </div>
   </section>
@@ -1584,110 +1529,6 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
     render('stack');
   })();
 
-
-  // About: the note grows as you write; on send the sheet is folded, panel by panel, into a paper plane that flies off
-  (function(){
-    var f = document.getElementById('noteForm'); if(!f) return;
-    var msg = document.getElementById('noteMsg'), name = document.getElementById('noteName'), mail = document.getElementById('noteMail');
-    var err = document.getElementById('noteErr'), done = document.getElementById('noteDone');
-    function grow(){ msg.style.height = 'auto'; msg.style.height = Math.max(144, msg.scrollHeight) + 'px'; }
-    msg.addEventListener('input', grow);
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function piece(parent, poly, cls){ var i = document.createElement('i'); if(cls) i.className = cls; i.style.clipPath = 'polygon(' + poly.map(function(p){ return p[0] + 'px ' + p[1] + 'px'; }).join(',') + ')'; parent.appendChild(i); return i; }
-    function group(parent, ox, oy){ var g = document.createElement('div'); g.className = 'pp-g'; g.style.transformOrigin = ox + 'px ' + oy + 'px'; parent.appendChild(g); return g; }
-    function fold(then){
-      var r = f.getBoundingClientRect(), W = f.offsetWidth, H = f.offsetHeight, m = W / 2, k = Math.min(m, H - 2);
-      var scene = document.createElement('div'); scene.className = 'pp-scene';
-      scene.style.perspectiveOrigin = (r.left + r.width / 2) + 'px ' + (r.top + r.height / 2) + 'px';
-      var sheet = document.createElement('div'); sheet.className = 'pp-sheet';
-      sheet.style.cssText = 'left:' + (r.left + r.width / 2 - W / 2) + 'px;top:' + (r.top + r.height / 2 - H / 2) + 'px;width:' + W + 'px;height:' + H + 'px;transform-origin:' + (m / 2) + 'px ' + (H / 2) + 'px';
-      scene.appendChild(sheet);
-      // two halves, each a body panel plus a top corner that folds in to the centre line
-      var L = group(sheet, m, 0), R = group(sheet, m, 0);
-      var bl = piece(L, [[0,k],[m + .5,0],[m + .5,H],[0,H]]), br = piece(R, [[m - .5,0],[W,k],[W,H],[m - .5,H]]);
-      var fl = piece(L, [[0,0],[m,0],[0,k]], 'f'), fr = piece(R, [[m,0],[W,0],[W,k]], 'f');
-      fl.style.transformOrigin = fr.style.transformOrigin = m + 'px 0px';
-      document.body.appendChild(scene);
-      var sheetAnim, tilt = 'rotateX(0deg)', base = ' rotate(-1deg)';
-      sheet.style.transform = base;
-      var ease = 'cubic-bezier(.55,0,.25,1)';
-      // 1. the two corners fold down to meet in the middle
-      fl.animate([{transform:'rotate3d(1,-1,0,0deg)',filter:'brightness(1)'},{transform:'rotate3d(1,-1,0,-95deg)',filter:'brightness(.86)',offset:.5},{transform:'rotate3d(1,-1,0,-180deg)',filter:'brightness(.95)'}],{duration:820,easing:ease,fill:'forwards'});
-      fr.animate([{transform:'rotate3d(1,1,0,0deg)',filter:'brightness(1)'},{transform:'rotate3d(1,1,0,-95deg)',filter:'brightness(.86)',offset:.5},{transform:'rotate3d(1,1,0,-180deg)',filter:'brightness(.95)'}],{duration:820,delay:140,easing:ease,fill:'forwards'});
-      // 2. the right half folds over onto the left along the centre crease
-      setTimeout(function(){
-        var q = {duration:560,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'};
-        R.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}], q);
-        [br, fr].forEach(function(el){ el.animate([{filter:'brightness(1)'},{filter:'brightness(.8)',offset:.5},{filter:'brightness(.93)'}], q); });
-      }, 1000);
-      // 3. it turns on its side and shrinks to plane size, where a crisp side-view paper plane takes over
-      var sl = r.left + r.width / 2 - W / 2, st = r.top + r.height / 2 - H / 2;
-      var tx = r.left + r.width / 2, ty = Math.max(140, Math.min(r.top + r.height / 2, innerHeight * .52));
-      var dx = tx - (sl + m / 2), dy = ty - (st + H / 2), side = 'rotateZ(90deg) scale(' + (40 / m) + ',' + (118 / H) + ')';
-      var plane = document.createElement('div'); plane.className = 'pp-plane';
-      plane.style.cssText = 'left:' + (tx - 66) + 'px;top:' + (ty - 26) + 'px';
-      plane.innerHTML = '<svg viewBox="0 0 120 48" width="132" height="53" aria-hidden="true"><defs>' +
-        '<filter id="ppTex" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.6 .35" numOctaves="3" seed="7" result="n"/>' +
-        '<feColorMatrix in="n" values="0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .55 -.18" result="s"/><feComposite in="s" in2="SourceGraphic" operator="in" result="t"/>' +
-        '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>' +
-        '<linearGradient id="ppW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfbf6"/><stop offset="1" stop-color="#ece6da"/></linearGradient>' +
-        '<linearGradient id="ppK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd5c6"/><stop offset=".6" stop-color="#e9e3d7"/><stop offset="1" stop-color="#d6cdbd"/></linearGradient>' +
-        '<linearGradient id="ppF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc6b6"/><stop offset="1" stop-color="#bdb3a2"/></linearGradient></defs>' +
-        '<g filter="url(#ppTex)">' +
-        '<polygon points="4,6 30,27 14,25" fill="url(#ppF)"/>' +
-        '<polygon points="30,27 118,30 24,45" fill="url(#ppK)"/>' +
-        '<polygon points="4,6 118,30 30,27" fill="url(#ppW)"/></g>' +
-        '<line x1="30" y1="27" x2="118" y2="30" stroke="rgba(255,255,255,.9)" stroke-width=".9"/>' +
-        '<line x1="30" y1="27.7" x2="118" y2="30.4" stroke="rgba(60,45,30,.22)" stroke-width=".5"/>' +
-        '<polyline points="4,6 118,30 24,45 30,27 4,6" fill="none" stroke="rgba(60,45,30,.3)" stroke-width=".5" stroke-linejoin="round"/></svg>';
-      setTimeout(function(){
-        sheet.animate([{transform:'translate3d(0,0,0) rotateZ(-1deg) scale(1,1)',opacity:1},{transform:'translate3d(' + dx + 'px,' + dy + 'px,0) ' + side,opacity:1,offset:.8},{transform:'translate3d(' + dx + 'px,' + dy + 'px,0) ' + side,opacity:0}],{duration:760,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
-        scene.appendChild(plane);
-        plane.animate([{opacity:0},{opacity:0,offset:.72},{opacity:1}],{duration:760,fill:'forwards'});
-      }, 1600);
-      // 4. a beat, then it dips, tips its nose up and shoots off to the right
-      setTimeout(function(){
-        var a = plane.animate([
-          {transform:'translate(0,0) rotate(0deg)'},
-          {transform:'translate(-16px,10px) rotate(5deg)',offset:.14,easing:'cubic-bezier(.4,0,.5,1)'},
-          {transform:'translate(18vw,-6vh) rotate(-12deg)',offset:.5,easing:'cubic-bezier(.3,0,.6,1)'},
-          {transform:'translate(42vw,-14vh) rotate(-4deg) scale(.92)',offset:.75},
-          {transform:'translate(72vw,-34vh) rotate(-16deg) scale(.82)'}
-        ],{duration:1500,easing:'cubic-bezier(.45,0,.7,.6)',fill:'forwards'});
-        scene.animate([{opacity:1},{opacity:1,offset:.82},{opacity:0}],{duration:1500,fill:'forwards'});
-        a.onfinish = function(){ scene.remove(); then(); };
-      }, 2650);
-    }
-    f.addEventListener('submit', function(e){
-      e.preventDefault();
-      var problem = !msg.value.trim() ? 'Write us a few words first.' : (!mail.value.trim() || !mail.checkValidity()) ? 'Add an email so we can write back.' : '';
-      err.hidden = !problem; err.textContent = problem;
-      if(problem){ (msg.value.trim() ? mail : msg).focus(); return; }
-      var who = name.value.trim();
-      // The note is delivered to hello@unless.studio through FormSubmit (formsubmit.co), sent while the plane folds
-      var sending = fetch('https://formsubmit.co/ajax/hello@unless.studio', {
-        method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({ name: who || '(no name)', email: mail.value.trim(), message: msg.value.trim(),
-          _subject: 'A note from the website' + (who ? ', ' + who : ''), _replyto: mail.value.trim(), _template: 'box', _captcha: 'false' })
-      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); });
-      sending.catch(function(){});
-      var hgt = f.parentNode.offsetHeight, btn = f.querySelector('.note-send'); btn.disabled = true;
-      function finish(){
-        sending.then(function(){
-          f.classList.remove('blank','gone'); f.parentNode.hidden = true; done.style.minHeight = hgt + 'px'; done.hidden = false; btn.disabled = false;
-        }, function(){
-          f.classList.remove('blank','gone'); btn.disabled = false; err.hidden = false;
-          err.textContent = "The note didn't go through. Try again, or write to hello@unless.studio.";
-        });
-      }
-      if(still || !f.animate){ finish(); return; }
-      f.classList.add('blank');
-      setTimeout(function(){ f.classList.add('gone'); fold(finish); }, 320);
-    });
-    document.getElementById('noteAgain').addEventListener('click', function(){
-      msg.value = ''; done.hidden = true; f.parentNode.hidden = false; grow(); msg.focus();
-    });
-  })();
 
   // Rotating pitches in the contact section: the box fits the longest line
   var pitches = [].slice.call(document.querySelectorAll('.pitch li')), pi = 0;
