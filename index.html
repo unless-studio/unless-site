@@ -448,6 +448,9 @@ html.is-series body,html.is-series body::before{background:var(--mint)}
 html.is-proj footer{margin-top:24px;background:transparent;color:var(--ink)}
 html.is-proj footer .endmark video{filter:none;mix-blend-mode:multiply}
 html.is-proj footer .rise img{filter:none}
+html.is-series footer{margin-top:24px;background:transparent;color:var(--ink)}
+html.is-series footer .endmark video{filter:none;mix-blend-mode:multiply}
+html.is-series footer .rise img{filter:none}
 .more{display:flex;gap:20px;align-items:baseline;flex-wrap:wrap;margin-top:44px}
 .more .link{font-size:17px}
 .more span{font-size:15px}
@@ -630,6 +633,15 @@ div.poster.film{cursor:default}
 .field.films{row-gap:clamp(40px,5vw,80px)}
 @media (min-width:901px){.svc{padding-top:calc(clamp(110px,13vw,220px) + clamp(60px,6.5vw,110px))}}
 
+/* What we do: a black break between the two portfolios, fading in and out of the off-white; the statement centred on three lines */
+section.svc{--fh:clamp(110px,11vw,180px);background-color:var(--ink);color:var(--paper);padding-block:calc(var(--fh) + clamp(40px,5vw,80px));
+  background-image:linear-gradient(to bottom,#fbfaf8 0,#f4f3f1 calc(var(--fh) * .1),#e3e2e0 calc(var(--fh) * .2),#c8c7c5 calc(var(--fh) * .3),#a9a8a6 calc(var(--fh) * .4),#868584 calc(var(--fh) * .5),#636261 calc(var(--fh) * .6),#444342 calc(var(--fh) * .7),#292828 calc(var(--fh) * .8),#181717 calc(var(--fh) * .9),#111010 var(--fh),#111010 calc(100% - var(--fh)),#181717 calc(100% - var(--fh) * .9),#292828 calc(100% - var(--fh) * .8),#444342 calc(100% - var(--fh) * .7),#636261 calc(100% - var(--fh) * .6),#868584 calc(100% - var(--fh) * .5),#a9a8a6 calc(100% - var(--fh) * .4),#c8c7c5 calc(100% - var(--fh) * .3),#e3e2e0 calc(100% - var(--fh) * .2),#f4f3f1 calc(100% - var(--fh) * .1),#fbfaf8 100%)}
+@media (min-width:901px){section.svc{padding-top:calc(var(--fh) + clamp(40px,5vw,80px))}}
+.svc .svc-grid{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:clamp(20px,2.4vw,32px)}
+.svc .eyebrow.rule{margin:0}
+.svc .svc-say{font-size:var(--t-md);line-height:1.08;max-width:38ch;margin-inline:auto;text-wrap:balance}
+.svc .svc-list{justify-content:center}
+
 /* Film cards end with an even gap before the black contact panel, no fog between */
 .field.films{padding-bottom:calc(clamp(60px,8vw,140px) + clamp(56px,7vw,112px))}
 @media (max-width:700px){.field.films{padding-bottom:clamp(56px,7vw,112px)}}
@@ -657,9 +669,10 @@ div.poster.film{cursor:default}
 #an-hour-is-a-room .head{padding-block:56px 40px}
 #an-hour-is-a-room .head .hiar-logo{width:clamp(150px,16vw,240px)}
 #an-hour-is-a-room .head .room-intro{grid-column:8 / span 5}
-#an-hour-is-a-room .head .room-intro .room-say{font-family:var(--text);font-size:16px;line-height:1.55;max-width:38ch}
+#an-hour-is-a-room .head .room-intro .room-say{font-family:var(--text);font-size:16px;line-height:1.55;max-width:none;text-wrap:balance}
 #an-hour-is-a-room .head .room-intro .room-say em{font-style:normal}
 #an-hour-is-a-room .head .room-intro .room-where{margin-top:14px;opacity:.6}
+#an-hour-is-a-room .head .room-intro .room-cta{margin:22px 0 0}
 @media (max-width:900px){#an-hour-is-a-room .head .room-intro{grid-column:1 / -1}}
 /* The intro starts where the second episode column starts, its last line level with the logo's foot */
 @media (min-width:901px){
@@ -672,9 +685,12 @@ div.poster.film{cursor:default}
 #an-hour-is-a-room.room{background:var(--mint);color:var(--ink)}
 #an-hour-is-a-room .marquee{background:var(--ink);color:var(--mint)}
 #an-hour-is-a-room .head .hiar-logo{filter:none;background:none;padding:0}
-#an-hour-is-a-room .ep .cap span{background:var(--ink);color:var(--mint);border-color:var(--ink)}
+#an-hour-is-a-room .ep .cap span{background:transparent;color:var(--ink);border-color:currentColor;padding:12px 18px 11px}
 #an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:transparent;color:var(--ink)}
 #an-hour-is-a-room :focus-visible{outline-color:var(--ink)}
+#an-hour-is-a-room .more{justify-content:center}
+/* Full film button: teal with black text on hover */
+#an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:var(--ink);border-color:currentColor;color:var(--paper)}
 /* The fade back to off-white is the bottom of the section's own background, not a band of its own */
 #an-hour-is-a-room.room{background:linear-gradient(to bottom,var(--mint) calc(100% - 120px),var(--paper) 100%) var(--mint)}
 .dk-out{display:none}
@@ -728,6 +744,10 @@ body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;o
 /* An Hour Is a Room: the fade from mint to off-white is a soft, uneven tide rather than a straight band */
 #an-hour-is-a-room.room{position:relative;background:var(--mint);padding-bottom:clamp(150px,15vw,220px)}
 #an-hour-is-a-room.room>.wrap{position:relative;z-index:1}
+/* The artist-name strip, smaller */
+#an-hour-is-a-room .marquee{font-size:clamp(28px,4vw,56px);padding-block:8px 3px}
+#an-hour-is-a-room .marquee .track{gap:28px;padding-left:28px}
+#an-hour-is-a-room .marquee span::after{margin-left:28px}
 #an-hour-is-a-room.room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(240px,24vw,360px);z-index:0;pointer-events:none;
   background:
    radial-gradient(42% 70% at 12% 100%,rgba(251,250,248,.95),rgba(251,250,248,0) 72%),
@@ -782,6 +802,11 @@ html[data-pf]:not([data-pf="now"]) #designed-by-us .d-big,html[data-pf]:not([dat
 html[data-pf]:not([data-pf="now"]) .pf{display:block}
 .pf-head{margin:0 auto clamp(36px,5vw,72px);max-width:22ch;text-align:center;font-family:var(--title);font-weight:400;font-size:var(--t-md);line-height:1.05}
 .pf a{color:inherit;text-decoration:none}
+/* The heading sits close to the cards: three balanced lines, raised onto the fade above, the stage tucked up under it */
+.pf-head{position:relative;z-index:0;max-width:38ch;text-wrap:balance;margin-top:calc(-1 * clamp(24px,3vw,56px))}
+.pfs{z-index:1}
+@media (min-width:701px){.pf-head{margin-bottom:-22vh}}
+@media (max-width:700px){.pf-head{margin-bottom:28px}}
 .pf-m{display:block;width:100%;height:100%;object-fit:cover;background:#111}
 .pf-cap h3{margin:14px 0 0;font-family:var(--title);font-weight:400;font-size:var(--t-sm);line-height:1}
 .pf-cap p{margin:6px 0 0;font-size:14px;font-weight:500}
@@ -793,6 +818,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 .pfs-card .art{box-shadow:0 18px 44px rgba(0,0,0,.28);aspect-ratio:4/5;overflow:hidden}
 .pfs-card.wide .art{aspect-ratio:16/9}
 .pfs-card .pf-cap{transition:opacity .3s}
+.pfs-card.wide .pf-cap h3{margin-top:10px}
 @media (max-width:700px){.pfs{height:auto!important}.pfs-stage{position:static;height:auto;overflow:visible;display:grid;gap:40px}.pfs-card{position:static;transform:none!important;width:auto!important}.pfs-card .pf-cap{opacity:1!important}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
@@ -843,7 +869,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
         <div class="lockup">
           <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo.png" alt="An Hour Is a Room" width="685" height="547"></h2>
         </div>
-        <div class="room-intro"><p class="room-say">A portrait series produced by UNLESS. We spend <em>one unscripted hour</em> with a musician and film whatever happens in it.</p><p class="room-where">Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</p></div>
+        <div class="room-intro"><p class="room-say">A portrait series produced by UNLESS. We spend <em>one unscripted hour</em> with a musician and film whatever happens in it.</p><p class="room-where">Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</p><p class="room-cta"><a class="link" href="#series" data-scramble>See every episode</a></p></div>
       </div>
       <div class="eps">
         <a class="ep" href="https://www.youtube.com/watch?v=_YUx_AP7KUg" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/moby.jpg" alt="Moby, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">12:47</span></div><div class="cap"><b>Moby</b><span>Full film</span></div><p class="desc">Breaking bread at a vegan spot in Tbilisi, Georgia</p></a>
@@ -851,7 +877,6 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
         <a class="ep" href="https://www.youtube.com/watch?v=0kJnRCcmuLI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/phum-viphurit.jpg" alt="Phum Viphurit, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">17:12</span></div><div class="cap"><b>Phum Viphurit</b><span>Full film</span></div><p class="desc">Iced coffee and a slow afternoon in Bangkok, Thailand</p></a>
         <a class="ep" href="https://www.youtube.com/watch?v=BiQE-bokF3c" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/nouvelle-vague.jpg" alt="Nouvelle Vague, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">7:49</span></div><div class="cap"><b>Nouvelle Vague</b><span>Full film</span></div><p class="desc">The last hour before the curtain in Istanbul, Turkey</p></a>
       </div>
-      <div class="more"><a class="link" href="#series" data-scramble>See every episode</a></div>
     </div>
   </section>
   <div class="dk-out" aria-hidden="true"></div>
@@ -1443,12 +1468,23 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
         var h = sec._pf.host, n = sec._pf.list.length, vw = window.innerWidth, vh = window.innerHeight;
         var st = h.querySelector('.pfs'); if(st && !small.matches){
           st.style.height = (vh + n*vh*.5) + 'px';
-          var wide = sec._pf.wide, cw = wide ? Math.min(vw*.34, 520) : Math.min(vw*.17, 260);
-          st.querySelectorAll('.pfs-card').forEach(function(c,i){
-            c.style.width = cw+'px';
+          var wide = sec._pf.wide, SW = st.querySelector('.pfs-stage').clientWidth;
+          var cards = st.querySelectorAll('.pfs-card');
+          // Cards are sized so no image ever sits over another card's caption
+          var mh = (document.querySelector('.mast') || {}).offsetHeight || 70, gap = Math.max(20, vh*.03), pad = Math.max(10, vh*.015);
+          var cw = wide ? Math.min(vw*.42, 680, SW*.47 - 16) : Math.min(vw*.17, 260, SW*.8/Math.max(1,n-1) - 32);
+          var capH = 0;
+          for(var k = 0; k < 3; k++){
+            cards.forEach(function(c){ c.style.width = cw+'px'; });
+            capH = 0; cards.forEach(function(c){ var cp = c.querySelector('.pf-cap'); if(cp) capH = Math.max(capH, cp.offsetHeight + 12); });
+            if(!wide) break;
+            var fit = (vh - mh - 2*pad - gap - 12 - 2*capH) / 2 * 16/9;
+            if(cw <= fit) break; cw = Math.max(200, fit);
+          }
+          var ch = cw*9/16, total = 2*(ch + capH) + gap + 12, top0 = mh + Math.max(pad, (vh - mh - total)/2);
+          cards.forEach(function(c,i){
             var tx, ty;
-            var SW = st.querySelector('.pfs-stage').clientWidth;
-            if(wide){ tx = SW*(i%2 ? .7 : .3); ty = vh*(i<2 ? .34 : .72) + (i%2 ? 20 : 0); }
+            if(wide){ tx = SW*(i%2 ? .7 : .3); ty = top0 + ch/2 + (i<2 ? 0 : ch + capH + gap) + (i%2 ? 12 : 0); }
             else { tx = SW*(.1 + .8*i/(n-1)); ty = vh*(.5 + (i%2 ? .08 : -.05)); }
             c._to = [tx - cw/2, ty - (wide ? cw*9/16 : cw*1.25)/2, (i%2 ? 3 : -3) * (i%3 ? 1 : -.6)];
             c._from = [st.querySelector('.pfs-stage').clientWidth/2 - cw/2 + (i-2)*6, vh*.5 - (wide ? cw*9/16 : cw*1.25)/2 + (i-2)*4, (i-(n-1)/2)*4];
