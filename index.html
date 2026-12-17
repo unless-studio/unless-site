@@ -445,7 +445,9 @@ html.is-series body,html.is-series body::before{background:var(--mint)}
 .pj-row .pj-f{flex-basis:0;min-width:0}
 @media (max-width:700px){.pj-row,.rp-split{display:grid;grid-template-columns:minmax(0,1fr)}.rp-pal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-html.is-proj footer{margin-top:24px}
+html.is-proj footer{margin-top:24px;background:transparent;color:var(--ink)}
+html.is-proj footer .endmark video{filter:none;mix-blend-mode:multiply}
+html.is-proj footer .rise img{filter:none}
 .more{display:flex;gap:20px;align-items:baseline;flex-wrap:wrap;margin-top:44px}
 .more .link{font-size:17px}
 .more span{font-size:15px}
@@ -596,6 +598,18 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
 
 /* labels and buttons are set in Cy: small, medium weight, uppercase, lightly spaced */
 .eyebrow,.room .head p.eyebrow,.cf-play,footer .small,.lines b,.pj-meta dt,.now,.link,.more .link,.thumb .dur,.ss-frames figcaption,.ss-name,#seriesview .ep .cap span,#an-hour-is-a-room .ep .cap span{font-size:12px;font-weight:500;letter-spacing:.06em}
+
+/* Film campaigns: one row per film, three stills, the middle one plays the film on hover */
+.frows{display:grid;gap:clamp(26px,3vw,44px)}
+.fr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fr-cell{display:block;text-decoration:none;color:inherit}
+.fr-img{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:#111}
+.fr-img img{display:block;width:100%;height:100%;object-fit:cover}
+.fr-img iframe{position:absolute;left:50%;top:50%;width:148%;height:156%;transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.fr-img iframe.on{opacity:1}
+.fr-cap{display:block;text-align:center;margin-top:14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.camp-next{margin-top:clamp(64px,8vw,120px)}
+@media (max-width:700px){.fr{grid-template-columns:minmax(0,1fr);gap:18px}}
 </style>
 
 <header class="mast">
@@ -684,12 +698,23 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
     <div class="wrap">
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
       <p class="eyebrow">/03 Film campaigns</p>
-      <div class="camp-head"><h3 class="camp-t">Your Meeting Place <em>for…</em></h3><p>Piacere, restaurant campaign. One line, three films: concept, direction, shoot and edit by UNLESS.</p></div>
-      <ul class="camp-films">
-        <li><a class="cf" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" aria-label="Your Meeting Place for Laughter, Piacere, 0:42, on YouTube"><div class="cf-art"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"><span class="cf-play">Play film</span></div><div class="cf-cap"><b data-scramble>Laughter</b><span>0:42</span></div></a></li>
-        <li><a class="cf" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" aria-label="Your Meeting Place for Rituals, Piacere, 0:40, on YouTube"><div class="cf-art"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"><span class="cf-play">Play film</span></div><div class="cf-cap"><b data-scramble>Rituals</b><span>0:40</span></div></a></li>
-        <li><a class="cf" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" aria-label="Your Meeting Place for Ideas, Piacere, 0:41, on YouTube"><div class="cf-art"><img src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"><span class="cf-play">Play film</span></div><div class="cf-cap"><b data-scramble>Ideas</b><span>0:41</span></div></a></li>
-      </ul>
+      <div class="frows">
+        <div class="fr" aria-label="Your Meeting Place for Laughter, Piacere, on YouTube">
+          <a class="fr-cell" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/laughter-1.jpg" alt="A cocktail glass on the bar as hands reach across, Piacere" width="964" height="482" loading="lazy"></span><span class="fr-cap">Your Meeting Place for Laughter</span></a>
+          <a class="fr-cell fr-mid" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-yt="29SQgrfHw6I" data-t="19"><span class="fr-img"><img src="assets/piacere/rows/laughter-2.jpg" alt="A woman in profile under blue light, Piacere" width="964" height="482" loading="lazy"></span><span class="fr-cap">Piacere</span></a>
+          <a class="fr-cell" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/laughter-3.jpg" alt="Two friends laughing over drinks, Piacere" width="964" height="482" loading="lazy"></span><span class="fr-cap">Restaurant campaign film</span></a>
+        </div>
+        <div class="fr" aria-label="Your Meeting Place for Rituals, Piacere, on YouTube">
+          <a class="fr-cell" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/rituals-1.jpg" alt="A man reading the newspaper in the Piacere doorway" width="964" height="482" loading="lazy"></span><span class="fr-cap">Your Meeting Place for Rituals</span></a>
+          <a class="fr-cell fr-mid" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-yt="QNDzMaD7kws" data-t="18"><span class="fr-img"><img src="assets/piacere/rows/rituals-2.jpg" alt="The same man, closer, mid-sentence over his paper" width="964" height="482" loading="lazy"></span><span class="fr-cap">Piacere</span></a>
+          <a class="fr-cell" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/rituals-3.jpg" alt="A girl laughing behind her hand on the terrace" width="964" height="482" loading="lazy"></span><span class="fr-cap">Restaurant campaign film</span></a>
+        </div>
+        <div class="fr" aria-label="Your Meeting Place for Ideas, Piacere, on YouTube">
+          <a class="fr-cell" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/ideas-1.jpg" alt="A tea cup on its saucer as a red sleeve passes" width="964" height="482" loading="lazy"></span><span class="fr-cap">Your Meeting Place for Ideas</span></a>
+          <a class="fr-cell fr-mid" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" data-yt="6B24cw-x4LI" data-t="32"><span class="fr-img"><img src="assets/piacere/rows/ideas-2.jpg" alt="A hand with red nails writing in a notebook" width="964" height="482" loading="lazy"></span><span class="fr-cap">Piacere</span></a>
+          <a class="fr-cell" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/ideas-3.jpg" alt="Tea and eggs Benedict from above, a Piacere sugar sachet on the saucer" width="964" height="482" loading="lazy"></span><span class="fr-cap">Restaurant campaign film</span></a>
+        </div>
+      </div>
       <div class="camp-next"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"><div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div></div>
       <ul class="vlist" hidden>
         <li><a class="vrow" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-prev="for Laughter" data-imgs="assets/piacere/laughter.jpg" data-sub="Piacere · 0:42">
@@ -1148,6 +1173,30 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
     }
     var q = 0; window.addEventListener('scroll', function(){ if(!q) q = requestAnimationFrame(function(){ q = 0; lit(); }); }, {passive:true});
     window.addEventListener('resize', lit); lit();
+  })();
+
+
+  // Film campaign rows: hovering the middle still plays that film, muted, from a chosen moment
+  (function(){
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
+    if(still || !canHover) return;
+    document.querySelectorAll('.fr-mid').forEach(function(a){
+      var box = a.querySelector('.fr-img'), f = null, t = 0;
+      a.addEventListener('mouseenter', function(){
+        if(f) return;
+        var id = a.dataset.yt;
+        f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=1&controls=0&start=' + a.dataset.t + '&loop=1&playlist=' + id + '&playsinline=1&rel=0&modestbranding=1&disablekb=1&iv_load_policy=3';
+        f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.title = ''; f.tabIndex = -1; f.setAttribute('aria-hidden','true');
+        box.appendChild(f);
+        t = setTimeout(function(){ if(f) f.classList.add('on'); }, 900);   // wait out the player's start-up frame
+      });
+      a.addEventListener('mouseleave', function(){
+        clearTimeout(t); if(!f) return;
+        var g = f; f = null; g.classList.remove('on'); setTimeout(function(){ g.remove(); }, 500);
+      });
+    });
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
