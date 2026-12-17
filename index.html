@@ -655,14 +655,14 @@ div.poster.film{cursor:default}
 @media (max-width:900px){.room .head .room-intro{grid-column:1 / -1}}
 
 /* An Hour Is a Room on black: paper text, mint stays as the accent */
-#an-hour-is-a-room.room{background:var(--ink);color:var(--paper)}
-#an-hour-is-a-room .marquee{background:var(--mint);color:var(--ink)}
+#an-hour-is-a-room.room{background:var(--mint);color:var(--ink)}
+#an-hour-is-a-room .marquee{background:var(--ink);color:var(--mint)}
 #an-hour-is-a-room .head .hiar-logo{filter:none;background:none;padding:0}
-#an-hour-is-a-room .ep .cap span{background:var(--mint);color:var(--ink);border-color:var(--mint)}
-#an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:transparent;color:var(--mint)}
-#an-hour-is-a-room :focus-visible{outline-color:var(--paper)}
+#an-hour-is-a-room .ep .cap span{background:var(--ink);color:var(--mint);border-color:var(--ink)}
+#an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:transparent;color:var(--ink)}
+#an-hour-is-a-room :focus-visible{outline-color:var(--ink)}
 /* The fade back to off-white is the bottom of the section's own background, not a band of its own */
-#an-hour-is-a-room.room{background:linear-gradient(to bottom,var(--ink) calc(100% - 120px),#262222 calc(100% - 96px),#454140 calc(100% - 76px),#77726f calc(100% - 56px),#aeaaa6 calc(100% - 38px),#d5d2ce calc(100% - 22px),#e9e7e3 calc(100% - 10px),var(--paper) 100%)}
+#an-hour-is-a-room.room{background:linear-gradient(to bottom,var(--mint) calc(100% - 120px),var(--paper) 100%) var(--mint)}
 .dk-out{display:none}
 
 /* Section labels a touch larger than the other small labels */
@@ -693,6 +693,25 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
 body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.45'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23w%29'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29'/%3E%3C/svg%3E");background-size:260px 260px;animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-3%,2%)}33%{transform:translate(2%,-4%)}50%{transform:translate(-4%,-2%)}67%{transform:translate(4%,3%)}83%{transform:translate(-2%,4%)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
+
+/* An Hour Is a Room: the fade from mint to off-white is a soft, uneven tide rather than a straight band */
+#an-hour-is-a-room.room{position:relative;background:var(--mint);padding-bottom:clamp(150px,15vw,220px)}
+#an-hour-is-a-room.room>.wrap{position:relative;z-index:1}
+#an-hour-is-a-room.room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(240px,24vw,360px);z-index:0;pointer-events:none;
+  background:
+   radial-gradient(42% 70% at 12% 100%,rgba(251,250,248,.95),rgba(251,250,248,0) 72%),
+   radial-gradient(36% 95% at 47% 100%,rgba(251,250,248,.9),rgba(251,250,248,0) 70%),
+   radial-gradient(48% 62% at 80% 100%,rgba(251,250,248,.95),rgba(251,250,248,0) 74%),
+   radial-gradient(30% 85% at 98% 100%,rgba(251,250,248,.8),rgba(251,250,248,0) 70%),
+   linear-gradient(to bottom,rgba(251,250,248,0) 0%,rgba(251,250,248,.08) 25%,rgba(251,250,248,.35) 50%,rgba(251,250,248,.7) 74%,#fbfaf8 100%);
+  background-size:140% 100%,130% 100%,150% 100%,120% 100%,100% 100%;background-repeat:repeat-x;
+  background-position:0 0,0 0,0 0,0 0,0 0;
+  animation:tide 22s ease-in-out infinite alternate}
+@keyframes tide{
+  0%{background-position:0% 0,30% 0,60% 0,100% 0,0 0}
+  50%{background-position:40% 6px,0% 0,90% 10px,70% 0,0 0}
+  100%{background-position:80% 0,50% 8px,30% 0,20% 6px,0 0}}
+@media (prefers-reduced-motion:reduce){#an-hour-is-a-room.room::after{animation:none}}
 </style>
 
 <header class="mast">
@@ -739,7 +758,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;o
       <div class="head">
         <p class="eyebrow">/01 An Hour Is a Room</p>
         <div class="lockup">
-          <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo-light.png" alt="An Hour Is a Room" width="685" height="547"></h2>
+          <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo.png" alt="An Hour Is a Room" width="685" height="547"></h2>
         </div>
         <div class="room-intro"><p class="room-say">A portrait series produced by UNLESS. We spend <em>one unscripted hour</em> with a musician and film whatever happens in it.</p><p class="room-where">Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</p></div>
       </div>
