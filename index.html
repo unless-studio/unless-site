@@ -610,6 +610,14 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
 .fr-cap{display:block;text-align:center;margin-top:14px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 .camp-next{margin-top:clamp(64px,8vw,120px)}
 @media (max-width:700px){.fr{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+/* Film campaigns: the design cards, turned horizontal, two staggered columns */
+.field.films{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field.films .poster:nth-child(3n+2){top:0}
+.field.films .poster:nth-child(even){top:clamp(60px,8vw,140px)}
+.poster.film .art{aspect-ratio:16/9}
+div.poster.film{cursor:default}
+@media (max-width:700px){.field.films{grid-template-columns:minmax(0,1fr)}.field.films .poster:nth-child(even){top:0}}
 </style>
 
 <header class="mast">
@@ -698,24 +706,12 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
     <div class="wrap">
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
       <p class="eyebrow">/03 Film campaigns</p>
-      <div class="frows">
-        <div class="fr" aria-label="Your Meeting Place for Laughter, Piacere, on YouTube">
-          <a class="fr-cell" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/laughter-1.jpg" alt="A cocktail glass on the bar as hands reach across, Piacere" width="964" height="482" loading="lazy"></span><span class="fr-cap">Your Meeting Place for Laughter</span></a>
-          <a class="fr-cell fr-mid" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-yt="29SQgrfHw6I" data-t="19"><span class="fr-img"><img src="assets/piacere/rows/laughter-2.jpg" alt="A woman in profile under blue light, Piacere" width="964" height="482" loading="lazy"></span><span class="fr-cap">Piacere</span></a>
-          <a class="fr-cell" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/laughter-3.jpg" alt="Two friends laughing over drinks, Piacere" width="964" height="482" loading="lazy"></span><span class="fr-cap">Restaurant campaign film</span></a>
-        </div>
-        <div class="fr" aria-label="Your Meeting Place for Rituals, Piacere, on YouTube">
-          <a class="fr-cell" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/rituals-1.jpg" alt="A man reading the newspaper in the Piacere doorway" width="964" height="482" loading="lazy"></span><span class="fr-cap">Your Meeting Place for Rituals</span></a>
-          <a class="fr-cell fr-mid" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-yt="QNDzMaD7kws" data-t="18"><span class="fr-img"><img src="assets/piacere/rows/rituals-2.jpg" alt="The same man, closer, mid-sentence over his paper" width="964" height="482" loading="lazy"></span><span class="fr-cap">Piacere</span></a>
-          <a class="fr-cell" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/rituals-3.jpg" alt="A girl laughing behind her hand on the terrace" width="964" height="482" loading="lazy"></span><span class="fr-cap">Restaurant campaign film</span></a>
-        </div>
-        <div class="fr" aria-label="Your Meeting Place for Ideas, Piacere, on YouTube">
-          <a class="fr-cell" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/ideas-1.jpg" alt="A tea cup on its saucer as a red sleeve passes" width="964" height="482" loading="lazy"></span><span class="fr-cap">Your Meeting Place for Ideas</span></a>
-          <a class="fr-cell fr-mid" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" data-yt="6B24cw-x4LI" data-t="32"><span class="fr-img"><img src="assets/piacere/rows/ideas-2.jpg" alt="A hand with red nails writing in a notebook" width="964" height="482" loading="lazy"></span><span class="fr-cap">Piacere</span></a>
-          <a class="fr-cell" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener"><span class="fr-img"><img src="assets/piacere/rows/ideas-3.jpg" alt="Tea and eggs Benedict from above, a Piacere sugar sachet on the saucer" width="964" height="482" loading="lazy"></span><span class="fr-cap">Restaurant campaign film</span></a>
-        </div>
+      <div class="field films">
+        <a class="poster film" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener"><div class="art has-img"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Laughter</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <a class="poster film" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener"><div class="art has-img"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Rituals</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <a class="poster film" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener"><div class="art has-img"><img src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Ideas</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <div class="poster film"><div class="art has-img"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div>
       </div>
-      <div class="camp-next"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"><div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div></div>
       <ul class="vlist" hidden>
         <li><a class="vrow" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-prev="for Laughter" data-imgs="assets/piacere/laughter.jpg" data-sub="Piacere · 0:42">
           <h3 data-scramble>Your Meeting Place for <em>Laughter</em></h3><span class="t">Piacere, restaurant campaign</span><span class="y">0:42</span>
