@@ -688,6 +688,11 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
 
 /* Contact: the fade into black is the top of its own background, not a band of its own */
 #contact{background:linear-gradient(to bottom,var(--paper) 0,#e9e7e3 10px,#d5d2ce 22px,#aeaaa6 38px,#77726f 56px,#454140 76px,#262222 96px,var(--ink) 120px)}
+
+/* Film grain over the whole site, light and dark sections alike */
+body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.45'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23w%29'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29'/%3E%3C/svg%3E");background-size:260px 260px;animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-3%,2%)}33%{transform:translate(2%,-4%)}50%{transform:translate(-4%,-2%)}67%{transform:translate(4%,3%)}83%{transform:translate(-2%,4%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
 </style>
 
 <header class="mast">
@@ -802,7 +807,6 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
 
   <section id="contact" data-label="Contact">
     <div class="wrap">
-      <p class="eyebrow">/04 Contact</p>
       <h2 class="ask">So, what are we <em>making?</em></h2>
       <ul class="pitch" aria-label="Things we can make together">
         <li class="on">A campaign that has your restaurant fully booked by <em>Friday.</em></li>
