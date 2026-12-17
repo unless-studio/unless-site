@@ -653,6 +653,14 @@ div.poster.film{cursor:default}
 .room .head .room-intro .room-say{margin:0;font-family:var(--title);font-weight:400;font-size:var(--t-sm);line-height:1.1;text-wrap:pretty}
 .room .head .room-intro .room-where{margin:18px 0 0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 @media (max-width:900px){.room .head .room-intro{grid-column:1 / -1}}
+/* Cleaner intro: a smaller logo, the statement as plain text */
+#an-hour-is-a-room .head{padding-block:56px 40px}
+#an-hour-is-a-room .head .hiar-logo{width:clamp(150px,16vw,240px)}
+#an-hour-is-a-room .head .room-intro{grid-column:8 / span 5}
+#an-hour-is-a-room .head .room-intro .room-say{font-family:var(--text);font-size:16px;line-height:1.55;max-width:38ch}
+#an-hour-is-a-room .head .room-intro .room-say em{font-style:normal}
+#an-hour-is-a-room .head .room-intro .room-where{margin-top:14px;opacity:.6}
+@media (max-width:900px){#an-hour-is-a-room .head .room-intro{grid-column:1 / -1}}
 
 /* An Hour Is a Room on black: paper text, mint stays as the accent */
 #an-hour-is-a-room.room{background:var(--mint);color:var(--ink)}
@@ -664,6 +672,8 @@ div.poster.film{cursor:default}
 /* The fade back to off-white is the bottom of the section's own background, not a band of its own */
 #an-hour-is-a-room.room{background:linear-gradient(to bottom,var(--mint) calc(100% - 120px),var(--paper) 100%) var(--mint)}
 .dk-out{display:none}
+/* Design starts close under the mint fade */
+#designed-by-us{padding-top:clamp(32px,4vw,56px)}
 
 /* Section labels a touch larger than the other small labels */
 .eyebrow,.room .head p.eyebrow{font-size:14px}
@@ -693,7 +703,6 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
 body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.45'/%3E%3C/filter%3E%3Cfilter id='b'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23w%29'/%3E%3Crect width='100%25' height='100%25' filter='url%28%23b%29'/%3E%3C/svg%3E");background-size:260px 260px;animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-3%,2%)}33%{transform:translate(2%,-4%)}50%{transform:translate(-4%,-2%)}67%{transform:translate(4%,3%)}83%{transform:translate(-2%,4%)}100%{transform:translate(0,0)}}
 @media (prefers-reduced-motion:reduce){body::after{animation:none}}
-
 /* An Hour Is a Room: the fade from mint to off-white is a soft, uneven tide rather than a straight band */
 #an-hour-is-a-room.room{position:relative;background:var(--mint);padding-bottom:clamp(150px,15vw,220px)}
 #an-hour-is-a-room.room>.wrap{position:relative;z-index:1}
