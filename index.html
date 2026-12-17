@@ -822,7 +822,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 
 /* ===== About: the polaroid, and a handwritten note that folds into a paper plane ===== */
 @font-face{font-family:"UL Hand";src:url(assets/fonts/homemade-apple-latin-400-normal.woff2) format("woff2");font-display:swap}
-:root{--hand:"UL Hand","Homemade Apple","Bradley Hand",cursive;--pen:#1b2236;
+:root{--hand:var(--title);--pen:#1b2236;
   --paper:#f8f5ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .06' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E")}
 .ab-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
 .ab-row>div{grid-column:auto}
@@ -833,7 +833,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 /* the note: a sheet of heavy cotton stationery, printed letterhead, written in pen */
 .note-wrap{position:relative;margin-block:clamp(80px,10vw,150px) clamp(60px,8vw,120px);display:grid;justify-items:center;gap:clamp(24px,3vw,40px)}
 .note-h{margin:0;font-family:var(--title);font-weight:400;font-size:var(--t-md);line-height:1.05;text-align:center}
-.hand{font-family:var(--hand);font-weight:400;color:var(--pen)}
+.hand{font-family:var(--hand);font-style:italic;font-weight:400;color:var(--pen)}
 .note-fly{display:flex;justify-content:center;width:100%}
 .note{position:relative;box-sizing:border-box;width:min(100%,500px);aspect-ratio:1/1.32;display:flex;flex-direction:column;
   padding:clamp(26px,4vw,40px) clamp(24px,4vw,44px) clamp(24px,3.5vw,36px);background:var(--paper);transform:rotate(-1deg);
@@ -844,7 +844,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 .note-head span,.note-lbl,.note-foot small{font-family:var(--text);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(17,16,16,.5)}
 .note p{margin:0}
 .note-dear{font-size:19px;line-height:36px}
-.note textarea,.note input{display:block;width:100%;border:0;outline:0;background:transparent;resize:none;padding:0;margin:0;font-family:var(--hand);font-size:17px;line-height:36px;color:var(--pen);caret-color:var(--pen)}
+.note textarea,.note input{display:block;width:100%;border:0;outline:0;background:transparent;resize:none;padding:0;margin:0;font-family:var(--hand);font-style:italic;font-size:20px;line-height:36px;color:var(--pen);caret-color:var(--pen)}
 .note textarea{flex:1;min-height:144px;overflow:hidden}
 .note ::placeholder{color:rgba(27,34,54,.3)}
 .note-sign{display:grid;grid-template-columns:76px 1fr;align-items:end;border-bottom:1px solid rgba(27,34,54,.14);margin-top:6px}
@@ -1265,12 +1265,11 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
         <p class="note-h">Shoot us a <em>message.</em></p>
         <div class="note-fly"><form class="note" id="noteForm" novalidate>
           <div class="note-head"><b>UNLESS</b><span>hello@unless.studio</span></div>
-          <p class="hand note-dear">Dear UNLESS,</p>
           <label class="sr" for="noteMsg">Your message</label>
           <textarea id="noteMsg" rows="4" placeholder="tell us what you're making..." required></textarea>
           <div class="note-sign"><label class="note-lbl" for="noteName">From</label><input id="noteName" type="text" autocomplete="name" placeholder="your name"></div>
           <div class="note-sign"><label class="note-lbl" for="noteMail">Reply to</label><input id="noteMail" type="email" autocomplete="email" placeholder="you@email.com" required></div>
-          <div class="note-foot"><small>Sending opens your email app with the note written in.</small><button type="submit" class="note-send">Fold<br>&amp; send</button></div>
+          <div class="note-foot"><small>Goes straight to our inbox.</small><button type="submit" class="note-send">Fold<br>&amp; send</button></div>
           <p class="note-err" id="noteErr" role="alert" hidden></p>
         </form></div>
         <div class="note-done" id="noteDone" hidden><p class="hand">Sent. We'll write back soon.</p><button type="button" class="link" id="noteAgain">Write another</button></div>
@@ -1640,10 +1639,22 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
       err.hidden = !problem; err.textContent = problem;
       if(problem){ (msg.value.trim() ? mail : msg).focus(); return; }
       var who = name.value.trim();
-      var href = 'mailto:hello@unless.studio?subject=' + encodeURIComponent('A note' + (who ? ' from ' + who : '')) +
-                 '&body=' + encodeURIComponent('Dear UNLESS,\n\n' + msg.value.trim() + '\n\nFrom, ' + (who || '') + '\nReply to ' + mail.value.trim());
-      var hgt = f.parentNode.offsetHeight;
-      function finish(){ f.classList.remove('blank','gone'); f.parentNode.hidden = true; done.style.minHeight = hgt + 'px'; done.hidden = false; window.location.href = href; }
+      // The note is delivered to hello@unless.studio through FormSubmit (formsubmit.co), sent while the plane folds
+      var sending = fetch('https://formsubmit.co/ajax/hello@unless.studio', {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({ name: who || '(no name)', email: mail.value.trim(), message: msg.value.trim(),
+          _subject: 'A note from the website' + (who ? ', ' + who : ''), _replyto: mail.value.trim(), _template: 'box', _captcha: 'false' })
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status); }); });
+      sending.catch(function(){});
+      var hgt = f.parentNode.offsetHeight, btn = f.querySelector('.note-send'); btn.disabled = true;
+      function finish(){
+        sending.then(function(){
+          f.classList.remove('blank','gone'); f.parentNode.hidden = true; done.style.minHeight = hgt + 'px'; done.hidden = false; btn.disabled = false;
+        }, function(){
+          f.classList.remove('blank','gone'); btn.disabled = false; err.hidden = false;
+          err.textContent = "The note didn't go through. Try again, or write to hello@unless.studio.";
+        });
+      }
       if(still || !f.animate){ finish(); return; }
       f.classList.add('blank');
       setTimeout(function(){ f.classList.add('gone'); fold(finish); }, 320);
