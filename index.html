@@ -462,6 +462,14 @@ html.is-proj footer{margin-top:24px}
 .ep .desc{margin:6px 0 0;font-size:15px;line-height:1.4}
 .ep .cap b{font-family:var(--room-name);font-weight:500;font-size:clamp(34px,3.4vw,46px);line-height:1;letter-spacing:.03em}
 .ep .cap{align-items:baseline}
+/* Home episodes: names live on the thumbnails, so the caption is a Full film button with the description beside it */
+#an-hour-is-a-room .ep{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
+#an-hour-is-a-room .ep .thumb{grid-column:1 / -1}
+#an-hour-is-a-room .ep .cap{margin-top:20px}
+#an-hour-is-a-room .ep .cap b{display:none}
+#an-hour-is-a-room .ep .cap span{display:inline-block;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:var(--ink);color:var(--mint);border:1px solid var(--ink);padding:11px 16px 10px;transition:background-color .25s,color .25s}
+#an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:transparent;color:var(--ink)}
+#an-hour-is-a-room .ep .desc{margin:20px 0 0}
 .next{margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:baseline}
 .next .small{grid-column:1 / span 3}
 .next p{grid-column:4 / span 9;margin:0;font-family:var(--room-name);font-size:clamp(40px,6vw,88px);line-height:.95}
@@ -552,6 +560,22 @@ footer .small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-t
 #contact{margin-inline:var(--inset)}
 #contact .link:hover{background:var(--paper);color:var(--ink)}
 footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
+
+/* ===== One type system for the landing page: three title sizes, two text sizes, one label style ===== */
+:root{--t-lg:clamp(40px,5.6vw,88px);--t-md:clamp(30px,3.6vw,52px);--t-sm:clamp(26px,2.4vw,36px)}
+/* titles (Mazius) */
+.svc .svc-say,.camp-t,#contact .ask{font-size:var(--t-lg);line-height:1.02;letter-spacing:0}
+.pitch li,#contact .big,.camp-next h3{font-size:var(--t-md);line-height:1.05}
+.poster h3,.cf-cap b{font-size:var(--t-sm);font-style:normal;line-height:1}
+/* text (Cy) */
+.room .head p:not(.eyebrow),.lines>div,.camp-head p,.ep .desc,.more span{font-size:16px;font-weight:400}
+.poster p,.cf-cap span,.svc-list,.svc-list li,#contact .shoot,.camp-next p{font-size:14px;font-weight:500}
+/* labels and buttons (mono) */
+.eyebrow,.room .head p.eyebrow,.cf-play,footer .small,.lines b,.pj-meta dt,.now,.link,.more .link,.thumb .dur{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
+#an-hour-is-a-room .ep .cap span{font-size:11px}
+/* calmer cards: the opening reel is the only place things tilt */
+.p1 .art,.p2 .art,.p3 .art,.p4 .art,.p5 .art{transform:none}
+.poster:hover .art{transform:scale(1.02)!important}
 </style>
 
 <header class="mast">
