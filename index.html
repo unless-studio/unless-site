@@ -436,7 +436,8 @@ html.is-proj footer{margin-top:24px}
 .thumb .dur{position:absolute;right:10px;top:10px;background:var(--ink);color:var(--mint);font-weight:500;font-size:12px;padding:3px 7px}
 .ep .cap{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:500}
 .ep .desc{margin:6px 0 0;font-size:15px;line-height:1.4}
-.ep .cap b{font-family:var(--room-name);font-weight:500;font-size:30px;line-height:1}
+.ep .cap b{font-family:var(--room-name);font-weight:500;font-size:clamp(34px,3.4vw,46px);line-height:1;letter-spacing:.03em}
+.ep .cap{align-items:baseline}
 .next{margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:baseline}
 .next .small{grid-column:1 / span 3}
 .next p{grid-column:4 / span 9;margin:0;font-family:var(--room-name);font-size:clamp(40px,6vw,88px);line-height:.95}
@@ -501,18 +502,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   *,*::before,*::after{animation:none!important;transition:none!important}
   .poster{transform:none!important}
 }
-
-/* ===== Dark site (trial): the whole site on black. Sou Studios (cream) and An Hour Is a Room (mint) keep their own grounds ===== */
-:root{--night:#0e0d0d;--day:#f4f1ea}
-body,body::before{background:var(--night);color:var(--day)}
-html.is-ss body,html.is-ss body::before{background:#f2e8e5;color:var(--ink)}
-:focus-visible{outline-color:var(--day)}
-.link{background-image:linear-gradient(currentColor,currentColor)}
-.now{background:var(--day);color:var(--night)}
-.poster .art{background:#1c1b1b}
-.peek,.barpeek img{filter:invert(1)}
-.vinline,.follow{background:#1c1b1b}
-.sm-band,.sm-cap{background:var(--night);color:var(--day)}
 </style>
 
 <header class="mast">
@@ -878,7 +867,7 @@ html.is-ss body,html.is-ss body::before{background:#f2e8e5;color:var(--ink)}
   <section id="studio-about" class="aboutpage" data-label="About">
     <div class="wrap">
       <h1 class="atitle">Two sisters, <em>no fixed address.</em></h1>
-      <figure class="about-reel"><video id="aboutReel" src="assets/about-reel-dark.mp4" poster="assets/about-reel-dark-poster.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="UNLESS in motion: the bug monogram opens into the SZ heart, the heart fills with flashes of this year's work, then the full UNLESZ wordmark unfolds from it"></video></figure>
+      <figure class="about-reel"><video id="aboutReel" src="assets/about-reel.mp4" poster="assets/about-reel-poster.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="UNLESS in motion: the bug monogram opens into the SZ heart, the heart fills with flashes of this year's work, then the full UNLESZ wordmark unfolds from it"></video></figure>
       <div class="about"><div>
         <p>UNLESS is a global, nomadic design and production studio founded by two sisters whose backgrounds in film, design and architecture are united by a commitment to conceptual rigor.</p>
         <p>The same people who pitch the idea direct it, shoot it, edit it and design around it.</p>
@@ -1244,7 +1233,7 @@ html.is-ss body,html.is-ss body::before{background:#f2e8e5;color:var(--ink)}
       const stage = reel.querySelector('.reel-stage'), hint = reel.querySelector('.reel-hint');
       const phrases = [...reel.querySelectorAll('.reel-p')];
       const colors = { films: [15,15,16], identities: [47,180,207], campaigns: [248,242,218], universes: [112,124,226] };
-      const paper = [14,13,13], ink = [17,16,16], light = [244,242,238];
+      const paper = [251,250,248], ink = [17,16,16], light = [244,242,238];
       const slots = [[-.34,-.3,-6],[.0,-.36,3],[.34,-.29,-3],[-.22,.32,4],[.25,.33,-5]];
       const groups = {}; reel.querySelectorAll('.reel-g').forEach(g => groups[g.dataset.g] = [...g.querySelectorAll('.reel-c')]);
       const keyed = phrases.map((el, i) => ({ el, i, cards: groups[el.dataset.g] || [], col: colors[el.dataset.g] }));
