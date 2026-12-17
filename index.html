@@ -265,19 +265,19 @@ section{padding-block:120px 0}
 .dhead h2{font-size:clamp(52px,10vw,168px);white-space:nowrap}
 .dhead p{font-size:clamp(15px,1.3vw,18px);padding-bottom:.6em}
 /* Design portfolio: two large staggered columns, the right one set lower */
-.field{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,7vw,140px);row-gap:clamp(64px,9vw,160px);padding-bottom:clamp(120px,16vw,280px)}
+.field{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3.5vw,64px);row-gap:clamp(48px,6vw,104px);padding-bottom:clamp(60px,8vw,140px)}
 .poster{position:relative;display:block;text-decoration:none;width:100%;will-change:transform}
-.poster:nth-child(even){top:clamp(120px,16vw,280px)}
+.poster:nth-child(3n+2){top:clamp(60px,8vw,140px)}
 .poster .art{aspect-ratio:4/5;background:var(--ink);color:var(--paper);display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:500;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
-.poster h3{margin:22px 0 0;font-family:var(--title);font-weight:400;font-size:clamp(36px,4.2vw,68px);line-height:1}
-.poster p{margin:8px 0 0;font-size:16px;font-weight:500}
+.poster h3{margin:16px 0 0;font-family:var(--title);font-weight:400;font-size:clamp(26px,2.6vw,42px);line-height:1}
+.poster p{margin:6px 0 0;font-size:14px;font-weight:500}
 .poster .art.has-img{padding:0;overflow:hidden}
 .poster .art.has-img img,.poster .art.has-img video{display:block;width:100%;height:100%;object-fit:cover}
 .poster:hover{z-index:5}
 .poster:hover .art{transform:rotate(0deg) scale(1.03)!important}
 .poster:hover h3{font-style:italic}
 .p1 .art{transform:rotate(-1.5deg)}.p2 .art{transform:rotate(1.2deg)}.p3 .art{transform:rotate(-1deg)}.p4 .art{transform:rotate(1.5deg)}.p5 .art{transform:rotate(-1.2deg)}
-.p5{grid-column:1 / span 1}
+
 
 /* An Hour Is a Room: its own world */
 .room{background:var(--mint);color:var(--ink);padding-block:0 120px;margin-top:0;overflow:hidden}
@@ -453,15 +453,22 @@ html.is-proj footer{margin-top:24px}
 .pitch li.on{visibility:visible;transform:none;transition:transform .75s cubic-bezier(.65,0,.35,1)}
 .pitch li.out{visibility:visible;transform:translateY(-105%);transition:transform .75s cubic-bezier(.65,0,.35,1)}
 .shoot{margin:56px 0 6px;font-weight:500;font-size:16px}
-.big{display:block;font-family:var(--title);font-size:clamp(40px,8.4vw,132px);line-height:1;margin:0 0 40px;user-select:all;word-break:break-word;cursor:copy}
+.big{display:block;font-family:var(--title);font-size:clamp(28px,3.8vw,56px);line-height:1.1;margin:0 0 40px;user-select:all;word-break:break-word;cursor:copy}
 .big:hover{font-style:italic}
 .lines{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .lines a{text-decoration:none}
 .lines a:hover{font-style:italic}
 .lines b{display:block;font-weight:700;font-size:13px;margin-bottom:2px}
-footer{margin-top:120px;overflow:hidden}
+/* Contact sits on the black of the footer, so the two read as one closing block */
+#contact{background:var(--ink);color:var(--paper);padding-bottom:clamp(80px,9vw,120px)}
+#contact :focus-visible{outline-color:var(--paper)}
+body:has(#homeview:not([hidden])) footer{margin-top:0}
+footer{margin-top:120px;overflow:hidden;background:var(--ink);color:var(--paper)}
+/* On the black footer the logo film and its bug are inverted so they read white */
+footer .endmark video{filter:invert(1);mix-blend-mode:normal}
+footer .rise img{filter:invert(1)}
 .endmark{margin:0;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:8px 0}
-.endmark video{display:block;width:100%;max-width:100%;height:auto;mix-blend-mode:darken}
+.endmark video{display:block;width:100%;max-width:100%;height:auto}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:24px}
 
 @media (max-width:900px){
@@ -479,7 +486,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   .vlist:hover .vrow:not(:hover){opacity:1}
   .field{grid-template-columns:minmax(0,1fr);row-gap:56px;padding-bottom:0}
   .poster{transform:none!important}
-  .poster:nth-child(even){top:0}
+  .poster:nth-child(3n+2){top:0}
   section{padding-block:80px 0}
   .room{margin-top:80px}
 }
@@ -494,6 +501,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   *,*::before,*::after{animation:none!important;transition:none!important}
   .poster{transform:none!important}
 }
+
+/* ===== Dark site (trial): the whole site on black. Sou Studios (cream) and An Hour Is a Room (mint) keep their own grounds ===== */
+:root{--night:#0e0d0d;--day:#f4f1ea}
+body,body::before{background:var(--night);color:var(--day)}
+html.is-ss body,html.is-ss body::before{background:#f2e8e5;color:var(--ink)}
+:focus-visible{outline-color:var(--day)}
+.link{background-image:linear-gradient(currentColor,currentColor)}
+.now{background:var(--day);color:var(--night)}
+.poster .art{background:#1c1b1b}
+.peek,.barpeek img{filter:invert(1)}
+.vinline,.follow{background:#1c1b1b}
+.sm-band,.sm-cap{background:var(--night);color:var(--day)}
 </style>
 
 <header class="mast">
@@ -555,13 +574,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
   <section id="designed-by-us" data-label="Designed by <em>Us</em>">
     <div class="wrap">
-      <header class="shead dhead"><h2>Designed by <em>Us</em></h2><p>Identities, posters and artwork</p></header>
+      <h2 class="sr">Designed by Us: identities, posters and artwork</h2>
       <div class="field">
-        <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity for Go Nimbly · 2026</p></a>
-        <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster series, studio project · 2026</p></a>
-        <a class="poster p3" href="#georgian-culture-days" data-speed=".16"><div class="art has-img"><video class="cover-vid" src="assets/gcd/cover.mp4" poster="assets/gcd/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Georgian Culture Days festival identity: hand-painted Georgian motifs around the wordmark"></video></div><h3 data-scramble>Georgian Culture Days</h3><p>Festival identity</p></a>
-        <a class="poster p4" href="#radio-paradis" data-speed="-.12"><img class="peek" src="assets/bugs/bug-32.png" alt="" aria-hidden="true"><div class="art has-img"><video class="cover-vid" src="assets/radio-paradis/cover.mp4" poster="assets/radio-paradis/cover-poster.jpg" width="600" height="748" muted loop playsinline autoplay preload="metadata" aria-label="I listen to Radio Paradis stickers piling up"></video></div><h3 data-scramble>Radio Paradis</h3><p>Identity for a Paris community radio · 2026</p></a>
-        <a class="poster p5" href="#sou-studios" data-speed=".06"><div class="art has-img"><video class="cover-vid" src="assets/sou/cover.mp4" poster="assets/sou/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Sou Studios logo animation: a hand-drawn circle of people turns into a sun, then into the Sou Studios wordmark, in orange over a foggy landscape"></video></div><h3 data-scramble>Sou Studios</h3><p>Identity and hand-drawn logo animation</p></a>
+        <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity, motion and signage · Brooklyn</p></a>
+        <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster system and motion · Seoul</p></a>
+        <a class="poster p3" href="#georgian-culture-days" data-speed=".16"><div class="art has-img"><video class="cover-vid" src="assets/gcd/cover.mp4" poster="assets/gcd/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Georgian Culture Days festival identity: hand-painted Georgian motifs around the wordmark"></video></div><h3 data-scramble>Georgian Culture Days</h3><p>Festival identity, posters and merchandise · Tallinn</p></a>
+        <a class="poster p4" href="#radio-paradis" data-speed="-.12"><img class="peek" src="assets/bugs/bug-32.png" alt="" aria-hidden="true"><div class="art has-img"><video class="cover-vid" src="assets/radio-paradis/cover.mp4" poster="assets/radio-paradis/cover-poster.jpg" width="600" height="748" muted loop playsinline autoplay preload="metadata" aria-label="I listen to Radio Paradis stickers piling up"></video></div><h3 data-scramble>Radio Paradis</h3><p>Radio identity, posters and social · Paris</p></a>
+        <a class="poster p5" href="#sou-studios" data-speed=".06"><div class="art has-img"><video class="cover-vid" src="assets/sou/cover.mp4" poster="assets/sou/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Sou Studios logo animation: a hand-drawn circle of people turns into a sun, then into the Sou Studios wordmark, in orange over a foggy landscape"></video></div><h3 data-scramble>Sou Studios</h3><p>Logo system and hand-drawn animation · Los Angeles</p></a>
       </div>
     </div>
   </section>
@@ -859,7 +878,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <section id="studio-about" class="aboutpage" data-label="About">
     <div class="wrap">
       <h1 class="atitle">Two sisters, <em>no fixed address.</em></h1>
-      <figure class="about-reel"><video id="aboutReel" src="assets/about-reel.mp4" poster="assets/about-reel-poster.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="UNLESS in motion: the bug monogram opens into the SZ heart, the heart fills with flashes of this year's work, then the full UNLESZ wordmark unfolds from it"></video></figure>
+      <figure class="about-reel"><video id="aboutReel" src="assets/about-reel-dark.mp4" poster="assets/about-reel-dark-poster.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="UNLESS in motion: the bug monogram opens into the SZ heart, the heart fills with flashes of this year's work, then the full UNLESZ wordmark unfolds from it"></video></figure>
       <div class="about"><div>
         <p>UNLESS is a global, nomadic design and production studio founded by two sisters whose backgrounds in film, design and architecture are united by a commitment to conceptual rigor.</p>
         <p>The same people who pitch the idea direct it, shoot it, edit it and design around it.</p>
@@ -1225,7 +1244,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       const stage = reel.querySelector('.reel-stage'), hint = reel.querySelector('.reel-hint');
       const phrases = [...reel.querySelectorAll('.reel-p')];
       const colors = { films: [15,15,16], identities: [47,180,207], campaigns: [248,242,218], universes: [112,124,226] };
-      const paper = [251,250,248], ink = [17,16,16], light = [244,242,238];
+      const paper = [14,13,13], ink = [17,16,16], light = [244,242,238];
       const slots = [[-.34,-.3,-6],[.0,-.36,3],[.34,-.29,-3],[-.22,.32,4],[.25,.33,-5]];
       const groups = {}; reel.querySelectorAll('.reel-g').forEach(g => groups[g.dataset.g] = [...g.querySelectorAll('.reel-c')]);
       const keyed = phrases.map((el, i) => ({ el, i, cards: groups[el.dataset.g] || [], col: colors[el.dataset.g] }));
