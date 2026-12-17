@@ -170,7 +170,7 @@ p,li,dd,figcaption,h1,h2,h3{text-wrap:pretty}
 .reel-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--paper);color:var(--ink)}
 .reel-track{position:absolute;inset:0;z-index:3}
 .reel h1{font-family:var(--title);font-weight:400;line-height:1;letter-spacing:.005em;margin:0;color:inherit}
-.reel-p{position:absolute;left:50%;top:50%;width:min(92vw,1500px);text-align:center;text-wrap:balance;transform:translate(-50%,-50%);will-change:transform,opacity}
+.reel-p{position:absolute;left:50%;top:calc(50% + var(--mh,72px) / 2);width:min(92vw,1500px);text-align:center;text-wrap:balance;transform:translate(-50%,-50%);will-change:transform,opacity}
 .reel .rp-long{font-size:clamp(44px,7.4vw,132px);line-height:1.02}
 .reel .rp-key{font-size:clamp(68px,13vw,236px);line-height:.98}.reel .rp-mid{font-size:clamp(68px,9.4vw,180px)}
 .reel h1 em .w{padding-right:.06em}
@@ -1236,11 +1236,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
         total = phrases.length * HOLD + (phrases.length - 1) * MOVE;
         reel.style.height = (stage.offsetHeight + total) + 'px';
         const small = W < 700;
+        // cards live in the space below the transparent header, never behind the menu
+        const top = (mast ? mast.offsetHeight : 72), A = H - top, gap = small ? 14 : 24;
         keyed.forEach(k => k.cards.forEach((c, i) => {
           const r = (+c.getAttribute('width')) / (+c.getAttribute('height'));
-          const h = (small ? H * .19 : H * .3) * (r > 1.2 ? .82 : 1.12), w = h * r;
+          const h = (small ? A * .19 : A * .3) * (r > 1.2 ? .82 : 1.12), w = h * r;
           c.style.width = w + 'px';
-          const sl = slots[i]; c._x = W * (.5 + sl[0] * (small ? 1.25 : 1)) - w / 2; c._y = H * (.5 + sl[1] * (small ? 1.1 : 1)) - h / 2; c._r = sl[2]; c._k = 1 + ((i * 7) % 5) * .09;
+          const sl = slots[i]; c._x = W * (.5 + sl[0] * (small ? 1.25 : 1)) - w / 2; c._r = sl[2]; c._k = 1 + ((i * 7) % 5) * .09;
+          const rad = Math.abs(sl[2]) * Math.PI / 180, ext = (h * Math.cos(rad) + w * Math.sin(rad)) / 2;   // half the height of the tilted card
+          let cy = top + A * (.5 + sl[1] * (small ? 1.1 : 1));
+          cy = Math.max(top + gap + ext, Math.min(H - gap - ext, cy));
+          c._y = cy - h / 2;
         }));
         draw();
       }
