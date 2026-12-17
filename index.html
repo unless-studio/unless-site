@@ -820,6 +820,61 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 .pfs-card .pf-cap{transition:opacity .3s}
 .pfs-card.wide .pf-cap h3{margin-top:10px}
 @media (max-width:700px){.pfs{height:auto!important}.pfs-stage{position:static;height:auto;overflow:visible;display:grid;gap:40px}.pfs-card{position:static;transform:none!important;width:auto!important}.pfs-card .pf-cap{opacity:1!important}}
+
+/* ===== About: the polaroid, and a handwritten note that folds into a paper plane ===== */
+@font-face{font-family:"UL Hand";src:url(assets/fonts/caveat-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"UL Hand";src:url(assets/fonts/caveat-latin-ext-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--hand:"UL Hand","Caveat","Bradley Hand","Segoe Print",cursive;--pen:#1f2a44}
+.ab-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ab-row>div{grid-column:auto}
+.polaroid{position:relative;margin:0;justify-self:center;width:min(100%,400px);transform:rotate(3deg);transition:transform .6s cubic-bezier(.2,.7,.1,1);filter:drop-shadow(0 18px 30px rgba(0,0,0,.22))}
+.polaroid img{display:block;width:100%;height:auto}
+.polaroid:hover{transform:rotate(0deg) translateY(-6px) scale(1.02)}
+.tape{position:absolute;left:50%;top:-14px;width:34%;height:34px;transform:translateX(-50%) rotate(-4deg);background:rgba(236,230,214,.78);box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:1;clip-path:polygon(2% 8%,98% 0,100% 92%,0 100%)}
+/* the note */
+.note-wrap{position:relative;margin-block:clamp(80px,10vw,150px) clamp(60px,8vw,120px);display:grid;justify-items:center;gap:clamp(20px,3vw,36px)}
+.note-h{margin:0;font-family:var(--title);font-weight:400;font-size:var(--t-md);line-height:1.05;text-align:center}
+.hand{font-family:var(--hand);font-weight:500;color:var(--pen)}
+.note{position:relative;width:min(100%,620px);padding:clamp(28px,4vw,48px) clamp(26px,4vw,52px) clamp(24px,3vw,36px);transform:rotate(-1.2deg);
+  background:#fffdf6 repeating-linear-gradient(to bottom,transparent 0,transparent 37px,rgba(70,110,170,.18) 37px,rgba(70,110,170,.18) 38px) 0 30px/100% auto;
+  box-shadow:0 1px 1px rgba(0,0,0,.06),0 18px 40px rgba(0,0,0,.16);font-size:28px;line-height:38px;
+  clip-path:polygon(0 0,50% 0,100% 0,100% 100%,50% 100%,0 100%)}
+.note::before{content:"";position:absolute;top:0;bottom:0;left:clamp(18px,3vw,38px);width:1px;background:rgba(200,80,80,.35)}
+.note p{margin:0}
+.note-dear{font-size:30px}
+.note textarea,.note input{display:block;width:100%;border:0;outline:0;background:transparent;resize:none;padding:0;margin:0;font:inherit;font-family:var(--hand);font-weight:500;line-height:38px;color:var(--pen);caret-color:var(--pen)}
+.note textarea{min-height:152px;overflow:hidden}
+.note ::placeholder{color:rgba(31,42,68,.32)}
+.note-sign{display:flex;gap:.4em;align-items:baseline}
+.note-sign label{flex:none}
+.note-foot{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:22px}
+.note-send{all:unset;cursor:pointer;font-family:var(--hand);font-size:30px;line-height:1;color:var(--pen);padding:6px 4px;background:linear-gradient(var(--pen),var(--pen)) 0 100%/100% 2px no-repeat;transition:transform .3s}
+.note-send:hover,.note-send:focus-visible{transform:rotate(-3deg) scale(1.06)}
+.note-foot small{font-size:12px;font-weight:500;letter-spacing:.02em;color:rgba(17,16,16,.55)}
+.note-err{margin:10px 0 0;font-family:var(--text);font-size:13px;font-weight:500;color:#b3261e}
+.note-done{text-align:center;font-size:34px;line-height:1.2;display:grid;gap:18px;justify-items:center}
+.note-done p{margin:0}
+/* fold and fly */
+.note.folding{animation:fold .95s cubic-bezier(.6,0,.3,1) forwards;pointer-events:none}
+.note-fly{display:flex;justify-content:center;width:100%;filter:drop-shadow(0 10px 18px rgba(0,0,0,.18))}
+.note{box-shadow:none}
+.note.folding>*{transition:opacity .25s;opacity:0}
+.note.folding{background:#fffdf6}
+.note.folding::before{opacity:0}
+.note.flying{clip-path:polygon(0 6%,48% 34%,100% 50%,100% 50%,48% 66%,0 94%);
+  background:linear-gradient(to bottom,transparent calc(50% - 1px),rgba(0,0,0,.28) 50%,transparent calc(50% + 1px)),linear-gradient(to bottom,#fffdf6 50%,#e9e3d6 50%);
+  animation:fly 1.25s cubic-bezier(.55,.05,.7,.35) forwards}
+@keyframes fold{
+  0%{clip-path:polygon(0 0,50% 0,100% 0,100% 100%,50% 100%,0 100%);transform:rotate(-1.2deg) scale(1)}
+  45%{clip-path:polygon(0 0,50% 18%,100% 0,100% 100%,50% 82%,0 100%);transform:rotate(-1deg) scale(.82,.6)}
+  100%{clip-path:polygon(0 6%,48% 34%,100% 50%,100% 50%,48% 66%,0 94%);transform:rotate(-8deg) scale(.42,.24)}}
+@keyframes fly{
+  0%{transform:rotate(-8deg) scale(.42,.24);opacity:1}
+  25%{transform:translate(4vw,2vh) rotate(4deg) scale(.4,.23)}
+  100%{transform:translate(70vw,-80vh) rotate(-28deg) scale(.22,.13);opacity:0}}
+@media (max-width:900px){.ab-row{grid-template-columns:minmax(0,1fr)}.polaroid{width:min(82%,360px)}}
+@media (max-width:700px){.note{font-size:24px;line-height:34px;background-size:100% auto;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(70,110,170,.18) 33px,rgba(70,110,170,.18) 34px)}.note textarea,.note input{line-height:34px}.note-dear{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.note.folding,.note.flying{animation:none;opacity:0}.polaroid,.polaroid:hover{transition:none}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1206,10 +1261,29 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
     <div class="wrap">
       <h1 class="atitle">Two sisters, <em>no fixed address.</em></h1>
       <figure class="about-reel"><video id="aboutReel" src="assets/about-reel.mp4" poster="assets/about-reel-poster.jpg" width="1920" height="1080" muted loop playsinline preload="metadata" aria-label="UNLESS in motion: the bug monogram opens into the SZ heart, the heart fills with flashes of this year's work, then the full UNLESZ wordmark unfolds from it"></video></figure>
-      <div class="about"><div>
+      <div class="about ab-row"><div>
         <p>UNLESS is a global, nomadic design and production studio founded by two sisters whose backgrounds in film, design and architecture are united by a commitment to conceptual rigor.</p>
         <p>The same people who pitch the idea direct it, shoot it, edit it and design around it.</p>
-      </div></div>
+      </div>
+      <figure class="polaroid"><span class="tape" aria-hidden="true"></span><img src="assets/about/polaroid.jpg" alt="A Polaroid of two young women with long curly hair, one in a brown camisole and one in a white off-shoulder top, in front of a weathered wall and an ornate wrought-iron door" width="900" height="1094" loading="lazy"></figure></div>
+
+      <div class="note-wrap" id="note">
+        <p class="note-h">Shoot us a <em>message.</em></p>
+        <div class="note-fly"><form class="note" id="noteForm" novalidate>
+          <p class="hand note-dear">Dear UNLESS,</p>
+          <label class="sr" for="noteMsg">Your message</label>
+          <textarea id="noteMsg" class="hand" rows="4" placeholder="Tell us what you're making..." required></textarea>
+          <div class="note-sign">
+            <label class="hand" for="noteName">From,</label><input id="noteName" class="hand" type="text" autocomplete="name" placeholder="your name">
+          </div>
+          <div class="note-sign">
+            <label class="hand" for="noteMail">Write back to</label><input id="noteMail" class="hand" type="email" autocomplete="email" placeholder="you@email.com" required>
+          </div>
+          <div class="note-foot"><button type="submit" class="note-send hand">Fold &amp; send</button><small>Opens your email app with the note written in.</small></div>
+          <p class="note-err" id="noteErr" role="alert" hidden></p>
+        </form></div>
+        <div class="note-done" id="noteDone" hidden><p class="hand">Sent. We'll write back soon.</p><button type="button" class="link" id="noteAgain">Write another</button></div>
+      </div>
     </div>
   </section>
 
@@ -1351,9 +1425,12 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
       for(var i = 0; i < els.length; i++){
         var el = els[i]; if(mast.contains(el)) continue;
         var t = el.tagName;
-        if(t === 'VIDEO' || t === 'CANVAS' || t === 'IMG'){ var ml = media(el, x, y); if(ml !== null) return ml; continue; }
+        if(t === 'VIDEO' || t === 'CANVAS' || t === 'IMG'){ var ml = media(el, x, y); if(ml !== null){ if(/invert\(1\)/.test(getComputedStyle(el).filter)) ml = 1 - ml; return ml; } continue; }
         for(var a = el; a && a !== document.documentElement; a = a.parentElement){
-          var cs = getComputedStyle(a), l = lum(cs.backgroundColor);
+          var cs = getComputedStyle(a);
+          // Contact is black under its fade: light at the very top, dark once the fade has passed its middle
+          if(a.id === 'contact') return (y - a.getBoundingClientRect().top) > parseFloat(cs.paddingTop) * .5 ? .07 : .95;
+          var l = lum(cs.backgroundColor);
           if(l !== null) return l;
         }
         break;
@@ -1514,6 +1591,38 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
     var q = 0; window.addEventListener('scroll', function(){ if(!q) q = requestAnimationFrame(function(){ q = 0; tick(); }); }, {passive:true});
     window.addEventListener('resize', function(){ layout(); tick(); });
     render('stack');
+  })();
+
+
+  // About: the note grows as you write, then folds into a paper plane and flies off when sent
+  (function(){
+    var f = document.getElementById('noteForm'); if(!f) return;
+    var msg = document.getElementById('noteMsg'), name = document.getElementById('noteName'), mail = document.getElementById('noteMail');
+    var err = document.getElementById('noteErr'), done = document.getElementById('noteDone');
+    function grow(){ msg.style.height = 'auto'; msg.style.height = Math.max(152, msg.scrollHeight) + 'px'; }
+    msg.addEventListener('input', grow);
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      var problem = !msg.value.trim() ? 'Write us a few words first.' : (!mail.value.trim() || !mail.checkValidity()) ? 'Add an email so we can write back.' : '';
+      err.hidden = !problem; err.textContent = problem;
+      if(problem){ (msg.value.trim() ? mail : msg).focus(); return; }
+      var who = name.value.trim();
+      var href = 'mailto:hello@unless.studio?subject=' + encodeURIComponent('A note' + (who ? ' from ' + who : '')) +
+                 '&body=' + encodeURIComponent('Dear UNLESS,\n\n' + msg.value.trim() + '\n\nFrom, ' + (who || '') + '\nWrite back to ' + mail.value.trim());
+      function finish(){
+        f.hidden = true; f.classList.remove('folding','flying'); done.hidden = false;
+        window.location.href = href;
+      }
+      if(still){ finish(); return; }
+      err.hidden = true;
+      f.classList.add('folding');
+      setTimeout(function(){ f.classList.remove('folding'); f.classList.add('flying'); }, 950);
+      setTimeout(finish, 2250);
+    });
+    document.getElementById('noteAgain').addEventListener('click', function(){
+      msg.value = ''; done.hidden = true; f.hidden = false; grow(); msg.focus();
+    });
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
