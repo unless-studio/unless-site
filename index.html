@@ -661,6 +661,12 @@ div.poster.film{cursor:default}
 #an-hour-is-a-room .head .room-intro .room-say em{font-style:normal}
 #an-hour-is-a-room .head .room-intro .room-where{margin-top:14px;opacity:.6}
 @media (max-width:900px){#an-hour-is-a-room .head .room-intro{grid-column:1 / -1}}
+/* The intro starts where the second episode column starts, its last line level with the logo's foot */
+@media (min-width:901px){
+  #an-hour-is-a-room .head{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;align-items:end}
+  #an-hour-is-a-room .head .lockup{grid-column:1}
+  #an-hour-is-a-room .head .room-intro{grid-column:2}
+}
 
 /* An Hour Is a Room on black: paper text, mint stays as the accent */
 #an-hour-is-a-room.room{background:var(--mint);color:var(--ink)}
@@ -721,6 +727,22 @@ body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;o
   50%{background-position:40% 6px,0% 0,90% 10px,70% 0,0 0}
   100%{background-position:80% 0,50% 8px,30% 0,20% 6px,0 0}}
 @media (prefers-reduced-motion:reduce){#an-hour-is-a-room.room::after{animation:none}}
+/* What we do: centred, the statement at the medium title size */
+.svc .svc-grid{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:0}
+.svc .eyebrow.rule{margin:0 0 clamp(20px,2.4vw,32px)}
+.svc .svc-say{font-size:var(--t-md);line-height:1.08;max-width:24ch;margin-inline:auto;text-wrap:balance}
+.svc .svc-list{justify-content:center}
+
+/* Design: a large centred Mazius line holds still while the project cards, with soft shadows, pass over it */
+#designed-by-us .d-big{position:sticky;top:calc(50vh - .9em);z-index:0;margin:0 auto calc(-1 * clamp(70px,8vw,150px));max-width:14ch;text-align:center;font-family:var(--title);font-weight:400;font-size:clamp(52px,10vw,176px);line-height:.98;letter-spacing:0;text-wrap:balance}
+#designed-by-us .field{z-index:1}
+/* Film: the same held centred line, the film cards passing over it */
+#shot-by-us .d-big{position:sticky;top:calc(50vh - .9em);z-index:0;margin:0 auto calc(-1 * clamp(70px,8vw,150px));max-width:14ch;text-align:center;font-family:var(--title);font-weight:400;font-size:clamp(52px,10vw,176px);line-height:.98;letter-spacing:0;text-wrap:balance}
+#shot-by-us .field{z-index:1}
+#shot-by-us .poster .art{box-shadow:0 18px 44px rgba(0,0,0,.28)}
+#shot-by-us .poster h3,#shot-by-us .poster p{position:relative;display:block;width:fit-content;background:var(--paper);padding-right:.3em}
+#designed-by-us .poster .art{box-shadow:0 18px 44px rgba(0,0,0,.28)}
+#designed-by-us .poster h3,#designed-by-us .poster p{position:relative;display:block;width:fit-content;background:var(--paper);padding-right:.3em}
 </style>
 
 <header class="mast">
@@ -784,7 +806,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;o
   <section id="designed-by-us" data-label="Designed by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Designed by Us: identities, posters and artwork</h2>
-      <p class="eyebrow">Design</p>
+      <p class="d-big" aria-hidden="true">Identities, posters <em>and motion</em></p>
       <div class="field">
         <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity, motion and signage · Brooklyn</p></a>
         <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster system and motion · Seoul</p></a>
@@ -808,7 +830,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:8;pointer-events:none;o
   <section id="shot-by-us" data-label="Shot by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
-      <p class="eyebrow">Film campaigns</p>
+      <p class="d-big" aria-hidden="true">Campaign <em>and fashion films</em></p>
       <div class="field films">
         <a class="poster film" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-speed=".12"><div class="art has-img"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Laughter</em></h3><p>Restaurant campaign film · Piacere</p></a>
         <a class="poster film" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-speed="-.08"><div class="art has-img"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Rituals</em></h3><p>Restaurant campaign film · Piacere</p></a>
