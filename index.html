@@ -576,6 +576,22 @@ footer{margin-inline:var(--inset);margin-bottom:var(--inset)}
 /* calmer cards: the opening reel is the only place things tilt */
 .p1 .art,.p2 .art,.p3 .art,.p4 .art,.p5 .art{transform:none}
 .poster:hover .art{transform:scale(1.02)!important}
+
+/* ===== The same type system on every page. Client typefaces inside projects keep their own sizes ===== */
+:root{--t-xl:clamp(56px,10vw,144px)}
+/* page titles */
+.pj-head h1,.aboutpage .atitle{font-size:var(--t-xl);line-height:.98;letter-spacing:0}
+/* large titles */
+.sm-big,.ss-k,.nx-t{font-size:var(--t-lg);line-height:1.02;letter-spacing:0}
+/* medium and small titles */
+.ss-n{font-size:var(--t-md);font-weight:400}
+.ss-beats li{font-size:var(--t-sm)}
+/* text */
+.pj-lede,.aboutpage .about p,.ss-sys-head p,#seriesview .ep .desc{font-size:16px;font-weight:400}
+.pj-back,.pjview figcaption,.sm-cap,.sm-ln,.ss-hint,.ss-fps,.ss-of,.ss-label,.sp-intro p,.nx-s,.nx-s b,.pj-meta dd{font-size:14px;font-weight:500}
+.gc .pj-f figcaption{font-size:14px}
+/* labels */
+.ss-frames figcaption,.ss-name,#seriesview .ep .cap span{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase}
 </style>
 
 <header class="mast">
