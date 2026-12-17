@@ -657,10 +657,13 @@ div.poster.film{cursor:default}
 /* An Hour Is a Room on black: paper text, mint stays as the accent */
 #an-hour-is-a-room.room{background:var(--ink);color:var(--paper)}
 #an-hour-is-a-room .marquee{background:var(--mint);color:var(--ink)}
-#an-hour-is-a-room .head .hiar-logo{filter:none;background:var(--mint);padding:clamp(14px,1.6vw,24px)}
+#an-hour-is-a-room .head .hiar-logo{filter:none;background:none;padding:0}
 #an-hour-is-a-room .ep .cap span{background:var(--mint);color:var(--ink);border-color:var(--mint)}
 #an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:transparent;color:var(--mint)}
 #an-hour-is-a-room :focus-visible{outline-color:var(--paper)}
+/* The fade back to off-white is the bottom of the section's own background, not a band of its own */
+#an-hour-is-a-room.room{background:linear-gradient(to bottom,var(--ink) calc(100% - 120px),#262222 calc(100% - 96px),#454140 calc(100% - 76px),#77726f calc(100% - 56px),#aeaaa6 calc(100% - 38px),#d5d2ce calc(100% - 22px),#e9e7e3 calc(100% - 10px),var(--paper) 100%)}
+.dk-out{display:none}
 
 /* Section labels a touch larger than the other small labels */
 .eyebrow,.room .head p.eyebrow{font-size:14px}
@@ -682,6 +685,9 @@ div.poster.film{cursor:default}
 body:has(#homeview:not([hidden])) footer{margin-inline:0;margin-bottom:0}
 html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) footer{margin:0}
 html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) footer::before{content:"";display:block;height:var(--fog-h);background-image:var(--grain),linear-gradient(to bottom,#fbfaf8 0%,#e9e7e3 13%,#d5d2ce 27%,#aeaaa6 40%,#77726f 53%,#454140 66%,#262222 80%,#111010 100%)}
+
+/* Contact: the fade into black is the top of its own background, not a band of its own */
+#contact{background:linear-gradient(to bottom,var(--paper) 0,#e9e7e3 10px,#d5d2ce 22px,#aeaaa6 38px,#77726f 56px,#454140 76px,#262222 96px,var(--ink) 120px)}
 </style>
 
 <header class="mast">
@@ -719,7 +725,6 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
   <div class="runway" aria-hidden="true">
     <div class="barpeek"><img src="assets/bugs/bug-34.png" alt=""></div>
   </div>
-  <div class="dk-in" aria-hidden="true"></div>
   <section id="an-hour-is-a-room" data-label="An Hour Is a Room" class="room" aria-label="An Hour Is a Room">
     <div class="marquee" aria-hidden="true"><div class="track">
       <span>Phum Viphurit</span><span>L'Impératrice</span><span>Mélanie Pain</span><span>Nouvelle Vague</span><span>Moby</span><span>Hooverphonic</span><span>Marlon Magnée</span>
@@ -729,7 +734,7 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
       <div class="head">
         <p class="eyebrow">/01 An Hour Is a Room</p>
         <div class="lockup">
-          <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo.png" alt="An Hour Is a Room" width="685" height="547"></h2>
+          <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo-light.png" alt="An Hour Is a Room" width="685" height="547"></h2>
         </div>
         <div class="room-intro"><p class="room-say">A portrait series produced by UNLESS. We spend <em>one unscripted hour</em> with a musician and film whatever happens in it.</p><p class="room-where">Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</p></div>
       </div>
@@ -795,7 +800,6 @@ html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) foote
     </div>
   </section>
 
-  <div class="dk-in" aria-hidden="true"></div>
   <section id="contact" data-label="Contact">
     <div class="wrap">
       <p class="eyebrow">/04 Contact</p>
