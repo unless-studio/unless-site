@@ -306,7 +306,7 @@ section{padding-block:120px 0}
 
 /* An Hour Is a Room: its own world */
 .room{background:var(--mint);color:var(--ink);padding-block:0 120px;margin-top:0;overflow:hidden}
-.marquee{background:var(--ink);color:var(--mint);font-family:var(--room-name);font-weight:500;font-size:clamp(44px,7vw,96px);line-height:1;white-space:nowrap;overflow:hidden;padding-block:10px 4px}
+.marquee{background:var(--ink);color:var(--mint);font-family:var(--room-name);font-weight:300;font-size:clamp(44px,7vw,96px);line-height:1;white-space:nowrap;overflow:hidden;padding-block:10px 4px}
 .marquee .track{display:inline-flex;gap:40px;animation:slide 38s linear infinite;padding-left:40px}
 .marquee span::after{content:"/";margin-left:40px;opacity:.5}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -463,7 +463,7 @@ html.is-proj footer .rise img{filter:none}
 .thumb .dur{position:absolute;right:10px;top:10px;background:var(--ink);color:var(--mint);font-weight:500;font-size:12px;padding:3px 7px}
 .ep .cap{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-weight:500}
 .ep .desc{margin:6px 0 0;font-size:15px;line-height:1.4}
-.ep .cap b{font-family:var(--room-name);font-weight:500;font-size:clamp(34px,3.4vw,46px);line-height:1;letter-spacing:.03em}
+.ep .cap b{font-family:var(--room-name);font-weight:300;font-size:clamp(34px,3.4vw,46px);line-height:1;letter-spacing:.03em}
 .ep .cap{align-items:baseline}
 /* Home episodes: names live on the thumbnails, so the caption is a Full film button with the description beside it */
 #an-hour-is-a-room .ep{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
@@ -630,9 +630,58 @@ div.poster.film{cursor:default}
 .field.films{row-gap:clamp(40px,5vw,80px)}
 @media (min-width:901px){.svc{padding-top:calc(clamp(110px,13vw,220px) + clamp(60px,6.5vw,110px))}}
 
+/* Film cards end with an even gap before the black contact panel, no fog between */
+.field.films{padding-bottom:calc(clamp(60px,8vw,140px) + clamp(56px,7vw,112px))}
+@media (max-width:700px){.field.films{padding-bottom:clamp(56px,7vw,112px)}}
+
+/* Project pages end with previous / next design project; a small square thumbnail slides in on hover */
+.pj-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:48px;padding-top:24px;border-top:1px solid currentColor}
+.pj-foot + .pj-nav{margin-top:40px}
+.pj-nav a{display:flex;align-items:center;text-decoration:none;color:inherit;min-width:0}
+.pj-nav .nx{justify-content:flex-end;text-align:right}
+.pj-nav small{display:block;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.pj-nav b{display:block;font-family:var(--title);font-weight:400;font-size:var(--t-sm);line-height:1}
+.pj-nav a:hover b,.pj-nav a:focus-visible b{font-style:italic}
+.pj-nav img{flex:none;display:block;width:0;height:72px;object-fit:cover;opacity:0;transition:width .45s cubic-bezier(.2,.7,.1,1),margin .45s cubic-bezier(.2,.7,.1,1),opacity .3s}
+.pj-nav a:hover img,.pj-nav a:focus-visible img{width:72px;opacity:1}
+.pj-nav .pv:hover img,.pj-nav .pv:focus-visible img{margin-right:18px}
+.pj-nav .nx:hover img,.pj-nav .nx:focus-visible img{margin-left:18px}
+@media (hover:none){.pj-nav img{width:48px;height:48px;opacity:1}.pj-nav .pv img{margin-right:12px}.pj-nav .nx img{margin-left:12px}}
+
+/* An Hour Is a Room intro: a short Mazius statement under a thin rule, the cities as a label */
+.room .head .room-intro{grid-column:8 / span 5;align-self:end;border-top:1px solid currentColor;padding-top:18px}
+.room .head .room-intro .room-say{margin:0;font-family:var(--title);font-weight:400;font-size:var(--t-sm);line-height:1.1;text-wrap:pretty}
+.room .head .room-intro .room-where{margin:18px 0 0;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:900px){.room .head .room-intro{grid-column:1 / -1}}
+
+/* An Hour Is a Room on black: paper text, mint stays as the accent */
+#an-hour-is-a-room.room{background:var(--ink);color:var(--paper)}
+#an-hour-is-a-room .marquee{background:var(--mint);color:var(--ink)}
+#an-hour-is-a-room .hiar-logo{filter:invert(1)}
+#an-hour-is-a-room .ep .cap span{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+#an-hour-is-a-room .ep:hover .cap span,#an-hour-is-a-room .ep:focus-visible .cap span{background:transparent;color:var(--mint)}
+#an-hour-is-a-room :focus-visible{outline-color:var(--paper)}
+
+/* Section labels a touch larger than the other small labels */
+.eyebrow,.room .head p.eyebrow{font-size:14px}
+
+/* "What we do" reads like the other section labels: no rule above it */
+.eyebrow.rule{border-top:0;padding-top:0;min-width:0;width:auto}
+
 /* Opening reel: room for the italic f's overhang, so the sliding word never clips or breaks it */
 .reel h1 em .w{padding-left:.14em;margin-left:-.14em;font-variant-ligatures:none}
 .reel-p{overflow:visible}
+
+/* Off-white to black through a grainy grey fog, wherever the page meets a black section */
+:root{--fog-h:clamp(220px,26vw,400px);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dk-in,.dk-out{height:var(--fog-h);background-color:var(--ink);background-repeat:repeat,no-repeat,no-repeat}
+.dk-in{background-image:var(--grain),radial-gradient(55% 70% at 72% 30%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),linear-gradient(to bottom,#fbfaf8 0%,#e9e7e3 13%,#d5d2ce 27%,#aeaaa6 40%,#77726f 53%,#454140 66%,#262222 80%,#111010 100%)}
+.dk-out{background-image:var(--grain),radial-gradient(55% 70% at 28% 70%,rgba(255,255,255,.16),rgba(255,255,255,0) 70%),linear-gradient(to top,#fbfaf8 0%,#e9e7e3 13%,#d5d2ce 27%,#aeaaa6 40%,#77726f 53%,#454140 66%,#262222 80%,#111010 100%)}
+/* the black sections run edge to edge so the fade flows straight into them */
+#contact{margin-inline:0}
+body:has(#homeview:not([hidden])) footer{margin-inline:0;margin-bottom:0}
+html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) footer{margin:0}
+html:not(.is-proj):not(.is-series) body:not(:has(#homeview:not([hidden]))) footer::before{content:"";display:block;height:var(--fog-h);background-image:var(--grain),linear-gradient(to bottom,#fbfaf8 0%,#e9e7e3 13%,#d5d2ce 27%,#aeaaa6 40%,#77726f 53%,#454140 66%,#262222 80%,#111010 100%)}
 </style>
 
 <header class="mast">
@@ -670,6 +719,7 @@ div.poster.film{cursor:default}
   <div class="runway" aria-hidden="true">
     <div class="barpeek"><img src="assets/bugs/bug-34.png" alt=""></div>
   </div>
+  <div class="dk-in" aria-hidden="true"></div>
   <section id="an-hour-is-a-room" data-label="An Hour Is a Room" class="room" aria-label="An Hour Is a Room">
     <div class="marquee" aria-hidden="true"><div class="track">
       <span>Phum Viphurit</span><span>L'Impératrice</span><span>Mélanie Pain</span><span>Nouvelle Vague</span><span>Moby</span><span>Hooverphonic</span><span>Marlon Magnée</span>
@@ -681,7 +731,7 @@ div.poster.film{cursor:default}
         <div class="lockup">
           <h2 style="margin:0"><img class="hiar-logo" src="assets/hiar-logo.png" alt="An Hour Is a Room" width="685" height="547"></h2>
         </div>
-        <p>A portrait series produced by UNLESS. We spend one unscripted hour with a musician and film whatever happens in it. Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon.</p>
+        <div class="room-intro"><p class="room-say">A portrait series produced by UNLESS. We spend <em>one unscripted hour</em> with a musician and film whatever happens in it.</p><p class="room-where">Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</p></div>
       </div>
       <div class="eps">
         <a class="ep" href="https://www.youtube.com/watch?v=_YUx_AP7KUg" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/moby.jpg" alt="Moby, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">12:47</span></div><div class="cap"><b>Moby</b><span>Full film</span></div><p class="desc">Breaking bread at a vegan spot in Tbilisi, Georgia</p></a>
@@ -689,9 +739,10 @@ div.poster.film{cursor:default}
         <a class="ep" href="https://www.youtube.com/watch?v=0kJnRCcmuLI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/phum-viphurit.jpg" alt="Phum Viphurit, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">17:12</span></div><div class="cap"><b>Phum Viphurit</b><span>Full film</span></div><p class="desc">Iced coffee and a slow afternoon in Bangkok, Thailand</p></a>
         <a class="ep" href="https://www.youtube.com/watch?v=BiQE-bokF3c" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/nouvelle-vague.jpg" alt="Nouvelle Vague, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">7:49</span></div><div class="cap"><b>Nouvelle Vague</b><span>Full film</span></div><p class="desc">The last hour before the curtain in Istanbul, Turkey</p></a>
       </div>
-      <div class="more"><a class="link" href="#series" data-scramble>See every episode</a><span>7 artists so far, filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</span></div>
+      <div class="more"><a class="link" href="#series" data-scramble>See every episode</a><span>Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</span></div>
     </div>
   </section>
+  <div class="dk-out" aria-hidden="true"></div>
 
   <section id="designed-by-us" data-label="Designed by <em>Us</em>">
     <div class="wrap">
@@ -722,10 +773,10 @@ div.poster.film{cursor:default}
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
       <p class="eyebrow">/03 Film campaigns</p>
       <div class="field films">
-        <a class="poster film" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-speed=".04"><div class="art has-img"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Laughter</em></h3><p>Restaurant campaign film · Piacere</p></a>
-        <a class="poster film" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-speed=".02"><div class="art has-img"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Rituals</em></h3><p>Restaurant campaign film · Piacere</p></a>
-        <a class="poster film" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" data-speed=".04"><div class="art has-img"><img src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Ideas</em></h3><p>Restaurant campaign film · Piacere</p></a>
-        <div class="poster film" data-speed=".02"><div class="art has-img"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div>
+        <a class="poster film" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-speed=".12"><div class="art has-img"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Laughter</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <a class="poster film" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-speed="-.08"><div class="art has-img"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Rituals</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <a class="poster film" href="https://www.youtube.com/watch?v=6B24cw-x4LI" target="_blank" rel="noopener" data-speed=".12"><div class="art has-img"><img src="assets/piacere/ideas.jpg" alt="A woman with a cup of coffee at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Ideas</em></h3><p>Restaurant campaign film · Piacere</p></a>
+        <div class="poster film" data-speed="-.08"><div class="art has-img"><img src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div><h3>JUINI <em>Fall/Winter</em></h3><p>Fashion film · Coming soon</p></div>
       </div>
       <ul class="vlist" hidden>
         <li><a class="vrow" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-prev="for Laughter" data-imgs="assets/piacere/laughter.jpg" data-sub="Piacere · 0:42">
@@ -744,7 +795,7 @@ div.poster.film{cursor:default}
     </div>
   </section>
 
-  <div class="fog" aria-hidden="true"></div>
+  <div class="dk-in" aria-hidden="true"></div>
   <section id="contact" data-label="Contact">
     <div class="wrap">
       <p class="eyebrow">/04 Contact</p>
@@ -913,7 +964,7 @@ div.poster.film{cursor:default}
     <div class="wrap">
       <a class="pj-back" href="#designed-by-us">Designed by Us</a>
       <header class="pj-head">
-        <h1>Georgian <em>Culture Days</em></h1>
+        <h1>Georgian<br><em>Culture Days</em></h1>
         <p class="pj-lede">The visual identity for Sufra Festival: Georgian Culture Days in Tallinn, Estonia celebrates the warmth, vibrancy, and richness of Georgian culture through a bold and contemporary graphic&nbsp;language.</p>
         <dl class="pj-meta">
           <div><dt>Client</dt><dd>Sufra Festival</dd></div>
@@ -1038,6 +1089,34 @@ div.poster.film{cursor:default}
   <div class="wrap small"><span>© 2026 UNLESS LLC</span><span>Film, Design, Creative Direction</span></div>
 </footer>
 
+<script>
+// Previous / next design project at the end of each project page, in the homepage order
+(function(){
+  var ps = [].slice.call(document.querySelectorAll('#designed-by-us .field .poster'));
+  var items = ps.map(function(p){
+    var m = p.querySelector('.art video, .art img');
+    return {href:p.getAttribute('href'), t:p.querySelector('h3').textContent.trim(), img:m ? (m.getAttribute('poster') || m.getAttribute('src')) : ''};
+  });
+  function link(it, cls, lab){
+    var a = document.createElement('a'); a.className = cls; a.href = it.href;
+    var im = document.createElement('img'); im.src = it.img; im.alt = ''; im.loading = 'lazy';
+    var d = document.createElement('span'), s = document.createElement('small'), b = document.createElement('b');
+    s.textContent = lab; b.textContent = it.t; d.appendChild(s); d.appendChild(b);
+    if(cls === 'pv'){ a.appendChild(im); a.appendChild(d); } else { a.appendChild(d); a.appendChild(im); }
+    return a;
+  }
+  items.forEach(function(it, i){
+    var art = document.getElementById(it.href.slice(1) + '-page'); if(!art) return;
+    var foot = art.querySelector('.pj-foot'); if(!foot) return;
+    var more = foot.querySelector('a[href="#designed-by-us"]'); if(more) more.remove();
+    var nav = document.createElement('nav'); nav.className = 'pj-nav'; nav.setAttribute('aria-label', 'More design projects');
+    nav.appendChild(link(items[(i - 1 + items.length) % items.length], 'pv', '\u2190 Previous'));
+    nav.appendChild(link(items[(i + 1) % items.length], 'nx', 'Next \u2192'));
+    foot.parentNode.insertBefore(nav, foot.nextSibling);
+    if(!foot.children.length) foot.remove();
+  });
+})();
+</script>
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -1326,7 +1405,8 @@ div.poster.film{cursor:default}
     if(window.innerWidth > 900){
       var vh = window.innerHeight;
       posters.forEach(function(p){
-        var r = p.getBoundingClientRect();
+        // film cards move with their whole field, so cards in one column stay evenly spaced
+        var r = (p.classList.contains('film') && p.parentNode) ? p.parentNode.getBoundingClientRect() : p.getBoundingClientRect();
         var d = (r.top + r.height/2 - vh/2) * parseFloat(p.dataset.speed||0);
         p.style.transform = 'translateY('+d.toFixed(1)+'px)';
       });
