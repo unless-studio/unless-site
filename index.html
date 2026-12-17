@@ -165,8 +165,9 @@ p,li,dd,figcaption,h1,h2,h3{text-wrap:pretty}
 .mast nav a{text-decoration:none;font-size:14px;font-weight:500}
 
 /* Opening: the studio sentence fills the hero; every word answers the cursor */
-.reel{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(100vh + 500vh)}
-.reel-stage{position:sticky;top:var(--mh,72px);height:calc(100vh - var(--mh,72px));overflow:hidden;background:var(--paper);color:var(--ink)}
+.reel{position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-top:calc(-1 * var(--mh,72px));height:calc(100vh + 500vh)}
+/* The stage runs up behind the transparent header, so each section's colour fills the whole screen */
+.reel-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--paper);color:var(--ink)}
 .reel-track{position:absolute;inset:0;z-index:3}
 .reel h1{font-family:var(--title);font-weight:400;line-height:1;letter-spacing:.005em;margin:0;color:inherit}
 .reel-p{position:absolute;left:50%;top:50%;width:min(92vw,1500px);text-align:center;text-wrap:balance;transform:translate(-50%,-50%);will-change:transform,opacity}
@@ -177,7 +178,7 @@ p,li,dd,figcaption,h1,h2,h3{text-wrap:pretty}
 .reel-g{position:absolute;inset:0;z-index:1;pointer-events:none}
 .reel-c{position:absolute;left:0;top:0;height:auto;will-change:transform;box-shadow:0 16px 40px rgba(0,0,0,.28)}
 .reel-hint{position:absolute;left:50%;bottom:clamp(14px,3vh,28px);transform:translateX(-50%);margin:0;font-size:13px;font-weight:500;letter-spacing:.04em;z-index:4;transition:opacity .4s}
-.reel.static{height:auto}.reel.static .reel-stage{position:relative;top:0;height:auto;padding:40px max(20px,4vw)}
+.reel.static{height:auto;margin-top:0}.reel.static .reel-stage{position:relative;top:0;height:auto;padding:40px max(20px,4vw)}
 .reel.static .reel-track{position:static}.reel.static .reel-p{position:static;display:inline;transform:none;font-size:inherit;line-height:inherit;width:auto}.reel.static h1{text-wrap:balance;font-size:clamp(38px,6.3vw,116px);line-height:1.06}
 .reel.static .reel-g,.reel.static .reel-hint{display:none}
 .hero{padding-block:40px 0}
