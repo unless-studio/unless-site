@@ -81,6 +81,8 @@ def head(title, desc, url, image):
             '<link rel="icon" type="image/png" sizes="48x48" href="/assets/meta/icon-48.png">'
             '<link rel="icon" type="image/png" sizes="192x192" href="/assets/meta/icon-192.png">'
             '<link rel="apple-touch-icon" href="/assets/meta/apple-touch-icon.png">'
+            '<link rel="preload" href="/assets/fonts/mazius-regular.woff2" as="font" type="font/woff2" crossorigin>'
+            '<link rel="preload" href="/assets/fonts/cy-regular.woff2" as="font" type="font/woff2" crossorigin>'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{image}">'
