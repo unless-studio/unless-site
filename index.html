@@ -360,7 +360,12 @@ html.is-series body,html.is-series body::before{background:var(--mint)}
 .rf-in{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .rf-band h2{margin:0;font-family:var(--rf-font);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;text-transform:uppercase;line-height:.98;letter-spacing:0;text-wrap:balance}
 .rf-band p{margin:0;font-family:var(--rf-font);font-weight:600;font-variation-settings:"opsz" 14;text-wrap:pretty}
-.rf-intro{aspect-ratio:2000/1634;background-color:var(--rf-ink);color:var(--rf-peri);margin-top:clamp(16px,3vw,48px)}
+.rf-intro{aspect-ratio:2000/1634;background-color:var(--rf-ink);color:var(--rf-peri);margin-top:0}
+/* The welcome film melts into the dark intro band, and the intro copy rises in as it arrives */
+.rf-open{position:relative}
+.rf-open::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(to bottom,rgba(35,31,32,0),rgba(35,31,32,.55) 55%,var(--rf-ink));pointer-events:none}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.rf-intro .rf-in>*{animation:rfRise linear both;animation-timeline:view();animation-range:entry 10% cover 40%}.rf-intro .rf-in p{animation-range:entry 20% cover 45%}}}
+@keyframes rfRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
 .rf-intro .rf-in{left:15.5%;right:15.5%;top:26.9%;bottom:27.2%;padding-inline:9%}
 .rf-intro h2{font-size:3.7cqw;max-width:20ch}
 .rf-intro p{font-size:1.12cqw;line-height:1.85;max-width:48ch;margin-top:3.4cqw}
@@ -953,6 +958,10 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
   .rf-ways-row .cone{height:150px}.rf-ways-row .stairs{height:80px}
 }
 @media (prefers-reduced-motion:reduce){.rf-ways-row img{animation:none}}
+/* The rabbit loop melts into the cream of Modular by design, with no visible edge between them */
+.rf-seam{position:relative}
+.rf-seam::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;background:linear-gradient(to bottom,rgba(254,255,241,0) 0%,rgba(254,255,241,.55) 45%,rgba(254,255,241,.9) 75%,var(--rf-cream) 100%)}
+.rf-seam + .rf-modular{margin-top:-1px}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1162,7 +1171,7 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
         </dl>
       </header>
       <div class="pj-body rf">
-        <figure class="pj-f"><video src="assets/revfest/welcome.mp4" poster="assets/revfest/welcome-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Animated Welcome to RevFest 2026 opening screen"></video></figure>
+        <figure class="pj-f rf-open"><video src="assets/revfest/welcome.mp4" poster="assets/revfest/welcome-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Animated Welcome to RevFest 2026 opening screen"></video></figure>
         <section class="rf-band rf-intro" style="background-image:url(assets/revfest/intro-bg.jpg)"><div class="rf-in">
           <h2>An immersive festival identity system designed for Go Nimbly.</h2>
           <p>RevFest brings together revenue leaders, operators, founders and major voices in tech inside Elsewhere, a Bushwick nightclub, shaped by live music, community, flash tattoos and festival energy.</p>
@@ -1178,12 +1187,12 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
           <h2>Modular by design</h2>
           <p>The floral elements are built as modular compositions that scale in both density and complexity to suit each use case. Floating pedestals act as movable building blocks that can shift, layer and interact within the layout.</p>
         </div></section>
+        <figure class="pj-f"><img src="assets/revfest/lanyards.jpg" alt="RevFest 2026 name badge and lanyard, with a QR code and a running rabbit on the back" width="2000" height="1780" loading="lazy"></figure>
+        <figure class="pj-f"><img src="assets/revfest/map.jpg" alt="RevFest venue map across three floors of Elsewhere, shown on a tablet" width="2000" height="1739" loading="lazy"></figure>
         <section class="rf-ways" aria-label="RevFest floating elements in four colorways">
           <div class="rf-ways-head"><h2>Four colorways</h2><p>Every floating element comes in orange, green, pink and blue, ready to layer into any layout.</p></div>
           <div class="rf-ways-row" role="img" aria-label="Cones and stairs, each in orange, green, pink and blue"><img class="cone" src="assets/revfest/kit/cone-orange.webp" alt="" loading="lazy"><img class="stairs" src="assets/revfest/kit/stairs-orange.webp" alt="" loading="lazy"><img class="cone" src="assets/revfest/kit/cone-green.webp" alt="" loading="lazy"><img class="stairs" src="assets/revfest/kit/stairs-green.webp" alt="" loading="lazy"><img class="cone" src="assets/revfest/kit/cone-pink.webp" alt="" loading="lazy"><img class="stairs" src="assets/revfest/kit/stairs-pink.webp" alt="" loading="lazy"><img class="cone" src="assets/revfest/kit/cone-blue.webp" alt="" loading="lazy"><img class="stairs" src="assets/revfest/kit/stairs-blue.webp" alt="" loading="lazy"></div>
         </section>
-        <figure class="pj-f"><img src="assets/revfest/lanyards.jpg" alt="RevFest 2026 name badge and lanyard, with a QR code and a running rabbit on the back" width="2000" height="1780" loading="lazy"></figure>
-        <figure class="pj-f"><img src="assets/revfest/map.jpg" alt="RevFest venue map across three floors of Elsewhere, shown on a tablet" width="2000" height="1739" loading="lazy"></figure>
         <figure class="pj-f"><img src="assets/revfest/activations.jpg" alt="Activation signs: Beauty Bar with Women in Revenue, a nue way to connect, Color Analysis with Clay, the Puppy Lounge with Gong, Snake Portraits with Qobra, Accord Cafe" width="2000" height="2070" loading="lazy"></figure>
         <figure class="pj-f"><video src="assets/revfest/pedestals.mp4" poster="assets/revfest/pedestals-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Main transition: a rabbit leaps between two floral pedestals"></video></figure>
         <div class="pj-row rf-end">
