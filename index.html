@@ -880,75 +880,31 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 .aboutpage .about .a-lines p{margin:0;max-width:none;font-family:var(--title);font-size:var(--t-sm);line-height:1.1;text-wrap:balance}
 
 
-/* ===== About: four layouts to compare (html[data-ab]) ===== */
+/* ===== About: text on the left, a polaroid pinned on the right that develops as you scroll ===== */
 .abx{padding-block:clamp(40px,5vw,72px) 0}
 .abx p{margin:0}
-.abx-n{display:block;margin-bottom:16px;font-family:var(--text);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.abx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.abx-text{grid-column:1 / span 6;grid-row:1;display:grid;gap:clamp(56px,6.5vw,96px);padding-block:clamp(48px,9vh,110px) clamp(90px,14vh,160px)}
+.abx-photo{grid-column:8 / span 5;grid-row:1;position:sticky;top:0;height:100vh;display:grid;place-items:center}
+.abx-n{display:block;margin-bottom:14px;font-family:var(--text);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
 .abx-b p{font-size:18px;line-height:1.6;max-width:46ch}
 .abx-b strong{font-weight:600}
 .abx-lead p,.abx-q p{font-family:var(--title);font-weight:400;font-size:var(--t-md);line-height:1.1;max-width:22ch;text-wrap:pretty}
+.abx-q{margin-top:clamp(8px,2vw,24px)}
 .abx-mail{display:inline-block;font-family:var(--title);font-size:var(--t-md);line-height:1.1;color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.1,1)}
 .abx-mail:hover,.abx-mail:focus-visible{background-size:100% 1px}
-.abx-pol{margin:0;width:min(100%,400px);transform:rotate(3deg)}
+.abx-pol{margin:0;width:min(100%,400px);transform:rotate(-2deg)}
 .abx-print{position:relative}
-.abx-print img{display:block;width:100%;height:auto}
-.abx-milk{position:absolute;left:5.6%;right:5.6%;top:4.8%;bottom:21.5%;background:linear-gradient(160deg,#c9d0c6,#dfe2d6 60%,#e8e4d4);opacity:0;pointer-events:none}
-.abx-pchap,.abx-hv,.abx-float{display:none}
-html:not([data-ab="chapters"]) .abx-pchap{display:none !important}
-.abx-switch{position:fixed;left:50%;bottom:20px;z-index:80;transform:translateX(-50%);display:none;align-items:center;gap:4px;padding:5px 6px 5px 14px;border-radius:999px;background:var(--ink);color:#fbfaf8;font-family:var(--text);font-size:12px;font-weight:500;letter-spacing:.04em;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-html.is-about .abx-switch{display:flex}
-.abx-switch span{margin-right:6px;opacity:.6;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
-.abx-switch button{all:unset;cursor:pointer;padding:7px 12px;border-radius:999px;transition:background .25s,color .25s}
-.abx-switch button[aria-pressed="true"]{background:#fbfaf8;color:var(--ink)}
-
-/* 1. Split: the polaroid stays pinned, the text scrolls past and lights up at the centre */
-html[data-ab="split"] .abx-grid,html[data-ab="develop"] .abx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
-html[data-ab="split"] .abx-photo,html[data-ab="develop"] .abx-photo{grid-column:1 / span 5;grid-row:1;position:sticky;top:0;height:100vh;display:grid;place-items:center;perspective:900px}
-html[data-ab="split"] .abx-text,html[data-ab="develop"] .abx-text{grid-column:7 / span 6;grid-row:1;padding-block:22vh 26vh}
-html[data-ab="split"] .abx-b,html[data-ab="develop"] .abx-b{min-height:58vh;display:flex;flex-direction:column;justify-content:center}
-html[data-ab="split"] .abx-b{opacity:.18;transition:opacity .5s ease}
-html[data-ab="split"] .abx-b.on{opacity:1}
-html[data-ab="split"] .abx-pol{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(3deg);transition:transform .4s cubic-bezier(.2,.7,.1,1)}
-/* 2. Develop: same pinned print, but it develops from blank film as you scroll */
-html[data-ab="develop"] .abx-photo{grid-column:8 / span 5}
-html[data-ab="develop"] .abx-text{grid-column:1 / span 6}
-html[data-ab="develop"] .abx-milk{opacity:var(--milk,1)}
-html[data-ab="develop"] .abx-print img{filter:saturate(var(--sat,0)) contrast(var(--con,.8))}
-html[data-ab="develop"] .abx-pol{transform:rotate(-2deg)}
-
-/* 3. Chapters: one thing on screen at a time, all the same size */
-html[data-ab="chapters"]{scroll-snap-type:y proximity}
-html[data-ab="chapters"] .abx-photo{display:none}
-html[data-ab="chapters"] .abx-pchap{display:flex}
-html[data-ab="chapters"] .abx-b{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;scroll-snap-align:center;opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
-html[data-ab="chapters"] .abx-b.on{opacity:1;transform:none}
-html[data-ab="chapters"] .abx-b p{font-family:var(--title);font-weight:400;font-size:var(--t-sm);line-height:1.2;max-width:30ch;text-wrap:balance}
-html[data-ab="chapters"] .abx-b strong{font-weight:400;font-style:italic}
-html[data-ab="chapters"] .abx-lead p,html[data-ab="chapters"] .abx-q p{font-size:var(--t-sm);max-width:30ch}
-html[data-ab="chapters"] .abx-pchap .polaroid{width:min(70vw,380px);margin:0;transform:rotate(-3deg)}
-html[data-ab="chapters"] .abx-pchap img{display:block;width:100%;height:auto}
-
-/* 4. Hover: one large block of text; certain words show an image by the cursor */
-html[data-ab="hover"] .abx-photo,html[data-ab="hover"] .abx-text{display:none}
-html[data-ab="hover"] .abx-hv{display:block;padding-block:clamp(40px,6vw,90px) clamp(100px,12vw,180px)}
-.abx-hvt{font-family:var(--title);font-weight:400;font-size:clamp(30px,3.6vw,56px);line-height:1.18;max-width:30ch;text-wrap:pretty}
-.hv{cursor:default;background:linear-gradient(currentColor,currentColor) 0 92%/100% 1px no-repeat;transition:opacity .3s}
-.abx-hvt:has(.hv:hover) .hv:not(:hover){opacity:.35}
-.abx-hvq{margin-top:clamp(90px,11vw,170px) !important;font-family:var(--title);font-size:var(--t-lg);line-height:1.04;max-width:18ch;text-wrap:balance}
-.abx-hv .abx-cta{margin-top:clamp(40px,5vw,64px)}
-html[data-ab="hover"] .abx-float{display:block;position:fixed;left:0;top:0;z-index:70;width:clamp(180px,18vw,280px);height:auto;pointer-events:none;opacity:0;transform:translate(var(--fx,0px),var(--fy,0px)) translate(-50%,-110%) rotate(var(--fr,0deg)) scale(.9);transition:opacity .25s ease,transform .45s cubic-bezier(.2,.7,.1,1);box-shadow:0 18px 40px rgba(0,0,0,.2)}
-html[data-ab="hover"] .abx-float.on{opacity:1;transform:translate(var(--fx,0px),var(--fy,0px)) translate(-50%,-110%) rotate(var(--fr,0deg)) scale(1)}
-
+.abx-print img{display:block;width:100%;height:auto;filter:saturate(var(--sat,0)) contrast(var(--con,.8))}
+.abx-milk{position:absolute;left:5.6%;right:5.6%;top:4.8%;bottom:21.5%;background:linear-gradient(160deg,#c9d0c6,#dfe2d6 60%,#e8e4d4);opacity:var(--milk,1);pointer-events:none}
 @media (max-width:900px){
-  html[data-ab="split"] .abx-grid,html[data-ab="develop"] .abx-grid{display:block}
-  html[data-ab="split"] .abx-photo,html[data-ab="develop"] .abx-photo{position:sticky;top:64px;height:auto;padding:20px 0;z-index:1;place-items:center;display:grid}
-  html[data-ab="split"] .abx-pol,html[data-ab="develop"] .abx-pol{width:46vw}
-  html[data-ab="split"] .abx-text,html[data-ab="develop"] .abx-text{position:relative;z-index:2;padding-block:4vh 12vh}
-  html[data-ab="split"] .abx-b,html[data-ab="develop"] .abx-b{min-height:0;margin-bottom:56px;padding:18px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px)}
+  .abx-grid{display:block}
+  .abx-photo{position:sticky;top:64px;height:auto;padding:16px 0;z-index:1}
+  .abx-pol{width:46vw}
+  .abx-text{position:relative;z-index:2;gap:28px;padding-block:8px 72px}
+  .abx-b{padding:18px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px)}
   .abx-b p{font-size:16px}
-  .abx-switch{bottom:14px;padding-left:8px}.abx-switch span{display:none}.abx-switch button{padding:7px 10px}
 }
-@media (prefers-reduced-motion:reduce){html[data-ab] .abx-b{opacity:1 !important;transform:none !important;transition:none}html[data-ab="chapters"]{scroll-snap-type:none}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1339,21 +1295,13 @@ html[data-ab="hover"] .abx-float.on{opacity:1;transform:translate(var(--fx,0px),
         <div class="abx-text">
           <div class="abx-b abx-lead"><p>As twins, we grew up making things side by side. When it became clear that what we loved most was creating and exploring, we gave it a name, and <em><img class="ul-logo" src="assets/unls-logo.png" alt="UNLESS" width="753" height="220"> was born.</em></p></div>
           <div class="abx-b"><span class="abx-n">01 Curiosity</span><p>Curiosity has led the way ever since. It is what took us away from a fixed address and toward wherever the work goes next. Between the two of us, film, design, architecture and fine arts meet, held together by a commitment to conceptual rigor.</p></div>
-          <div class="abx-b abx-pchap" aria-hidden="true"><figure class="polaroid"><span class="tape"></span><img src="assets/about/polaroid.jpg" alt="" data-a="A Polaroid of two young women with long curly hair, one in a brown camisole and one in a white off-shoulder top, in front of a weathered wall and an ornate wrought-iron door" width="900" height="1094" loading="lazy"></figure></div>
           <div class="abx-b"><span class="abx-n">02 The story</span><p>That rigor always starts with people. We are drawn to the essence that hides behind the image, so every project begins with the same questions: <strong>what is the story, and how do we tell it honestly?</strong> To find it, we work small and close. You deal directly with the two of us the whole way through.</p></div>
           <div class="abx-b abx-q"><p>An idea is just a thought, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> someone makes it.</em></p></div>
           <div class="abx-b abx-cta"><span class="abx-n">So tell us what you&rsquo;re working on</span><a class="abx-mail" href="mailto:hello@unless.studio">hello@unless.studio</a></div>
         </div>
-        <div class="abx-hv">
-          <p class="abx-hvt">As <span class="hv" tabindex="0" data-img="assets/about/polaroid.jpg">twins</span>, we grew up making things side by side. When it became clear that what we loved most was <span class="hv" tabindex="0" data-img="assets/film/rooftop.jpg">creating and exploring</span>, we gave it a name, and <em><img class="ul-logo" src="assets/unls-logo.png" alt="UNLESS" width="753" height="220"> was born.</em> Curiosity has led the way ever since. It took us away from a fixed address and toward wherever the work goes next. Between the two of us, <span class="hv" tabindex="0" data-img="assets/film/stage.jpg">film</span>, <span class="hv" tabindex="0" data-img="assets/revfest/u-signage.jpg">design</span>, <span class="hv" tabindex="0" data-img="assets/seoul/p-inheritance.jpg">architecture</span> and <span class="hv" tabindex="0" data-img="assets/gcd/el/eye.webp">fine arts</span> meet, held together by a commitment to conceptual rigor. That rigor always starts with <span class="hv" tabindex="0" data-img="assets/eps/moby.jpg">people</span>. Every project begins with the same questions: <em>what is the <span class="hv" tabindex="0" data-img="assets/eps/limperatrice.jpg">story</span>, and how do we tell it honestly?</em></p>
-          <p class="abx-hvq">An idea is just a thought, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> someone makes it.</em></p>
-          <div class="abx-cta"><span class="abx-n">So tell us what you&rsquo;re working on</span><a class="abx-mail" href="mailto:hello@unless.studio">hello@unless.studio</a></div>
-        </div>
       </div>
     </div>
-    <img class="abx-float" alt="" aria-hidden="true">
   </section>
-  <div class="abx-switch" role="group" aria-label="Try an About page layout"><span>Layout</span><button type="button" data-ab="split">Split</button><button type="button" data-ab="develop">Develop</button><button type="button" data-ab="chapters">Chapters</button><button type="button" data-ab="hover">Hover</button></div>
 
 </div>
 </main>
@@ -1714,61 +1662,24 @@ html[data-ab="hover"] .abx-float.on{opacity:1;transform:translate(var(--fx,0px),
 
 
 
-  // About: four layouts to compare. The choice is kept per viewer; ?ab=split|develop|chapters|hover picks one in a link
+  // About: the polaroid develops from blank film to full colour as you read down the page
   (function(){
     var sec = document.getElementById('studio-about'); if(!sec) return;
-    var root = document.documentElement, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var kinds = ['split','develop','chapters','hover'], pick = 'split';
-    try{ var q = new URLSearchParams(location.search).get('ab'), k = localStorage.getItem('unless-ab'); pick = kinds.indexOf(q) > -1 ? q : (kinds.indexOf(k) > -1 ? k : pick); }catch(e){}
-    var btns = [].slice.call(document.querySelectorAll('.abx-switch button'));
-    function set(k){ pick = k; root.setAttribute('data-ab', k); btns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.ab === k)); }); try{ localStorage.setItem('unless-ab', k); }catch(e){} frame(); }
-    btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.dataset.ab); window.scrollTo(0, 0); }); });
-    var blocks = [].slice.call(sec.querySelectorAll('.abx-text .abx-b')), pol = sec.querySelector('.abx-photo .abx-pol'), print = sec.querySelector('.abx-photo .abx-print');
-    function visible(){ var v = document.getElementById('aboutview'); return v && !v.hidden; }
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var text = sec.querySelector('.abx-text'), print = sec.querySelector('.abx-print');
     function frame(){
-      if(!visible()) return;
-      var h = innerHeight, mid = h / 2;
-      if(pick === 'split'){
-        var best = null, bd = 1e9;
-        blocks.forEach(function(b){ var r = b.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if(d < bd){ bd = d; best = b; } });
-        blocks.forEach(function(b){ b.classList.toggle('on', b === best || still); });
-      }
-      if(pick === 'chapters'){
-        blocks.forEach(function(b){ var r = b.getBoundingClientRect(); b.classList.toggle('on', still || (r.top < h * .78 && r.bottom > h * .22)); });
-      }
-      if(pick === 'develop'){
-        var t = sec.querySelector('.abx-text').getBoundingClientRect();
-        var p = still ? 1 : Math.max(0, Math.min(1, (h * .35 - t.top) / Math.max(1, t.height - h * .9)));
-        var e = p * p * (3 - 2 * p);
-        print.style.setProperty('--milk', (1 - e).toFixed(3));
-        print.style.setProperty('--sat', e.toFixed(3));
-        print.style.setProperty('--con', (.8 + .2 * e).toFixed(3));
-      }
+      var v = document.getElementById('aboutview'); if(!v || v.hidden) return;
+      var h = innerHeight, t = text.getBoundingClientRect();
+      var p = still ? 1 : Math.max(0, Math.min(1, (h * .55 - t.top) / Math.max(1, t.height - h * .35)));
+      var e = p * p * (3 - 2 * p);
+      print.style.setProperty('--milk', (1 - e).toFixed(3));
+      print.style.setProperty('--sat', e.toFixed(3));
+      print.style.setProperty('--con', (.8 + .2 * e).toFixed(3));
     }
     addEventListener('scroll', function(){ requestAnimationFrame(frame); }, {passive:true});
     addEventListener('resize', frame);
-    // split: the print leans toward the cursor
-    addEventListener('mousemove', function(e){
-      if(pick !== 'split' || still || !visible() || !pol) return;
-      var r = pol.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-      pol.style.setProperty('--ry', (dx * 16).toFixed(2) + 'deg'); pol.style.setProperty('--rx', (-dy * 12).toFixed(2) + 'deg');
-    });
-    // hover: an image follows the cursor over the marked words (tap on a phone)
-    var fl = sec.querySelector('.abx-float'), cur = null;
-    function show(w, x, y){ if(cur !== w){ cur = w; fl.src = w.dataset.img; fl.style.setProperty('--fr', ((Math.random() * 8) - 4).toFixed(1) + 'deg'); } fl.style.setProperty('--fx', x + 'px'); fl.style.setProperty('--fy', y + 'px'); fl.classList.add('on'); }
-    function hide(){ cur = null; fl.classList.remove('on'); }
-    [].slice.call(sec.querySelectorAll('.hv')).forEach(function(w){
-      w.addEventListener('mouseenter', function(e){ show(w, e.clientX, e.clientY); });
-      w.addEventListener('mousemove', function(e){ show(w, e.clientX, e.clientY); });
-      w.addEventListener('mouseleave', hide);
-      w.addEventListener('focus', function(){ var r = w.getBoundingClientRect(); show(w, r.left + r.width / 2, r.top); });
-      w.addEventListener('blur', hide);
-      w.addEventListener('click', function(){ var r = w.getBoundingClientRect(); if(cur === w){ hide(); } else { show(w, r.left + r.width / 2, r.top); } });
-    });
-    addEventListener('scroll', function(){ if(cur && !matchMedia('(hover: hover)').matches) hide(); }, {passive:true});
-    function onRoute(){ root.classList.toggle('is-about', (location.hash || '').replace('#','') === 'about'); setTimeout(frame, 40); if(!root.classList.contains('is-about')) hide(); }
-    addEventListener('hashchange', onRoute);
-    set(pick); onRoute();
+    addEventListener('hashchange', function(){ setTimeout(frame, 40); });
+    setTimeout(frame, 40);
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
