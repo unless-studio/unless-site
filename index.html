@@ -878,6 +878,39 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 /* The UNLESS wordmark standing in for the word inside a line */
 .ul-logo{display:inline-block;height:.72em;width:auto;max-width:none;vertical-align:-.02em;margin-inline:.06em .1em}
 .aboutpage .about .a-lines p{margin:0;max-width:none;font-family:var(--title);font-size:var(--t-sm);line-height:1.1;text-wrap:balance}
+
+/* ===== About, editorial layout: the story opens big beside the polaroid, two staggered columns, then a closing line ===== */
+.ab2{padding-block:clamp(40px,5vw,72px) 0}
+.ab2-hero{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:start;min-height:min(78vh,820px)}
+.ab2 .ab2-lead{grid-column:1 / span 8;margin:0;max-width:none;font-size:clamp(34px,4.3vw,66px);line-height:1.08;text-wrap:pretty;position:relative;z-index:2}
+.ab2-pol{grid-column:9 / span 4;justify-self:end;align-self:end;width:min(100%,380px);margin:clamp(120px,14vw,220px) 0 0;transform:rotate(4deg) translateY(var(--py,0px));z-index:1}
+.ab2-pol:hover{transform:rotate(0deg) translateY(calc(var(--py,0px) - 6px)) scale(1.02)}
+.ab2-cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;margin-top:clamp(60px,8vw,130px)}
+.ab2-c{grid-column:1 / span 5}
+.ab2-c + .ab2-c{grid-column:7 / span 5;margin-top:clamp(90px,14vw,220px)}
+.ab2-n{display:block;margin-bottom:18px;font-family:var(--text);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.ab2-c p{margin:0;font-size:18px;line-height:1.6;max-width:44ch}
+.ab2-c strong{font-weight:600}
+.ab2-end{text-align:center;padding-block:clamp(120px,16vw,240px) clamp(90px,11vw,160px)}
+.ab2-quote{margin:0 auto;max-width:18ch;font-family:var(--title);font-weight:400;font-size:var(--t-lg);line-height:1.04;text-wrap:balance}
+.ab2-quote .w{opacity:.14;transition:opacity .25s linear}
+.ab2-quote .w.on{opacity:1}
+.ab2-ask{margin:clamp(48px,6vw,80px) 0 12px;font-family:var(--text);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.ab2-mail{display:inline-block;font-family:var(--title);font-size:var(--t-md);line-height:1.1;color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.1,1)}
+.ab2-mail:hover,.ab2-mail:focus-visible{background-size:100% 1px}
+/* arrivals */
+.ab2-lead .w{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.1,1)}
+.ab2-lead.go .w{opacity:1;transform:none}
+.ab2-in{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.ab2-in.go{opacity:1;transform:none}
+@media (max-width:900px){
+  .ab2-hero{display:block;min-height:0}
+  .ab2-pol{width:min(78%,340px);margin:48px auto 0;display:block}
+  .ab2-cols{display:block;margin-top:64px}
+  .ab2-c + .ab2-c{margin-top:56px}
+  .ab2-c p{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.ab2-lead .w,.ab2-in{opacity:1;transform:none;transition:none}.ab2-quote .w{opacity:1}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1260,17 +1293,21 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
   </article>
 </div>
 <div id="aboutview" hidden>
-  <section id="studio-about" class="aboutpage" data-label="About">
+  <section id="studio-about" class="aboutpage ab2" data-label="About">
     <div class="wrap">
       <h1 class="sr">About UNLESS</h1>
-      <p class="a-lead">As twins, we grew up making things side by side. When it became clear that what we loved most was creating and exploring, we gave it a name, and <em><img class="ul-logo" src="assets/unls-logo.png" alt="UNLESS" width="753" height="220"> was born.</em></p>
-      <div class="about ab-row"><div>
-        <p>Curiosity has led the way ever since. It is what took us away from a fixed address and toward wherever the work goes next. Between the two of us, film, design, architecture and fine arts meet, held together by a commitment to conceptual rigor.</p>
-        <p>That rigor always starts with people. We are drawn to the essence that hides behind the image, so every project begins with the same questions: what is the story, and how do we tell it honestly? To find it, we work small and close. You deal directly with the two of us the whole way through.</p>
-        <div class="a-lines"><p>An idea is just a thought, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> someone makes it.</em></p></div>
-        <p class="a-cta">So tell us what you're working on: <a href="mailto:hello@unless.studio">hello@unless.studio</a></p>
+      <div class="ab2-hero">
+        <p class="a-lead ab2-lead">As twins, we grew up making things side by side. When it became clear that what we loved most was creating and exploring, we gave it a name, and <em><img class="ul-logo" src="assets/unls-logo.png" alt="UNLESS" width="753" height="220"> was born.</em></p>
+        <figure class="polaroid ab2-pol"><span class="tape" aria-hidden="true"></span><img src="assets/about/polaroid.jpg" alt="A Polaroid of two young women with long curly hair, one in a brown camisole and one in a white off-shoulder top, in front of a weathered wall and an ornate wrought-iron door" width="900" height="1094" loading="lazy"></figure>
       </div>
-      <figure class="polaroid"><span class="tape" aria-hidden="true"></span><img src="assets/about/polaroid.jpg" alt="A Polaroid of two young women with long curly hair, one in a brown camisole and one in a white off-shoulder top, in front of a weathered wall and an ornate wrought-iron door" width="900" height="1094" loading="lazy"></figure></div>
+      <div class="ab2-cols">
+        <div class="ab2-c ab2-in"><span class="ab2-n">01 Curiosity</span><p>Curiosity has led the way ever since. It is what took us away from a fixed address and toward wherever the work goes next. Between the two of us, film, design, architecture and fine arts meet, held together by a commitment to conceptual rigor.</p></div>
+        <div class="ab2-c ab2-in"><span class="ab2-n">02 The story</span><p>That rigor always starts with people. We are drawn to the essence that hides behind the image, so every project begins with the same questions: <strong>what is the story, and how do we tell it honestly?</strong> To find it, we work small and close. You deal directly with the two of us the whole way through.</p></div>
+      </div>
+      <div class="ab2-end">
+        <p class="ab2-quote">An idea is just a thought, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> someone makes it.</em></p>
+        <p class="ab2-ask ab2-in">So tell us what you&rsquo;re working on</p>
+        <a class="ab2-mail ab2-in" href="mailto:hello@unless.studio">hello@unless.studio</a>
       </div>
     </div>
   </section>
@@ -1629,6 +1666,46 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
     mb.addEventListener('focusin', function(){ hold(true); });
     mb.addEventListener('focusout', function(e){ if(!mb.contains(e.relatedTarget)) hold(false); });
     timer = setTimeout(up, 3500);
+  })();
+
+
+  // About: the opening sentence arrives word by word, the columns rise in, the closing line lights up as it reaches the middle, the polaroid drifts
+  (function(){
+    var sec = document.getElementById('studio-about'); if(!sec) return;
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function split(el){
+      var out = [];
+      (function walk(n){
+        [].slice.call(n.childNodes).forEach(function(c){
+          if(c.nodeType === 3){
+            var parts = c.textContent.split(/(\s+)/), f = document.createDocumentFragment();
+            parts.forEach(function(t){ if(!t) return; if(/^\s+$/.test(t)){ f.appendChild(document.createTextNode(t)); return; } var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = t; f.appendChild(sp); out.push(sp); });
+            n.replaceChild(f, c);
+          } else if(c.nodeType === 1 && c.tagName === 'IMG'){
+            var sp = document.createElement('span'); sp.className = 'w'; c.parentNode.insertBefore(sp, c); sp.appendChild(c); out.push(sp);
+          } else if(c.nodeType === 1){ walk(c); }
+        });
+      })(el);
+      return out;
+    }
+    var lead = sec.querySelector('.ab2-lead'), quote = sec.querySelector('.ab2-quote'), pol = sec.querySelector('.ab2-pol');
+    var lw = split(lead), qw = split(quote);
+    lw.forEach(function(w, i){ w.style.transitionDelay = (i * 28) + 'ms'; });
+    function arrive(){ if(still){ lead.classList.add('go'); return; } lead.classList.remove('go'); void lead.offsetWidth; requestAnimationFrame(function(){ lead.classList.add('go'); }); }
+    var ins = sec.querySelectorAll('.ab2-in');
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('go'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -12% 0px'}) : null;
+    function watch(){ ins.forEach(function(el){ if(still || !io){ el.classList.add('go'); } else { el.classList.remove('go'); io.observe(el); } }); }
+    function frame(){
+      var view = document.getElementById('aboutview'); if(!view || view.hidden) return;
+      var h = innerHeight, r = quote.getBoundingClientRect();
+      var p = still ? 1 : Math.max(0, Math.min(1, (h * .85 - r.top) / (h * .45)));
+      var n = Math.round(p * qw.length); qw.forEach(function(w, i){ w.classList.toggle('on', i < n); });
+      if(!still && pol){ var pr = pol.getBoundingClientRect(); pol.style.setProperty('--py', ((pr.top + pr.height / 2 - h / 2) * -.08).toFixed(1) + 'px'); }
+    }
+    addEventListener('scroll', function(){ requestAnimationFrame(frame); }, {passive:true});
+    addEventListener('resize', frame);
+    function onRoute(){ if((location.hash || '').replace('#','') === 'about'){ setTimeout(function(){ arrive(); watch(); frame(); }, 40); } }
+    addEventListener('hashchange', onRoute); onRoute();
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
