@@ -1306,8 +1306,8 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
         <div class="abx-photo"><figure class="polaroid abx-pol"><span class="tape" aria-hidden="true"></span><div class="abx-print"><img src="assets/about/polaroid.jpg" alt="A Polaroid of two young women with long curly hair, one in a brown camisole and one in a white off-shoulder top, in front of a weathered wall and an ornate wrought-iron door" width="900" height="1094" loading="lazy"><img class="abx-blank" src="assets/about/polaroid-blank.jpg" alt="" aria-hidden="true" width="900" height="1094"></div></figure></div>
         <div class="abx-text">
           <div class="abx-b abx-lead"><p><em><img class="ul-logo" src="assets/unls-logo.png" alt="UNLESS" width="753" height="220"> was born</em> when twins Tako and Nini, who grew up making things side by side, realized that what they loved most was creating and exploring, and decided to give it a name.</p></div>
-          <div class="abx-b"><span class="abx-n">01 Curiosity</span><p>Curiosity has led the way ever since. It is what took us away from a fixed address and toward wherever the work goes next. Between the two of us, film, design, architecture and fine arts meet, held together by a commitment to conceptual rigor.</p></div>
-          <div class="abx-b"><span class="abx-n">02 The story</span><p>That rigor always starts with people. We are drawn to the essence that hides behind the image, so every project begins with the same questions: <strong>what is the story, and how do we tell it honestly?</strong> To find it, we work small and close. You deal directly with the two of us the whole way through.</p></div>
+          <div class="abx-b"><span class="abx-n">01 Curiosity</span><p>Curiosity has guided us ever since. It is why we gave up a fixed address and why we go wherever the work is. Between us we bring film, design, architecture and fine arts to every project, and a shared commitment to conceptual rigor.</p></div>
+          <div class="abx-b"><span class="abx-n">02 Storytelling</span><p>That rigor always starts with people. We are drawn to the essence that hides behind the image, so every project begins with the same questions: <strong>what is the story, and how do we tell it honestly?</strong> To find it, we work small and close. You deal directly with the two of us the whole way through.</p></div>
           <div class="abx-b abx-q"><p>An idea is just a thought, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> someone makes it.</em></p></div>
           <div class="abx-b abx-cta"><span class="abx-n">So tell us what you&rsquo;re working on</span><a class="abx-mail" href="mailto:hello@unless.studio">hello@unless.studio</a></div>
         </div>
@@ -1588,7 +1588,7 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
         var h = sec._pf.host, n = sec._pf.list.length, vw = window.innerWidth, vh = window.innerHeight;
         var st = h.querySelector('.pfs'); if(st && !small.matches){
           st.style.height = (vh + n*vh*.5) + 'px';
-          var wide = sec._pf.wide, SW = st.querySelector('.pfs-stage').clientWidth;
+          var wide = sec._pf.wide, SW = st.querySelector('.pfs-stage').clientWidth; if(!SW) return;
           var cards = st.querySelectorAll('.pfs-card');
           // Cards are sized so no image ever sits over another card's caption
           var mh = (document.querySelector('.mast') || {}).offsetHeight || 70, gap = Math.max(20, vh*.03), pad = Math.max(10, vh*.015);
@@ -1633,7 +1633,10 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
     }
     var q = 0; window.addEventListener('scroll', function(){ if(!q) q = requestAnimationFrame(function(){ q = 0; tick(); }); }, {passive:true});
     window.addEventListener('resize', function(){ layout(); tick(); });
+    // re-measure whenever the stage changes size, including when the homepage is shown after another page
+    window.addEventListener('hashchange', function(){ setTimeout(function(){ layout(); tick(); }, 60); });
     render('stack');
+    if('ResizeObserver' in window){ var ro = new ResizeObserver(function(){ layout(); tick(); }); secs.forEach(function(sec){ var st = sec._pf.host.querySelector('.pfs-stage'); if(st) ro.observe(st); }); }
   })();
 
 
