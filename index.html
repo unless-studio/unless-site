@@ -917,6 +917,49 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
 .abx .abx-b{background:transparent !important;backdrop-filter:none !important}
 .abx-pol{filter:drop-shadow(0 24px 40px rgba(0,0,0,.5))}
 @media (prefers-reduced-motion:reduce){.abx .lw{opacity:1}}
+
+/* ===== RevFest: in the wild, a pinned band that scrolls sideways through the festival day ===== */
+.rfw{--rfw-bg:#1d1b1e;position:relative;min-width:0;width:100vw;margin-left:calc(50% - 50vw);margin-right:0;background:var(--rfw-bg);color:#f5f1ea}
+.rfw-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;min-width:0;width:100%}
+.rfw-head{position:absolute;left:max(24px,4vw);top:calc(var(--mh,72px) + 18px);z-index:3}
+.rfw-k,.rfw-lab{font-family:var(--text);font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.rfw-head h2{margin:8px 0 0;font-family:var(--title);font-weight:400;font-size:var(--t-sm);line-height:1.05}
+.rfw-track{position:relative;flex:1;display:flex;align-items:center;gap:clamp(60px,7vw,140px);padding:calc(var(--mh,72px) + 70px) 8vw 70px max(24px,4vw);width:max-content;will-change:transform}
+.rfw-step{display:flex;flex-direction:column;gap:16px}
+.rfw-lab b{font-weight:500;opacity:.5;margin-right:10px}
+.rfw-media{display:flex;align-items:center;gap:22px}
+.rfw-media figure{margin:0;flex:none}
+.rfw-media img,.rfw-media video{display:block;height:100%;width:auto;border-radius:3px}
+.rfw-media .big{height:min(54vh,620px)}
+.rfw-media .sm{height:min(36vh,420px)}
+.rfw-media .sm.lo{align-self:flex-end}
+.rfw-media .sm.hi{align-self:flex-start}
+.rfw-step p{margin:0;max-width:34ch;font-size:15px;line-height:1.5;opacity:.8}
+.rfw-slides{display:grid;grid-template-columns:repeat(3,auto);gap:10px;height:min(40vh,460px);align-content:center}
+.rfw-slides img{height:calc((min(40vh,460px) - 10px) / 2);width:auto;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.rfw-float{flex:none;height:min(18vh,190px);width:auto;align-self:center;animation:rfw-bob 5s ease-in-out infinite}
+.rfw-float.f2,.rfw-float.f4{height:min(13vh,140px);animation-delay:-2.5s}
+@keyframes rfw-bob{0%,100%{transform:translateY(-10px) rotate(-3deg)}50%{transform:translateY(12px) rotate(3deg)}}
+.rfw-run{position:absolute;left:0;bottom:max(18px,3vh);height:min(11vh,110px);width:min(24vh,240px);pointer-events:none;z-index:2;will-change:transform}
+.rfw-run img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.rfw-run .rb{opacity:0}
+.rfw-run.b .ra{opacity:0}.rfw-run.b .rb{opacity:1}
+.rfw-bar{position:absolute;left:max(24px,4vw);right:max(24px,4vw);bottom:12px;height:1px;background:rgba(245,241,234,.15)}
+.rfw-bar i{display:block;height:100%;width:100%;background:#f5f1ea;transform-origin:left;transform:scaleX(var(--p,0))}
+@media (max-width:800px){
+  .rfw{height:auto !important}
+  .rfw-pin{position:relative;height:auto;overflow:visible;padding:56px 0 40px}
+  .rfw-head{position:static;padding:0 20px 28px}
+  .rfw-track{width:auto;transform:none !important;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 20px;gap:28px;align-items:flex-start;-webkit-overflow-scrolling:touch}
+  .rfw-step{flex:none;width:82vw;scroll-snap-align:start}
+  .rfw-media{flex-direction:column;align-items:stretch}
+  .rfw-media .big,.rfw-media .sm{height:auto}
+  .rfw-media img,.rfw-media video{width:100%;height:auto}
+  .rfw-slides{height:auto;grid-template-columns:repeat(2,1fr)}
+  .rfw-slides img{height:auto;width:100%}
+  .rfw-float,.rfw-run,.rfw-bar{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rfw-float{animation:none}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1137,15 +1180,24 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
           <h2>Modular by design</h2>
           <p>The floral elements are built as modular compositions that scale in both density and complexity to suit each use case. Floating pedestals act as movable building blocks that can shift, layer and interact within the layout.</p>
         </div></section>
-        <figure class="pj-f"><img src="assets/revfest/lanyards.jpg" alt="RevFest 2026 name badge and lanyard, with a QR code and a running rabbit on the back" width="2000" height="1780" loading="lazy"></figure>
-        <figure class="pj-f"><img src="assets/revfest/map.jpg" alt="RevFest venue map across three floors of Elsewhere, shown on a tablet" width="2000" height="1739" loading="lazy"></figure>
-        <figure class="pj-f"><img src="assets/revfest/activations.jpg" alt="Activation signs: Beauty Bar with Women in Revenue, a nue way to connect, Color Analysis with Clay, the Puppy Lounge with Gong, Snake Portraits with Qobra, Accord Cafe" width="2000" height="2070" loading="lazy"></figure>
-        <figure class="pj-f"><video src="assets/revfest/pedestals.mp4" poster="assets/revfest/pedestals-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Main transition: a rabbit leaps between two floral pedestals"></video></figure>
-        <div class="pj-row rf-end">
-          <figure class="pj-f" style="flex-grow:.75"><video src="assets/revfest/sizzle.mp4" poster="assets/revfest/sizzle-poster.jpg" width="1080" height="1440" muted loop playsinline preload="none" aria-label="RevFest 2026 event footage: the stage, screens and signage in use at Elsewhere"></video></figure>
-          <figure class="pj-f" style="flex-grow:.864"><video src="assets/revfest/thankyou.mp4" poster="assets/revfest/thankyou-poster.jpg" width="1080" height="1250" muted loop playsinline preload="none" aria-label="Thank-you screens for the sponsors and Go Nimbly"></video></figure>
-        </div>
-      </div>
+<section class="rfw" aria-label="RevFest in the wild">
+          <div class="rfw-pin">
+            <div class="rfw-head"><span class="rfw-k">In the wild</span><h2>One identity, <em>a whole festival day.</em></h2></div>
+            <div class="rfw-track">
+              <div class="rfw-step s1"><div class="rfw-lab"><b>01</b>Arrive</div><div class="rfw-media"><figure class="big"><img src="assets/revfest/map.jpg" alt="The RevFest venue map for Elsewhere on a tablet" width="2000" height="1739" loading="lazy"></figure><figure class="sm lo"><img src="assets/revfest/u-signage.jpg" alt="RevFest activation posters for the Gong puppy lounge and the Women in Revenue beauty bar, clipped to a grid on a blue wall" width="960" height="1200" loading="lazy"></figure></div><p>A venue map and signage to find your way around.</p></div>
+              <img class="rfw-float f1" src="assets/revfest/kit/cone-green.png" alt="" aria-hidden="true">
+              <div class="rfw-step s2"><div class="rfw-lab"><b>02</b>Check in</div><div class="rfw-media"><figure class="sm hi"><img src="assets/revfest/u-badges.jpg" alt="RevFest 2026 name badge and Wi-Fi badge on embroidered lanyards" width="960" height="1200" loading="lazy"></figure><figure class="big"><img src="assets/revfest/lanyards.jpg" alt="RevFest name badge and Wi-Fi badge hanging from branded lanyards" width="2000" height="1780" loading="lazy"></figure></div><p>Name badges, Wi-Fi cards and lanyards in the festival palette.</p></div>
+              <img class="rfw-float f2" src="assets/revfest/kit/stairs-orange.png" alt="" aria-hidden="true">
+              <div class="rfw-step s3"><div class="rfw-lab"><b>03</b>On stage</div><div class="rfw-media"><figure class="big"><img src="assets/revfest/u-host.jpg" alt="The RevFest host on stage at Elsewhere, Brooklyn, in front of the Welcome to RevFest 2026 screen" width="960" height="1200" loading="lazy"></figure><div class="rfw-slides" role="img" aria-label="Six RevFest talk slides built from the identity: stats, titles and timelines on dark and green grounds with flowers and rabbits"><img src="assets/revfest/slides/slide-1.jpg" alt="" width="1000" height="563" loading="lazy"><img src="assets/revfest/slides/slide-2.jpg" alt="" width="1000" height="563" loading="lazy"><img src="assets/revfest/slides/slide-3.jpg" alt="" width="1000" height="563" loading="lazy"><img src="assets/revfest/slides/slide-4.jpg" alt="" width="1000" height="563" loading="lazy"><img src="assets/revfest/slides/slide-5.jpg" alt="" width="1000" height="563" loading="lazy"><img src="assets/revfest/slides/slide-6.jpg" alt="" width="1000" height="563" loading="lazy"></div></div><p>A slide system for every talk, built from the same flowers, rabbits and grounds.</p></div>
+              <img class="rfw-float f3" src="assets/revfest/kit/cone-pink.png" alt="" aria-hidden="true">
+              <div class="rfw-step s4"><div class="rfw-lab"><b>04</b>In between</div><div class="rfw-media"><figure class="big"><img src="assets/revfest/activations.jpg" alt="Six RevFest activation signs: the Women in Revenue beauty bar, nue, Clay colour analysis, the Gong puppy lounge, Qobra snake portraits and the Accord cafe" width="2000" height="2070" loading="lazy"></figure><figure class="sm lo"><video src="assets/revfest/pedestals.mp4" poster="assets/revfest/pedestals-poster.jpg" width="1600" height="900" muted loop playsinline autoplay preload="metadata" aria-label="Floating RevFest pedestals rising and turning"></video></figure></div><p>Every activation gets its own sign, from the puppy lounge to the beauty bar.</p></div>
+              <img class="rfw-float f4" src="assets/revfest/kit/stairs-blue.png" alt="" aria-hidden="true">
+              <div class="rfw-step s5"><div class="rfw-lab"><b>05</b>Last call</div><div class="rfw-media"><figure class="big"><video src="assets/revfest/sizzle.mp4" poster="assets/revfest/sizzle-poster.jpg" width="1080" height="1440" muted loop playsinline autoplay preload="metadata" aria-label="RevFest sizzle animation"></video></figure><figure class="sm hi"><video src="assets/revfest/thankyou.mp4" poster="assets/revfest/thankyou-poster.jpg" width="1080" height="1250" muted loop playsinline autoplay preload="metadata" aria-label="RevFest thank you screen animation"></video></figure></div><p>Closing screens and a sizzle to send everyone home.</p></div>
+            </div>
+            <div class="rfw-run" aria-hidden="true"><img class="ra" src="assets/revfest/kit/rabbit-run-a.png" alt=""><img class="rb" src="assets/revfest/kit/rabbit-run-b.png" alt=""></div>
+            <div class="rfw-bar" aria-hidden="true"><i></i></div>
+          </div>
+        </section>
       <div class="more pj-foot"><a class="link" href="https://www.behance.net/gallery/254628709/RevFest-2026-Brand-Identity" target="_blank" rel="noopener" data-scramble>View on Behance</a><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
     </div>
   </article>
@@ -1730,6 +1782,37 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
     }
     var q = 0; addEventListener('scroll', function(){ if(!q) q = requestAnimationFrame(function(){ q = 0; lit(); }); }, {passive:true});
     addEventListener('resize', lit); addEventListener('hashchange', function(){ setTimeout(lit, 40); }); setTimeout(lit, 40);
+  })();
+
+
+  // RevFest in the wild: the band pins and scrolls sideways; a rabbit runs along the bottom
+  (function(){
+    var sec = document.querySelector('.rfw'); if(!sec) return;
+    var track = sec.querySelector('.rfw-track'), run = sec.querySelector('.rfw-run'), bar = sec.querySelector('.rfw-bar');
+    var small = matchMedia('(max-width:800px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, dist = 0;
+    function size(){
+      if(small.matches || !sec.offsetParent){ sec.style.height = ''; return; }
+      dist = Math.max(0, track.scrollWidth - innerWidth);
+      sec.style.height = (innerHeight + dist) + 'px';
+      frame();
+    }
+    function frame(){
+      if(small.matches || !sec.offsetParent) return;
+      var r = sec.getBoundingClientRect(), p = Math.max(0, Math.min(1, -r.top / Math.max(1, dist)));
+      track.style.transform = 'translateX(' + (-p * dist).toFixed(1) + 'px)';
+      bar.style.setProperty('--p', p.toFixed(4));
+      if(run){
+        var w = run.offsetWidth, x = -w + p * (innerWidth + w), hop = still ? 0 : Math.abs(Math.sin(p * dist / 90)) * -18;
+        run.style.transform = 'translate(' + x.toFixed(1) + 'px,' + hop.toFixed(1) + 'px)';
+        run.classList.toggle('b', !still && Math.floor(p * dist / 90) % 2 === 1);
+      }
+    }
+    addEventListener('scroll', function(){ requestAnimationFrame(frame); }, {passive:true});
+    addEventListener('resize', size);
+    addEventListener('hashchange', function(){ setTimeout(size, 80); });
+    if('ResizeObserver' in window) new ResizeObserver(size).observe(track);
+    sec.querySelectorAll('img').forEach(function(im){ if(!im.complete) im.addEventListener('load', size, {once:true}); });
+    setTimeout(size, 80);
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
