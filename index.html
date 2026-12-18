@@ -963,37 +963,51 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
 .rf-seam::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;pointer-events:none;background:linear-gradient(to bottom,rgba(254,255,241,0) 0%,rgba(254,255,241,.55) 45%,rgba(254,255,241,.9) 75%,var(--rf-cream) 100%)}
 .rf-seam + .rf-modular{margin-top:-1px}
 
-/* ===== RevFest: on the day, design next to the photo of it at the event, then a short mosaic ===== */
-.rf-day{position:relative;margin:0;container-type:inline-size;background:var(--rf-ink);color:var(--rf-cream);padding:6cqw 5cqw 5cqw}
-.rf-day-head{text-align:center;margin:0 auto 4cqw;max-width:60ch}
-.rf-day h2{margin:0;font-family:var(--rf-font);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;text-transform:uppercase;line-height:.98;font-size:4.4cqw;color:#f07a2c}
-.rf-day-head p{margin:1.6cqw auto 0;max-width:46ch;font-family:var(--rf-font);font-weight:600;font-variation-settings:"opsz" 14;font-size:1.12cqw;line-height:1.8}
-.rf-pairs{display:grid;gap:4cqw}
-.rf-pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
-.rf-pair figure{margin:0}
-.rf-pair img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.4cqw}
-.rf-pair .d img{object-fit:contain;background:#2b2729;padding:2cqw;box-sizing:border-box}
-.rf-pair figcaption{display:flex;gap:1cqw;align-items:baseline;margin-top:1cqw;font-family:var(--rf-font);font-weight:600;font-size:1.12cqw}
-.rf-pair figcaption span{font-size:.85cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--rf-peri)}
-.rf-pair .p figcaption span{color:#f07a2c}
-.rf-pair img{transition:transform .8s cubic-bezier(.2,.7,.1,1)}
-.rf-pair:hover .p img{transform:scale(1.015)}
-.rf-mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:30cqw;gap:1.4cqw;margin-top:5cqw}
-.rf-mosaic img{display:block;width:100%;height:100%;object-fit:cover;border-radius:.4cqw}
-.rf-mosaic .m1{grid-column:1 / span 2}
-.rf-mosaic .m2{grid-column:3;grid-row:span 2}
-.rf-mosaic .m3,.rf-mosaic .m5,.rf-mosaic .m6,.rf-mosaic .m7{object-position:50% 35%}
+
+/* ===== RevFest: the logo, mark on the left, versions you can flip through on the right ===== */
+.rf-logo{position:relative;margin:0;container-type:inline-size;background:var(--rf-cream);color:var(--rf-ink);padding:6cqw 5cqw 5cqw}
+.rf-lg-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:5cqw;align-items:center}
+.rf-lg-mark{margin:0;display:grid;place-items:center}
+.rf-lg-mark img{display:block;width:100%;max-width:30cqw;height:auto;animation:rfMark 7s ease-in-out infinite}
+@keyframes rfMark{0%,100%{transform:translateY(-.6cqw) rotate(-2deg)}50%{transform:translateY(.6cqw) rotate(2deg)}}
+.rf-lg-head h2{margin:0;font-family:var(--rf-font);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;text-transform:uppercase;line-height:.98;font-size:4.4cqw;color:#f07a2c}
+.rf-lg-head p{margin:1.4cqw 0 0;max-width:46ch;font-family:var(--rf-font);font-weight:600;font-variation-settings:"opsz" 14;font-size:1.12cqw;line-height:1.8}
+.rf-lg-tabs{display:flex;flex-wrap:wrap;gap:.6cqw;margin:2.4cqw 0 1.4cqw}
+.rf-lg-tabs button{all:unset;cursor:pointer;padding:.55cqw 1.2cqw;border-radius:999px;border:1px solid rgba(35,31,32,.25);font-family:var(--rf-font);font-weight:700;font-size:1cqw;letter-spacing:.04em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
+.rf-lg-tabs button:hover{border-color:var(--rf-ink)}
+.rf-lg-tabs button[aria-selected="true"]{background:var(--rf-ink);color:var(--rf-cream);border-color:var(--rf-ink)}
+.rf-lg-tabs button:focus-visible{outline:2px solid #f07a2c;outline-offset:2px}
+.rf-lg-stage{position:relative;aspect-ratio:16/10;background:#f6f5e4;border-radius:.6cqw}
+.rf-lg-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;padding:3cqw;opacity:0;transform:translateY(.8cqw);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.rf-lg-panel.on{opacity:1;transform:none;pointer-events:auto}
+.rf-lg-panel img{display:block;width:72%;height:auto}
+.rf-lg-panel img.sm{width:58%}
+.rf-lg-panel img.one{width:auto;max-width:86%;max-height:100%}
+.rf-lg-panel img.one.wide{max-width:96%}
+.rf-lg-v4{margin-top:5cqw;padding-top:2cqw;border-top:1px solid rgba(35,31,32,.15)}
+.rf-lg-v4>span{display:block;margin-bottom:1.4cqw;font-family:var(--rf-font);font-weight:700;font-size:.95cqw;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.rf-lg-v4>div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
+.rf-lg-v4 img{display:block;width:100%;height:auto;border-radius:.4cqw;background:#fff}
 @media (max-width:700px){
-  .rf-day{padding:48px 14px}
-  .rf-day h2{font-size:30px}
-  .rf-day-head{margin-bottom:28px}.rf-day-head p{font-size:14px;margin-top:14px;line-height:1.6}
-  .rf-pairs{gap:28px}.rf-pair{gap:8px}
-  .rf-pair .d img{padding:10px}
-  .rf-pair figcaption{flex-direction:column;gap:2px;margin-top:8px;font-size:13px}
-  .rf-pair figcaption span{font-size:10px}
-  .rf-mosaic{grid-template-columns:1fr 1fr;grid-auto-rows:52vw;gap:8px;margin-top:32px}
-  .rf-mosaic .m1,.rf-mosaic .m7{grid-column:1 / span 2}.rf-mosaic .m2{grid-column:auto;grid-row:span 2}
+  .rf-logo{padding:48px 18px}
+  .rf-lg-grid{grid-template-columns:1fr;gap:28px}
+  .rf-lg-mark img{max-width:44vw}
+  .rf-lg-head h2{font-size:30px}.rf-lg-head p{font-size:14px;margin-top:12px;line-height:1.6}
+  .rf-lg-tabs{gap:6px;margin:20px 0 12px}.rf-lg-tabs button{font-size:11px;padding:7px 12px}
+  .rf-lg-stage{aspect-ratio:4/3}
+  .rf-lg-v4{margin-top:36px;padding-top:16px}.rf-lg-v4>span{font-size:11px;margin-bottom:10px}
+  .rf-lg-v4>div{grid-template-columns:1fr;gap:8px}
 }
+@media (prefers-reduced-motion:reduce){.rf-lg-mark img{animation:none}.rf-lg-panel{transition:none}}
+
+/* ===== RevFest: on the day, the stage pins while the event photos slide in and stack, as on the Supra page ===== */
+.rfd{position:relative;height:calc(100vh + 340vh);width:100vw;margin-left:calc(50% - 50vw);min-width:0;background:var(--rf-ink);color:var(--rf-cream)}
+.rfd-stage{position:sticky;top:var(--mh,72px);height:calc(100vh - var(--mh,72px));overflow:hidden}
+.rfd-card{position:absolute;left:0;top:0;margin:0;will-change:transform;box-shadow:0 18px 44px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
+.rfd-card img{display:block;width:100%;height:100%;object-fit:cover}
+.rfd-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;margin:0;width:min(92vw,1100px);text-align:center;font-family:var(--rf-font);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(30px,6vw,96px);line-height:1;text-transform:uppercase;color:#f07a2c;text-wrap:balance}
+.rfd-cap span:nth-child(3){color:var(--rf-peri)}.rfd-cap span:nth-child(5){color:var(--rf-cream)}
+@media (prefers-reduced-motion:reduce){.rfd{height:auto}.rfd-stage{position:relative;top:0;height:80vh}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1208,6 +1222,22 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
           <h2>An immersive festival identity system designed for Go Nimbly.</h2>
           <p>RevFest brings together revenue leaders, operators, founders and major voices in tech inside Elsewhere, a Bushwick nightclub, shaped by live music, community, flash tattoos and festival energy.</p>
         </div></section>
+        <section class="rf-logo" aria-label="The RevFest logo">
+          <div class="rf-lg-grid">
+            <figure class="rf-lg-mark"><img src="assets/revfest/logo/mark.webp" alt="The RevFest mark: a peach rabbit head with one wide-open, lashed eye" width="857" height="1200" loading="lazy"></figure>
+            <div class="rf-lg-main">
+              <div class="rf-lg-head"><h2>The logo</h2><p>We drew the RevFest logo too. A rabbit with one wide-open eye sits at the heart of the wordmark, and the whole thing works flat, with a backdrop or arched, across the festival palette.</p></div>
+              <div class="rf-lg-tabs" role="tablist" aria-label="Logo versions"><button type="button" role="tab" aria-selected="true" data-i="0">Flat</button><button type="button" role="tab" aria-selected="false" data-i="1">Backdrop</button><button type="button" role="tab" aria-selected="false" data-i="2">Arched</button><button type="button" role="tab" aria-selected="false" data-i="3">Color pairings</button></div>
+              <div class="rf-lg-stage">
+                <div class="rf-lg-panel on" role="tabpanel"><img src="assets/revfest/logo/flat-2026.webp" alt="The flat RevFest 2026 logo in periwinkle with the peach rabbit mark" width="1200" height="554" loading="lazy"><img class="sm" src="assets/revfest/logo/flat.webp" alt="The flat RevFest wordmark" width="1200" height="346" loading="lazy"></div>
+                <div class="rf-lg-panel" role="tabpanel"><img src="assets/revfest/logo/backdrop-2026.webp" alt="The RevFest 2026 logo with its dark extruded backdrop" width="1200" height="595" loading="lazy"><img class="sm" src="assets/revfest/logo/backdrop.webp" alt="The RevFest wordmark with its backdrop" width="1200" height="389" loading="lazy"></div>
+                <div class="rf-lg-panel" role="tabpanel"><img class="one" src="assets/revfest/logo/arched.webp" alt="The arched RevFest logo, with and without 2026" width="732" height="664" loading="lazy"></div>
+                <div class="rf-lg-panel" role="tabpanel"><img class="one wide" src="assets/revfest/logo/colors.webp" alt="The Go Nimbly presents RevFest 2026 logo in four other color pairings: pink, green, periwinkle with a pink rabbit, and green with a pink rabbit" width="1207" height="657" loading="lazy"></div>
+              </div>
+            </div>
+          </div>
+          <div class="rf-lg-v4"><span>Where it started: early explorations</span><div><img src="assets/revfest/logo/v4-2.jpg" alt="An early RevFest logo exploration in pale lilac with a striped 3D extrusion" width="1000" height="450" loading="lazy"><img src="assets/revfest/logo/v4-3.jpg" alt="An early RevFest logo exploration with a deep stacked extrusion" width="1000" height="450" loading="lazy"><img src="assets/revfest/logo/v4-4.jpg" alt="An early RevFest logo exploration in bright purple with a yellow rabbit" width="1000" height="450" loading="lazy"></div></div>
+        </section>
         <figure class="pj-f"><video src="assets/revfest/deck.mp4" poster="assets/revfest/deck-poster.jpg" width="1536" height="1080" muted loop playsinline preload="none" aria-label="Wall of animated RevFest keynote slides with stats, charts and floral frames"></video></figure>
         <section class="rf-rabbits" aria-label="RevFest rabbit illustrations">
           <div class="rf-rb-head"><h2>Rabbits on the run</h2><p>Each rabbit was redrawn to sit within the wider visual language, down to the eyelashes, in orange and pink.</p></div>
@@ -1227,22 +1257,10 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
         </section>
         <figure class="pj-f"><img src="assets/revfest/activations.jpg" alt="Activation signs: Beauty Bar with Women in Revenue, a nue way to connect, Color Analysis with Clay, the Puppy Lounge with Gong, Snake Portraits with Qobra, Accord Cafe" width="2000" height="2070" loading="lazy"></figure>
         <figure class="pj-f"><video src="assets/revfest/pedestals.mp4" poster="assets/revfest/pedestals-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="Main transition: a rabbit leaps between two floral pedestals"></video></figure>
-        <section class="rf-day" aria-label="RevFest on the day">
-          <div class="rf-day-head"><h2>On the day</h2><p>The same system, out in the world at Elsewhere in Brooklyn: from the sign over the door to the last slide of the night.</p></div>
-          <div class="rf-pairs">
-            <div class="rf-pair"><figure class="d"><img src="assets/revfest/cover-poster.jpg" alt="The RevFest 2026 logo and welcome artwork" loading="lazy"><figcaption><span>Designed</span>The logo</figcaption></figure><figure class="p"><img src="assets/revfest/day/entrance.jpg" alt="Two stilt walkers in sequinned costumes and eye masks posing under the RevFest sign at the entrance to Elsewhere" loading="lazy"><figcaption><span>At Elsewhere</span>The entrance sign</figcaption></figure></div>
-            <div class="rf-pair"><figure class="d"><img src="assets/revfest/welcome-poster.jpg" alt="The animated Welcome to RevFest 2026 opening screen" loading="lazy"><figcaption><span>Designed</span>The opening screen</figcaption></figure><figure class="p"><img src="assets/revfest/day/room.jpg" alt="The audience taking their seats at Elsewhere under a disco ball, with the Welcome to RevFest 2026 screen on stage" loading="lazy"><figcaption><span>At Elsewhere</span>The main room</figcaption></figure></div>
-            <div class="rf-pair"><figure class="d"><img src="assets/revfest/pedestals-poster.jpg" alt="Floating arches and cones with flowers on a dark ground" loading="lazy"><figcaption><span>Designed</span>The illustration system</figcaption></figure><figure class="p"><img src="assets/revfest/day/stage-slide.jpg" alt="A speaker on stage beside a talk slide built from the RevFest arches, stairs, flowers and a leaping rabbit" loading="lazy"><figcaption><span>At Elsewhere</span>On the talk slides</figcaption></figure></div>
-            <div class="rf-pair"><figure class="d"><img src="assets/revfest/activations.jpg" alt="Six RevFest activation signs in the festival pattern" loading="lazy"><figcaption><span>Designed</span>The activation signs</figcaption></figure><figure class="p"><img src="assets/revfest/day/ham-sign.jpg" alt="A Go Nimbly Iberico ham carving station with its RevFest sign" loading="lazy"><figcaption><span>At Elsewhere</span>At every station</figcaption></figure></div>
-          </div>
-          <div class="rf-mosaic">
-            <img class="m1" src="assets/revfest/day/balloons.jpg" alt="Giant inflatable RevFest letters hanging over the room during a talk" loading="lazy">
-            <img class="m2" src="assets/revfest/day/tip-line.jpg" alt="A RevOps Tip Line sign beside an orange rotary phone and candles" loading="lazy">
-            <img class="m3" src="assets/revfest/day/rabbit-screen.jpg" alt="The host holding a puppy on stage in front of the RevFest rabbit, cone and flowers on screen" loading="lazy">
-            <img class="m4" src="assets/revfest/day/accord-cafe.jpg" alt="The Accord cafe cart with its RevFest sign" loading="lazy">
-            <img class="m5" src="assets/revfest/day/flower-slide.jpg" alt="A speaker presenting with RevFest flowers along the bottom of the slide" loading="lazy">
-            <img class="m6" src="assets/revfest/day/host.jpg" alt="The host on stage in a plaid suit in front of the Welcome to RevFest 2026 screen" loading="lazy">
-            <img class="m7" src="assets/revfest/day/thank-you.jpg" alt="Two hosts on stage in front of the Go Nimbly thank you screen" loading="lazy">
+        <section class="rfd" id="rfDay" aria-label="RevFest on the day">
+          <div class="rfd-stage">
+            <figure class="rfd-card"><img src="assets/revfest/day/entrance.jpg" alt="Two stilt walkers in sequinned costumes and eye masks posing under the RevFest sign at the entrance to Elsewhere" width="1400" height="933" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/balloons.jpg" alt="Giant inflatable RevFest letters hanging over the room during a talk" width="1400" height="933" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/host.jpg" alt="The host on stage in a plaid suit in front of the Welcome to RevFest 2026 screen" width="1050" height="1400" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/room.jpg" alt="The audience taking their seats under a disco ball, with the Welcome to RevFest 2026 screen on stage" width="1400" height="933" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/rabbit-screen.jpg" alt="The host holding a puppy on stage in front of the RevFest rabbit, cone and flowers on screen" width="800" height="1262" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/stage-slide.jpg" alt="A speaker beside a talk slide built from the RevFest arches, stairs, flowers and a leaping rabbit" width="1400" height="1050" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/ham-sign.jpg" alt="A Go Nimbly Iberico ham carving station with its RevFest sign" width="1050" height="1400" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/tip-line.jpg" alt="A RevOps Tip Line sign beside an orange rotary phone and candles" width="800" height="1200" loading="lazy" decoding="async"></figure><figure class="rfd-card"><img src="assets/revfest/day/thank-you.jpg" alt="Two hosts on stage in front of the Go Nimbly thank you screen" width="1050" height="1400" loading="lazy" decoding="async"></figure>
+            <p class="rfd-cap"><span>On the day</span><br><span>RevFest 2026</span><br><span>Elsewhere, Brooklyn</span></p>
           </div>
         </section>
         <div class="pj-row rf-end">
@@ -1834,6 +1852,57 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
     }
     var q = 0; addEventListener('scroll', function(){ if(!q) q = requestAnimationFrame(function(){ q = 0; lit(); }); }, {passive:true});
     addEventListener('resize', lit); addEventListener('hashchange', function(){ setTimeout(lit, 40); }); setTimeout(lit, 40);
+  })();
+
+
+  // RevFest logo: flip through the versions; it cycles on its own until someone picks one
+  (function(){
+    var box = document.querySelector('.rf-logo'); if(!box) return;
+    var tabs = [].slice.call(box.querySelectorAll('.rf-lg-tabs button')), panels = [].slice.call(box.querySelectorAll('.rf-lg-panel'));
+    var cur = 0, auto = true, timer = null, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i){ cur = i; tabs.forEach(function(t, k){ t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; }); panels.forEach(function(p, k){ p.classList.toggle('on', k === i); }); }
+    tabs.forEach(function(t, k){
+      t.addEventListener('click', function(){ auto = false; clearInterval(timer); show(k); });
+      t.addEventListener('keydown', function(e){ var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if(!d) return; e.preventDefault(); auto = false; clearInterval(timer); var n = (cur + d + tabs.length) % tabs.length; show(n); tabs[n].focus(); });
+    });
+    if(!still && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ clearInterval(timer); if(e.isIntersecting && auto) timer = setInterval(function(){ show((cur + 1) % panels.length); }, 3200); }); }, {threshold:.4}).observe(box);
+    }
+  })();
+  // RevFest on the day: the stage pins while the photos slide in from the right and stack across it
+  (function(){
+    var sec = document.getElementById('rfDay'); if(!sec) return;
+    var stage = sec.querySelector('.rfd-stage'), cards = [].slice.call(sec.querySelectorAll('.rfd-card')), n = cards.length;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rot = [-4, 3, -2, 4, -3, 2, -4, 3, -2], lift = [10, -16, 6, -10, 14, -6, 8, -12, 4], L = [];
+    var ease = function(t){ return 1 - Math.pow(1 - t, 3); };
+    function layout(){
+      var mast = document.querySelector('.mast'); document.documentElement.style.setProperty('--mh', (mast ? mast.offsetHeight : 72) + 'px');
+      var W = stage.clientWidth, H = stage.clientHeight; if(!W) return;
+      var small = W < 700, Hc = small ? H * .46 : H * .64, Wc = small ? W * .8 : W * .4;
+      L = cards.map(function(c, i){
+        var im = c.querySelector('img'), a = (+im.getAttribute('width')) / (+im.getAttribute('height'));
+        var h = Math.min(Hc, Wc / a), w = h * a, pad = W * .04, cx = small ? W * (.5 + (i % 2 ? .06 : -.06)) : pad + w / 2 + (W - 2 * pad - w) * i / (n - 1);
+        c.style.width = w + 'px'; c.style.height = h + 'px'; c.style.zIndex = i + 1;
+        return { x: cx - w / 2, y: (H - h) / 2 - H * .02 + lift[i % lift.length], r: rot[i % rot.length], from: W + 60 };
+      });
+      draw();
+    }
+    function draw(){
+      if(!L.length) return;
+      var r = sec.getBoundingClientRect(), span = sec.offsetHeight - stage.offsetHeight;
+      var p = still ? 1 : Math.min(1, Math.max(0, -r.top / Math.max(1, span)));
+      cards.forEach(function(c, i){
+        var t = ease(Math.min(1, Math.max(0, (p * 1.08 - i / n) * n))), d = L[i];
+        var x = d.from + (d.x - d.from) * t, rr = d.r + 9 * (1 - t);
+        c.style.transform = 'translate(' + x.toFixed(1) + 'px,' + d.y.toFixed(1) + 'px) rotate(' + rr.toFixed(2) + 'deg)';
+      });
+    }
+    var tk = false;
+    addEventListener('scroll', function(){ if(!tk){ tk = true; requestAnimationFrame(function(){ draw(); tk = false; }); } }, {passive:true});
+    if('ResizeObserver' in window) new ResizeObserver(layout).observe(stage);
+    addEventListener('hashchange', function(){ setTimeout(layout, 60); });
+    layout();
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
