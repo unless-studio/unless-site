@@ -875,6 +875,8 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
 .ul-wrap{padding-block:clamp(90px,12vw,190px) clamp(40px,6vw,90px)}
 .ul-line{margin:0 auto;max-width:22ch;text-align:center;font-family:var(--title);font-weight:400;font-size:var(--t-lg);line-height:1.02;text-wrap:balance}
 .a-lines{margin:40px 0 0;display:grid;gap:14px}
+/* The UNLESS wordmark standing in for the word inside a line */
+.ul-logo{display:inline-block;height:.72em;width:auto;max-width:none;vertical-align:-.02em;margin-inline:.06em .1em}
 .aboutpage .about .a-lines p{margin:0;max-width:none;font-family:var(--title);font-size:var(--t-sm);line-height:1.1;text-wrap:balance}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
@@ -915,7 +917,6 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
   <div class="runway" aria-hidden="true">
     <div class="barpeek"><img src="assets/bugs/bug-34.png" alt=""></div>
   </div>
-  <div class="wrap ul-wrap"><p class="ul-line">Every image is just a surface, <em>unless there&rsquo;s a story beneath it.</em></p></div>
   <section id="an-hour-is-a-room" data-label="An Hour Is a Room" class="room" aria-label="An Hour Is a Room">
     <div class="marquee" aria-hidden="true"><div class="track">
       <span>Phum Viphurit</span><span>L'Impératrice</span><span>Mélanie Pain</span><span>Nouvelle Vague</span><span>Moby</span><span>Hooverphonic</span><span>Marlon Magnée</span>
@@ -941,7 +942,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
   <section id="designed-by-us" data-label="Designed by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Designed by Us: identities, posters and artwork</h2>
-      <p class="d-big" aria-hidden="true">A brand is just a logo, <em>unless there&rsquo;s a world behind it.</em></p>
+      <p class="d-big" aria-hidden="true">A brand is just a logo, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> there&rsquo;s a world behind it.</em></p>
       <div class="field">
         <a class="poster p1" href="#revfest" data-speed=".10"><div class="art has-img"><video class="cover-vid" src="assets/revfest/cover.mp4" poster="assets/revfest/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Welcome to RevFest 2026 screen animation"></video></div><h3 data-scramble>RevFest</h3><p>Festival identity, motion and signage · Brooklyn</p></a>
         <a class="poster p2" href="#seoul-metroline" data-speed="-.08"><div class="art has-img"><video class="cover-vid" src="assets/seoul/cover.mp4" poster="assets/seoul/cover-poster.jpg" width="600" height="750" muted loop playsinline autoplay preload="metadata" aria-label="Seoul Metroline posters cycling on a rolling poster stand: Circular Logic, Fluid Motion, Inheritance"></video></div><h3 data-scramble>Seoul Metroline</h3><p>Poster system and motion · Seoul</p></a>
@@ -965,7 +966,7 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
   <section id="shot-by-us" data-label="Shot by <em>Us</em>">
     <div class="wrap">
       <h2 class="sr">Shot by Us: films for brands, venues, labels and artists</h2>
-      <p class="d-big" aria-hidden="true">A film is just footage, <em>unless it makes you feel something.</em></p>
+      <p class="d-big" aria-hidden="true">A film is just footage, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> it makes you feel something.</em></p>
       <div class="field films">
         <a class="poster film" href="https://www.youtube.com/watch?v=29SQgrfHw6I" target="_blank" rel="noopener" data-speed=".12"><div class="art has-img"><img src="assets/piacere/laughter.jpg" alt="Two friends laughing on a night out, Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Laughter</em></h3><p>Restaurant campaign film · Piacere</p></a>
         <a class="poster film" href="https://www.youtube.com/watch?v=QNDzMaD7kws" target="_blank" rel="noopener" data-speed="-.08"><div class="art has-img"><img src="assets/piacere/rituals.jpg" alt="A man smiling over his newspaper at Piacere" width="1280" height="720" loading="lazy"></div><h3>Your Meeting Place for <em>Rituals</em></h3><p>Restaurant campaign film · Piacere</p></a>
@@ -1262,11 +1263,11 @@ html[data-pf]:not([data-pf="now"]) .pf{display:block}
   <section id="studio-about" class="aboutpage" data-label="About">
     <div class="wrap">
       <h1 class="sr">About UNLESS</h1>
-      <p class="a-lead">As twins, we grew up making things side by side. When it became clear that what we loved most was creating and exploring, we gave it a name, and <em>UNLESS was born.</em></p>
+      <p class="a-lead">As twins, we grew up making things side by side. When it became clear that what we loved most was creating and exploring, we gave it a name, and <em><img class="ul-logo" src="assets/unls-logo.png" alt="UNLESS" width="753" height="220"> was born.</em></p>
       <div class="about ab-row"><div>
         <p>Curiosity leads everything we do. It is what led us to give up a fixed address and follow the work wherever it goes. Between us, our backgrounds span film, design, architecture and fine arts, held together by a commitment to conceptual rigor. We work small and close: you deal directly with the people making the work, from the first conversation to the final frame.</p>
         <p>We are drawn to the essence that hides behind the image, so every project starts with the same questions: what is the story, and how do we tell it honestly?</p>
-        <div class="a-lines"><p>An idea is just a thought, <em>unless someone makes it.</em></p><p>Impossible is permanent, <em>unless creativity interrupts it.</em></p></div>
+        <div class="a-lines"><p>An idea is just a thought, <em><img class="ul-logo" src="assets/unls-logo.png" alt="unless" width="753" height="220"> someone makes it.</em></p></div>
         <p class="a-cta">Tell us what you're working on: <a href="mailto:hello@unless.studio">hello@unless.studio</a></p>
       </div>
       <figure class="polaroid"><span class="tape" aria-hidden="true"></span><img src="assets/about/polaroid.jpg" alt="A Polaroid of two young women with long curly hair, one in a brown camisole and one in a white off-shoulder top, in front of a weathered wall and an ornate wrought-iron door" width="900" height="1094" loading="lazy"></figure></div>
