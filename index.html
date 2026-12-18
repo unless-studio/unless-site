@@ -977,13 +977,13 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
 .rf-lg-tabs button:hover{border-color:var(--rf-ink)}
 .rf-lg-tabs button[aria-selected="true"]{background:var(--rf-ink);color:var(--rf-cream);border-color:var(--rf-ink)}
 .rf-lg-tabs button:focus-visible{outline:2px solid #f07a2c;outline-offset:2px}
-.rf-lg-stage{position:relative;aspect-ratio:16/10;background:#f6f5e4;border-radius:.6cqw}
+.rf-lg-stage{position:relative;aspect-ratio:16/10;background:none}
 .rf-lg-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;padding:3cqw;opacity:0;transform:translateY(.8cqw);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.7,.1,1);pointer-events:none}
 .rf-lg-panel.on{opacity:1;transform:none;pointer-events:auto}
 .rf-lg-panel img{display:block;width:72%;height:auto}
 .rf-lg-panel img.sm{width:58%}
-.rf-lg-panel img.one{width:auto;max-width:86%;max-height:100%}
-.rf-lg-panel img.one.wide{max-width:96%}
+.rf-lg-panel img.one{width:100%;height:100%;min-height:0;object-fit:contain}
+.rf-lg-panel img.one.wide{width:100%}
 .rf-lg-v4{margin-top:5cqw;padding-top:2cqw;border-top:1px solid rgba(35,31,32,.15)}
 .rf-lg-v4>span{display:block;margin-bottom:1.4cqw;font-family:var(--rf-font);font-weight:700;font-size:.95cqw;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
 .rf-lg-v4>div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw}
@@ -994,18 +994,18 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
   .rf-lg-mark img{max-width:44vw}
   .rf-lg-head h2{font-size:30px}.rf-lg-head p{font-size:14px;margin-top:12px;line-height:1.6}
   .rf-lg-tabs{gap:6px;margin:20px 0 12px}.rf-lg-tabs button{font-size:11px;padding:7px 12px}
-  .rf-lg-stage{aspect-ratio:4/3}
+  .rf-lg-stage{aspect-ratio:1/1}
   .rf-lg-v4{margin-top:36px;padding-top:16px}.rf-lg-v4>span{font-size:11px;margin-bottom:10px}
   .rf-lg-v4>div{grid-template-columns:1fr;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){.rf-lg-mark img{animation:none}.rf-lg-panel{transition:none}}
 
 /* ===== RevFest: on the day, the stage pins while the event photos slide in and stack, as on the Supra page ===== */
-.rfd{position:relative;height:calc(100vh + 340vh);width:100vw;margin-left:calc(50% - 50vw);min-width:0;background:var(--rf-ink);color:var(--rf-cream)}
+.rfd{position:relative;height:calc(100vh + 340vh);width:100%;margin:0;min-width:0;background:var(--rf-ink);color:var(--rf-cream)}
 .rfd-stage{position:sticky;top:var(--mh,72px);height:calc(100vh - var(--mh,72px));overflow:hidden}
 .rfd-card{position:absolute;left:0;top:0;margin:0;will-change:transform;box-shadow:0 18px 44px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3)}
 .rfd-card img{display:block;width:100%;height:100%;object-fit:cover}
-.rfd-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;margin:0;width:min(92vw,1100px);text-align:center;font-family:var(--rf-font);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(30px,6vw,96px);line-height:1;text-transform:uppercase;color:#f07a2c;text-wrap:balance}
+.rfd-cap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:0;margin:0;width:92%;text-align:center;font-family:var(--rf-font);font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;font-size:clamp(28px,5.4vw,88px);line-height:1;text-transform:uppercase;color:#f07a2c;text-wrap:balance}
 .rfd-cap span:nth-child(3){color:var(--rf-peri)}.rfd-cap span:nth-child(5){color:var(--rf-cream)}
 @media (prefers-reduced-motion:reduce){.rfd{height:auto}.rfd-stage{position:relative;top:0;height:80vh}}
 </style>
@@ -1230,13 +1230,13 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
               <div class="rf-lg-tabs" role="tablist" aria-label="Logo versions"><button type="button" role="tab" aria-selected="true" data-i="0">Flat</button><button type="button" role="tab" aria-selected="false" data-i="1">Backdrop</button><button type="button" role="tab" aria-selected="false" data-i="2">Arched</button><button type="button" role="tab" aria-selected="false" data-i="3">Color pairings</button></div>
               <div class="rf-lg-stage">
                 <div class="rf-lg-panel on" role="tabpanel"><img src="assets/revfest/logo/flat-2026.webp" alt="The flat RevFest 2026 logo in periwinkle with the peach rabbit mark" width="1200" height="554" loading="lazy"><img class="sm" src="assets/revfest/logo/flat.webp" alt="The flat RevFest wordmark" width="1200" height="346" loading="lazy"></div>
-                <div class="rf-lg-panel" role="tabpanel"><img src="assets/revfest/logo/backdrop-2026.webp" alt="The RevFest 2026 logo with its dark extruded backdrop" width="1200" height="595" loading="lazy"><img class="sm" src="assets/revfest/logo/backdrop.webp" alt="The RevFest wordmark with its backdrop" width="1200" height="389" loading="lazy"></div>
-                <div class="rf-lg-panel" role="tabpanel"><img class="one" src="assets/revfest/logo/arched.webp" alt="The arched RevFest logo, with and without 2026" width="732" height="664" loading="lazy"></div>
-                <div class="rf-lg-panel" role="tabpanel"><img class="one wide" src="assets/revfest/logo/colors.webp" alt="The Go Nimbly presents RevFest 2026 logo in four other color pairings: pink, green, periwinkle with a pink rabbit, and green with a pink rabbit" width="1207" height="657" loading="lazy"></div>
+                <div class="rf-lg-panel" role="tabpanel"><img class="one" src="assets/revfest/logo/backdrop-straight.webp" alt="The RevFest logo with its dark extruded backdrop, with and without 2026" width="1396" height="1299" loading="lazy"></div>
+                <div class="rf-lg-panel" role="tabpanel"><img class="one" src="assets/revfest/logo/arched.webp" alt="The arched RevFest logo, with and without 2026" width="1400" height="1269" loading="lazy"></div>
+                <div class="rf-lg-panel" role="tabpanel"><img class="one wide" src="assets/revfest/logo/colors.webp" alt="The Go Nimbly presents RevFest 2026 logo in four other color pairings: pink, green, periwinkle with a pink rabbit, and green with a pink rabbit" width="1400" height="795" loading="lazy"></div>
               </div>
             </div>
           </div>
-          <div class="rf-lg-v4"><span>Where it started: early explorations</span><div><img src="assets/revfest/logo/v4-2.jpg" alt="An early RevFest logo exploration in pale lilac with a striped 3D extrusion" width="1000" height="450" loading="lazy"><img src="assets/revfest/logo/v4-3.jpg" alt="An early RevFest logo exploration with a deep stacked extrusion" width="1000" height="450" loading="lazy"><img src="assets/revfest/logo/v4-4.jpg" alt="An early RevFest logo exploration in bright purple with a yellow rabbit" width="1000" height="450" loading="lazy"></div></div>
+          
         </section>
         <figure class="pj-f"><video src="assets/revfest/deck.mp4" poster="assets/revfest/deck-poster.jpg" width="1536" height="1080" muted loop playsinline preload="none" aria-label="Wall of animated RevFest keynote slides with stats, charts and floral frames"></video></figure>
         <section class="rf-rabbits" aria-label="RevFest rabbit illustrations">
