@@ -1042,7 +1042,7 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
   .mast.open nav{opacity:1;visibility:visible;transition:opacity .4s ease}
   .mast.open{color:var(--paper)}
   .mast.open .mono{filter:invert(1)}
-  .mast nav ul{flex-direction:column;flex-wrap:nowrap;gap:2px;position:absolute;left:max(20px,4vw);right:max(20px,4vw);top:50%;transform:translateY(-50%);align-items:center;text-align:center}
+  .mast nav ul{flex-direction:column;flex-wrap:nowrap;gap:2px;position:absolute;left:max(20px,4vw);right:max(20px,4vw);top:calc(50% - 44px);transform:translateY(-50%);align-items:center;text-align:center}
   .mast nav a{font-family:var(--title);font-weight:400;font-size:clamp(32px,9.4vw,46px);line-height:1.14;white-space:nowrap;letter-spacing:.005em;display:inline-block}
   .mast nav li,.mast nav .navmail{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
   .mast.open nav li,.mast.open nav .navmail{opacity:1;transform:none}
