@@ -1082,6 +1082,36 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
 /* Covers show their still, never the iPhone play button, until they start */
 video:not([controls])::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 video:not([controls])::-webkit-media-controls{display:none!important}
+
+/* ===== Phones: project pages ===== */
+@media (max-width:760px){
+  /* Every piece runs edge to edge */
+  .pj-body>*{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important}
+  .pj-body>.pj-row{display:flex;flex-direction:column;gap:0}
+  .pj-body>.pj-row>*{width:100%!important;max-width:none!important;margin:0!important}
+  .pj-body .pj-f img,.pj-body .pj-f video{width:100%;max-width:none}
+  /* Text inside full-bleed pieces keeps the page margin */
+  .pj-body>figure>figcaption,.pj-body>.pj-row figcaption,.pj-body .sm-p>figcaption,#sou-studios-page .ss-copy,#sou-studios-page .ss-label,#sou-studios-page .ss-sys-head,.pj-body .sm-big{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+
+  /* Sufra: the floating motifs live only in the cream bands above and below the films, never over them */
+  #georgian-culture-days-page .gc-fun{padding-block:92px!important}
+  #georgian-culture-days-page .gc-fun .gc-fl{width:auto!important;max-width:64px;height:auto;max-height:46px;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important}
+  #georgian-culture-days-page .gc-fun .gc-fl[src*="khinkali-1"]{left:20px!important;top:18px!important}
+  #georgian-culture-days-page .gc-fun .gc-fl[src*="arch-red"]{left:50%!important;margin-left:-23px;top:20px!important}
+  #georgian-culture-days-page .gc-fun .gc-fl[src*="grapes"]{right:20px!important;top:16px!important}
+  #georgian-culture-days-page .gc-fun .gc-fl[src*="khinkali-2"]{left:20px!important;bottom:18px!important}
+  #georgian-culture-days-page .gc-fun .gc-fl[src*="y-yellow"]{left:50%!important;margin-left:-20px;bottom:18px!important}
+  #georgian-culture-days-page .gc-fun .gc-fl[src*="eye"]{right:20px!important;bottom:24px!important}
+
+  /* RevFest intro: the four flowers frame the corners, the text sits on the black between them, no box */
+  #revfest-page .rf-intro{position:relative;background:var(--rf-ink)!important;padding:calc(100vw * .817 * .52 + 6px) 16vw!important;overflow:hidden}
+  #revfest-page .rf-intro::before,#revfest-page .rf-intro::after{content:"";position:absolute;left:0;right:0;height:calc(100vw * .817 * .52);background:url(assets/revfest/intro-bg.jpg) no-repeat;background-size:100% auto;pointer-events:none}
+  #revfest-page .rf-intro::before{top:0;background-position:top center}
+  #revfest-page .rf-intro::after{bottom:0;background-position:bottom center}
+  #revfest-page .rf-intro .rf-in{position:relative;inset:auto!important;z-index:1;background:none!important;padding:0!important;text-align:center}
+  #revfest-page .rf-intro h2{font-size:26px;margin-inline:auto}
+  #revfest-page .rf-intro p{font-size:14px;line-height:1.7;margin-inline:auto}
+}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -2084,6 +2114,8 @@ video:not([controls])::-webkit-media-controls{display:none!important}
     document.title = m[0];
     var d = document.querySelector('meta[name="description"]'); if(d) d.setAttribute('content', m[1]);
   }
+  // New pages open at the top; on phones the jump is instant instead of a long smooth scroll up
+  function toTop(){ if(matchMedia('(max-width:760px)').matches){ try{ window.scrollTo({top:0, left:0, behavior:'instant'}); }catch(e){ window.scrollTo(0,0); } } else { window.scrollTo(0,0); } }
   function route(){
     var h = location.hash.replace('#','');
     setMeta(h);
@@ -2095,9 +2127,9 @@ video:not([controls])::-webkit-media-controls{display:none!important}
     });
     document.documentElement.classList.toggle('is-series', series);
     document.documentElement.classList.toggle('is-proj', !!proj); document.documentElement.classList.toggle('is-ss', h === 'sou-studios'); if(h === 'sou-studios' && window.ssStart) window.ssStart();
-    if(proj){ window.scrollTo(0,0); setNow(proj[1]); return; }
-    if(about){ window.scrollTo(0,0); setNow('About'); return; }
-    if(series){ window.scrollTo(0,0); setNow('An Hour Is a Room'); requestAnimationFrame(fitIntro); return; }
+    if(proj){ toTop(); setNow(proj[1]); return; }
+    if(about){ toTop(); setNow('About'); return; }
+    if(series){ toTop(); setNow('An Hour Is a Room'); requestAnimationFrame(fitIntro); return; }
     fitPitch();
     var t = h && document.getElementById(h);
     if(t) requestAnimationFrame(function(){ t.scrollIntoView(); });
