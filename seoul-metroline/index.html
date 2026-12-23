@@ -1085,6 +1085,10 @@ video:not([controls])::-webkit-media-controls{display:none!important}
 
 /* ===== Phones: project pages ===== */
 @media (max-width:760px){
+  /* Softer film grain on phones */
+  body::after{opacity:.11!important}
+  .filmtex::before{opacity:.055!important}
+  .filmtex::after{opacity:.18!important}
   /* Every piece runs edge to edge */
   .pj-body>*{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:calc(50% - 50vw)!important;border-radius:0!important}
   .pj-body>.pj-row{display:flex;flex-direction:column;gap:0}
