@@ -2359,11 +2359,21 @@ video:not([controls])::-webkit-media-controls{display:none!important}
         const small = W < 700;
         // cards live in the space below the transparent header, never behind the menu
         const top = (mast ? mast.offsetHeight : 72), A = H - top, gap = small ? 14 : 24;
+        // on phones every phrase gets its own loose scatter: positions, tilts and sizes vary a little per card (fixed seed, so it never jumps)
+        const rnd = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
         keyed.forEach(k => k.cards.forEach((c, i) => {
           const r = (+c.getAttribute('width')) / (+c.getAttribute('height'));
-          const h = (small ? A * .235 : A * .3) * (r > 1.2 ? .82 : 1.12), w = h * r;
+          let sl = slots[i];
+          let sz = 1;
+          if (small) {
+            const j1 = rnd(k.i + 1, i + 1), j2 = rnd(i + 3, k.i + 7), j3 = rnd(k.i * 3 + i, 11), j4 = rnd(i * 5 + k.i, 23);
+            let y = sl[1] + (j2 - .5) * .16; y = y < 0 ? Math.min(y, -.26) : Math.max(y, .26);
+            sl = [sl[0] + (j1 - .5) * .22, y, sl[2] * 1.4 + (j3 - .5) * 14];
+            sz = .82 + j4 * .42;
+          }
+          const h = (small ? A * .235 : A * .3) * (r > 1.2 ? .82 : 1.12) * sz, w = h * r;
           c.style.width = w + 'px';
-          const sl = slots[i]; c._x = W * (.5 + sl[0] * (small ? 1.25 : 1)) - w / 2; c._r = sl[2]; c._k = 1 + ((i * 7) % 5) * .09;
+          c._x = W * (.5 + sl[0] * (small ? 1.25 : 1)) - w / 2; c._r = sl[2]; c._k = 1 + ((i * 7) % 5) * .09;
           const rad = Math.abs(sl[2]) * Math.PI / 180, ext = (h * Math.cos(rad) + w * Math.sin(rad)) / 2;   // half the height of the tilted card
           let cy = top + A * (.5 + sl[1] * (small ? 1.1 : 1));
           cy = Math.max(top + gap + ext, Math.min(H - gap - ext, cy));
