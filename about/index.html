@@ -1091,7 +1091,23 @@ video:not([controls])::-webkit-media-controls{display:none!important}
   .pj-body>.pj-row>*{width:100%!important;max-width:none!important;margin:0!important}
   .pj-body .pj-f img,.pj-body .pj-f video{width:100%;max-width:none}
   /* Text inside full-bleed pieces keeps the page margin */
-  .pj-body>figure>figcaption,.pj-body>.pj-row figcaption,.pj-body .sm-p>figcaption,#sou-studios-page .ss-copy,#sou-studios-page .ss-label,#sou-studios-page .ss-sys-head,.pj-body .sm-big{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+  .pj-body>figure>figcaption,.pj-body>.pj-row figcaption,#sou-studios-page .ss-copy,#sou-studios-page .ss-label,#sou-studios-page .ss-sys-head,.pj-body .sm-big{padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+
+  /* Even spacing: 12px between every piece; RevFest pieces sit flush so its colour fields run into each other */
+  .pj-body{row-gap:12px!important}
+  .pj-body>*{margin-top:0!important;margin-bottom:0!important}
+  .pj-body>.pj-row{gap:12px}
+  #revfest-page .pj-body{row-gap:0!important}
+  #revfest-page .pj-body>*+*{margin-top:-1px!important}
+  #revfest-page .pj-body>.pj-row{gap:0}
+  #revfest-page .pj-body>.pj-row>*+*{margin-top:-1px!important}
+  /* Videos and images overscan by a hair so no sliver of page shows at their edges */
+  .pj-body .pj-f{overflow:hidden}
+  .pj-body .pj-f>video,.pj-body .pj-f>img{display:block;transform:scale(1.012);transform-origin:center}
+
+  /* Seoul posters: just the line number under each */
+  #seoul-metroline-page .sm-p figcaption{font-size:0!important;padding:8px 0 0 10px!important}
+  #seoul-metroline-page .sm-p figcaption .sm-ln{font-size:13px!important;display:block}
 
   /* Sufra: the floating motifs live only in the cream bands above and below the films, never over them */
   #georgian-culture-days-page .gc-fun{padding-block:92px!important}
