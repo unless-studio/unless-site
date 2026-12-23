@@ -2361,7 +2361,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
         const top = (mast ? mast.offsetHeight : 72), A = H - top, gap = small ? 14 : 24;
         keyed.forEach(k => k.cards.forEach((c, i) => {
           const r = (+c.getAttribute('width')) / (+c.getAttribute('height'));
-          const h = (small ? A * .19 : A * .3) * (r > 1.2 ? .82 : 1.12), w = h * r;
+          const h = (small ? A * .235 : A * .3) * (r > 1.2 ? .82 : 1.12), w = h * r;
           c.style.width = w + 'px';
           const sl = slots[i]; c._x = W * (.5 + sl[0] * (small ? 1.25 : 1)) - w / 2; c._r = sl[2]; c._k = 1 + ((i * 7) % 5) * .09;
           const rad = Math.abs(sl[2]) * Math.PI / 180, ext = (h * Math.cos(rad) + w * Math.sin(rad)) / 2;   // half the height of the tilted card
