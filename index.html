@@ -1054,6 +1054,13 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
   .mast.open .navlogo{opacity:1;transition-delay:.42s}
   .navmail{display:block;margin:auto 0 0;padding-top:18px;text-align:center;border-top:1px solid rgba(251,250,248,.22)}
   .navmail a{font-family:var(--text)!important;font-size:15px!important;font-weight:500!important;letter-spacing:.01em}
+  /* A bug peeks up from behind the right end of the line above the email */
+  .navmail{position:relative}
+  .navpeek{position:absolute;right:14px;bottom:100%;width:34px;height:30px;overflow:hidden;pointer-events:none}
+  .navpeek img{position:absolute;left:2px;bottom:0;width:30px;height:auto;filter:invert(1);transform:translateY(105%)}
+  .mast.open .navpeek img{animation:navpeek 7s cubic-bezier(.45,0,.25,1) infinite 1.1s}
+  @keyframes navpeek{0%,12%{transform:translateY(105%)}26%,52%{transform:translateY(38%)}58%{transform:translateY(46%)}64%,68%{transform:translateY(38%)}82%,100%{transform:translateY(105%)}}
+  @media (prefers-reduced-motion:reduce){.mast.open .navpeek img{animation:none;transform:translateY(38%)}}
   html.navlock,html.navlock body{overflow:hidden}
   html.navlock .now,html.navlock .mailbug{opacity:0!important;visibility:hidden}
 
@@ -1094,7 +1101,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
         <li><a href="#shot-by-us" data-scramble>Shot by Us</a></li>
         <li><a href="#about" data-scramble>About</a></li>
       </ul>
-      <p class="navmail"><a href="mailto:hello@unless.studio">hello@unless.studio</a></p>
+      <p class="navmail"><span class="navpeek" aria-hidden="true"><img src="assets/bugs/bug-29.png" alt="" width="140" height="140"></span><a href="mailto:hello@unless.studio">hello@unless.studio</a></p>
       <video class="navlogo" src="assets/unless-logo.mp4" poster="assets/unless-logo-poster.jpg" width="1440" height="400" muted loop playsinline preload="none" aria-hidden="true"></video>
     </nav>
   </div>
