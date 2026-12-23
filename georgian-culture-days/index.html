@@ -1119,6 +1119,16 @@ video:not([controls])::-webkit-media-controls{display:none!important}
   #georgian-culture-days-page .gc-fun .gc-fl[src*="y-yellow"]{left:50%!important;margin-left:-20px;bottom:18px!important}
   #georgian-culture-days-page .gc-fun .gc-fl[src*="eye"]{right:20px!important;bottom:24px!important}
 
+  /* RevFest "Modular by design": its art is split on a cream-only row, the top part above the text and the bottom part (with the lanyard strap) pinned flush to the lanyard photo, so the strap runs straight across */
+  #revfest-page .rf-modular{position:relative;background:var(--rf-cream)!important;padding:calc(100vw * .581 * .2) 18vw calc(100vw * .581 * .32 + 18px)!important;overflow:hidden}
+  #revfest-page .rf-modular::before,#revfest-page .rf-modular::after{content:"";position:absolute;left:0;right:0;background:url(assets/revfest/modular-bg.jpg) no-repeat;background-size:100% auto;pointer-events:none}
+  #revfest-page .rf-modular::before{top:0;height:calc(100vw * .581 * .68);background-position:top center}
+  #revfest-page .rf-modular::after{bottom:0;height:calc(100vw * .581 * .32);background-position:bottom center}
+  #revfest-page .rf-modular .rf-in{position:relative;inset:auto!important;z-index:1;background:none!important;padding:0!important;text-align:center}
+  #revfest-page .rf-modular h2{font-size:26px}
+  #revfest-page .rf-modular p{font-size:14px;line-height:1.7;margin-inline:auto}
+  #revfest-page .rf-modular + .pj-f>img{transform:none}
+
   /* RevFest intro: the four flowers frame the corners, the text sits on the black between them, no box */
   #revfest-page .rf-intro{position:relative;background:var(--rf-ink)!important;padding:calc(100vw * .817 * .52 + 6px) 16vw!important;overflow:hidden}
   #revfest-page .rf-intro::before,#revfest-page .rf-intro::after{content:"";position:absolute;left:0;right:0;height:calc(100vw * .817 * .52);background:url(assets/revfest/intro-bg.jpg) no-repeat;background-size:100% auto;pointer-events:none}
