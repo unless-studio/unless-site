@@ -1037,12 +1037,12 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
   .mast .wm{position:relative;z-index:2}
   /* The menu: a black sheet with the sections set large in Mazius */
   .mast nav{position:fixed;inset:0;z-index:1;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-start;
-    padding:calc(env(safe-area-inset-top,0px) + max(150px,24svh)) max(20px,4vw) calc(env(safe-area-inset-bottom,0px) + 28px);
+    padding:calc(env(safe-area-inset-top,0px) + 206px) max(20px,4vw) calc(env(safe-area-inset-bottom,0px) + 28px);
     opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
   .mast.open nav{opacity:1;visibility:visible;transition:opacity .4s ease}
   .mast.open{color:var(--paper)}
   .mast.open .mono{filter:invert(1)}
-  .mast nav ul{flex-direction:column;flex-wrap:nowrap;gap:2px}
+  .mast nav ul{flex-direction:column;flex-wrap:nowrap;gap:2px;margin-top:auto}
   .mast nav a{font-family:var(--title);font-weight:400;font-size:clamp(32px,9.4vw,46px);line-height:1.14;white-space:nowrap;letter-spacing:.005em;display:inline-block}
   .mast nav li,.mast nav .navmail{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
   .mast.open nav li,.mast.open nav .navmail{opacity:1;transform:none}
@@ -1050,7 +1050,7 @@ body:has(#aboutview:not([hidden])) footer{margin-top:0}
   .mast.open nav li:nth-child(3){transition-delay:.2s}.mast.open nav li:nth-child(4){transition-delay:.26s}
   .mast.open nav .navmail{transition-delay:.34s}
   /* The UNLESS logo film closes the menu, white on black like the footer */
-  .navlogo{display:block;width:100%;height:auto;margin-top:44px;filter:invert(1);mix-blend-mode:lighten;opacity:0;transition:opacity .6s ease}
+  .navlogo{display:block;width:100%;height:auto;margin-top:auto;filter:invert(1);mix-blend-mode:lighten;opacity:0;transition:opacity .6s ease}
   .mast.open .navlogo{opacity:1;transition-delay:.42s}
   .navmail{display:block;margin:36px 0 0;padding-top:18px;border-top:1px solid rgba(251,250,248,.22)}
   .navmail a{font-family:var(--text)!important;font-size:15px!important;font-weight:500!important;letter-spacing:.01em}
