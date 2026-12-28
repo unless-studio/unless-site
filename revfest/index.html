@@ -1148,6 +1148,23 @@ video:not([controls])::-webkit-media-controls{display:none!important}
 .thumb.playing .hov{opacity:1}
 .thumb .dur{z-index:2}
 @media (prefers-reduced-motion:reduce){.thumb .hov{display:none}}
+
+/* Client words: on project pages and on the homepage */
+.pj-quote{margin:clamp(56px,8vw,120px) auto clamp(40px,5vw,72px);max-width:960px;padding:0 20px;text-align:center}
+.pj-quote blockquote,.kw-q blockquote{margin:0}
+.pj-quote p{font-family:var(--title);font-weight:400;font-size:clamp(22px,2.6vw,36px);line-height:1.28;letter-spacing:-.005em;text-wrap:pretty;margin:0}
+.pj-quote p::before,.kw-q p::before{content:"\201C";display:block;font-family:var(--title);font-size:2.4em;line-height:.6;margin-bottom:.12em;opacity:.35}
+.pj-quote figcaption,.kw-q figcaption{margin-top:22px;font-family:var(--text);font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;flex-direction:column;gap:6px;align-items:center}
+.pj-quote figcaption b,.kw-q figcaption b{font-weight:500}
+.pj-quote figcaption span,.kw-q figcaption span{opacity:.6;text-transform:none;letter-spacing:.01em;font-size:13px}
+#kind-words{padding:clamp(70px,9vw,140px) 0}
+#kind-words .kw-h{font-family:var(--title);font-weight:400;font-size:clamp(34px,4.4vw,64px);line-height:1.05;text-align:center;margin:0 0 clamp(36px,5vw,72px)}
+.kw-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
+.kw-q{margin:0;text-align:left}
+.kw-q p{font-family:var(--title);font-weight:400;font-size:clamp(20px,1.9vw,28px);line-height:1.32;text-wrap:pretty;margin:0}
+.kw-q figcaption{align-items:flex-start}
+.kw-q figcaption .link{margin-top:10px;text-transform:none;letter-spacing:.01em}
+@media (max-width:760px){.kw-grid{grid-template-columns:1fr;gap:56px}.kw-q p{font-size:21px}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1260,6 +1277,16 @@ video:not([controls])::-webkit-media-controls{display:none!important}
           <h3 data-scramble>JUINI <em>Fall/Winter</em></h3><span class="t">Fashion film</span><span class="y">Coming soon</span>
           <img class="vinline" src="assets/piacere/juini.jpg" alt="Still from the JUINI Fall/Winter fashion film: a model in white lace by a piano in a panelled room" width="1280" height="720" loading="lazy"></div></li>
       </ul>
+    </div>
+  </section>
+
+  <section id="kind-words" data-label="Kind <em>words</em>" aria-label="What clients say">
+    <div class="wrap">
+      <h2 class="kw-h">In their <em>words</em></h2>
+      <div class="kw-grid">
+        <figure class="kw-q"><blockquote><p>Working with Tako was an absolute dream. She just gets it: no need for extensive briefing, she intuitively understood what was needed and delivered phenomenal work every time. She handled feedback and revisions with total professionalism, and always hit her deadlines. I’d work with her again in a heartbeat.</p></blockquote><figcaption><b>Madeline Mack</b><span>Transformative Events and media-based storytelling, RevFest 2026</span><a class="link" href="#revfest" data-scramble>See RevFest</a></figcaption></figure>
+        <figure class="kw-q"><blockquote><p>I was lucky to find Tako when searching for a graphic designer for the festival Georgian Culture Days 2026 in Tallinn. The task was to create a poster and a visual identity that would present the spirit of modern yet authentic Georgia in a playful way and resonate with an Estonian audience.</p></blockquote><figcaption><b>Lisette Anderson</b><span>Event Manager, Georgian Culture Days 2026, Tallinn</span><a class="link" href="#georgian-culture-days" data-scramble>See Georgian Culture Days</a></figcaption></figure>
+      </div>
     </div>
   </section>
 
@@ -1411,6 +1438,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
           <figure class="pj-f" style="flex-grow:.864"><video src="assets/revfest/thankyou.mp4" poster="assets/revfest/thankyou-poster.jpg" width="1080" height="1250" muted loop playsinline preload="none" aria-label="Thank-you screens for the sponsors and Go Nimbly"></video></figure>
         </div>
       </div>
+      <figure class="pj-quote"><blockquote><p>Working with Tako was an absolute dream. She just gets it: no need for extensive briefing, she intuitively understood what was needed and delivered phenomenal work every time. She handled feedback and revisions with total professionalism, and always hit her deadlines. I’d work with her again in a heartbeat.</p></blockquote><figcaption><b>Madeline Mack</b><span>Transformative Events and media-based storytelling, RevFest 2026</span></figcaption></figure>
       <div class="more pj-foot"><a class="link" href="https://www.behance.net/gallery/254628709/RevFest-2026-Brand-Identity" target="_blank" rel="noopener" data-scramble>View on Behance</a><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
     </div>
   </article>
@@ -1504,6 +1532,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
           </div>
         </div>
       </div>
+      <figure class="pj-quote"><blockquote><p>I was lucky to find Tako when searching for a graphic designer for the festival Georgian Culture Days 2026 in Tallinn. The task was to create a poster and a visual identity that would present the spirit of modern yet authentic Georgia in a playful way and resonate with an Estonian audience.</p></blockquote><figcaption><b>Lisette Anderson</b><span>Event Manager, Georgian Culture Days 2026, Tallinn</span></figcaption></figure>
       <div class="more pj-foot"><a class="link" href="#designed-by-us" data-scramble>More design work</a></div>
     </div>
   </article>
