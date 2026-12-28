@@ -1142,6 +1142,12 @@ video:not([controls])::-webkit-media-controls{display:none!important}
   #revfest-page .rf-intro h2{font-size:26px;margin-inline:auto}
   #revfest-page .rf-intro p{font-size:14px;line-height:1.7;margin-inline:auto}
 }
+
+/* An Hour Is a Room: a short silent cut of each episode plays over its thumbnail on hover (on phones, when the card reaches the middle of the screen) */
+.thumb .hov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.thumb.playing .hov{opacity:1}
+.thumb .dur{z-index:2}
+@media (prefers-reduced-motion:reduce){.thumb .hov{display:none}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1197,10 +1203,10 @@ video:not([controls])::-webkit-media-controls{display:none!important}
         <div class="room-intro"><p class="room-say">A portrait series produced by UNLESS. We spend <em>one unscripted hour</em> with a musician and film whatever happens in it.</p><p class="room-where">Filmed in Tbilisi, Bangkok, Istanbul, Berlin, and Saigon</p><p class="room-cta"><a class="link" href="#series" data-scramble>See every episode</a></p></div>
       </div>
       <div class="eps">
-        <a class="ep" href="https://www.youtube.com/watch?v=_YUx_AP7KUg" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/moby.jpg" alt="Moby, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">12:47</span></div><div class="cap"><b>Moby</b><span>Full film</span></div><p class="desc">Breaking bread at a vegan spot in Tbilisi, Georgia</p></a>
-        <a class="ep" href="https://www.youtube.com/watch?v=OVNbzT3XHXM" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/limperatrice.jpg" alt="L'Impératrice, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">14:55</span></div><div class="cap"><b>L'Impératrice</b><span>Full film</span></div><p class="desc">The whole band, loose in a Bangkok night market, Thailand</p></a>
-        <a class="ep" href="https://www.youtube.com/watch?v=0kJnRCcmuLI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/phum-viphurit.jpg" alt="Phum Viphurit, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">17:12</span></div><div class="cap"><b>Phum Viphurit</b><span>Full film</span></div><p class="desc">Iced coffee and a slow afternoon in Bangkok, Thailand</p></a>
-        <a class="ep" href="https://www.youtube.com/watch?v=BiQE-bokF3c" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/nouvelle-vague.jpg" alt="Nouvelle Vague, An Hour Is a Room" width="1280" height="720" loading="lazy"><span class="dur">7:49</span></div><div class="cap"><b>Nouvelle Vague</b><span>Full film</span></div><p class="desc">The last hour before the curtain in Istanbul, Turkey</p></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=_YUx_AP7KUg" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/moby.jpg" alt="Moby, An Hour Is a Room" width="1280" height="720" loading="lazy"><video class="hov" src="assets/eps/hover/moby.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="dur">12:47</span></div><div class="cap"><b>Moby</b><span>Full film</span></div><p class="desc">Breaking bread at a vegan spot in Tbilisi, Georgia</p></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=OVNbzT3XHXM" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/limperatrice.jpg" alt="L'Impératrice, An Hour Is a Room" width="1280" height="720" loading="lazy"><video class="hov" src="assets/eps/hover/limperatrice.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="dur">14:55</span></div><div class="cap"><b>L'Impératrice</b><span>Full film</span></div><p class="desc">The whole band, loose in a Bangkok night market, Thailand</p></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=0kJnRCcmuLI" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/phum-viphurit.jpg" alt="Phum Viphurit, An Hour Is a Room" width="1280" height="720" loading="lazy"><video class="hov" src="assets/eps/hover/phum-viphurit.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="dur">17:12</span></div><div class="cap"><b>Phum Viphurit</b><span>Full film</span></div><p class="desc">Iced coffee and a slow afternoon in Bangkok, Thailand</p></a>
+        <a class="ep" href="https://www.youtube.com/watch?v=BiQE-bokF3c" target="_blank" rel="noopener"><div class="thumb"><img src="assets/eps/nouvelle-vague.jpg" alt="Nouvelle Vague, An Hour Is a Room" width="1280" height="720" loading="lazy"><video class="hov" src="assets/eps/hover/nouvelle-vague.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="dur">7:49</span></div><div class="cap"><b>Nouvelle Vague</b><span>Full film</span></div><p class="desc">The last hour before the curtain in Istanbul, Turkey</p></a>
       </div>
     </div>
   </section>
@@ -1863,7 +1869,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
           var ch = cw*9/16, total = 2*(ch + capH) + gap + 12, top0 = mh + Math.max(pad, (vh - mh - total)/2);
           cards.forEach(function(c,i){
             var tx, ty;
-            if(wide){ tx = SW*(i%2 ? .7 : .3); ty = top0 + ch/2 + (i<2 ? 0 : ch + capH + gap) + (i%2 ? 12 : 0); }
+            if(wide){ var hg = Math.max(28, vw*.03); tx = SW/2 + (i%2 ? 1 : -1) * Math.min(SW/2 - cw/2 - 8, cw/2 + hg/2); ty = top0 + ch/2 + (i<2 ? 0 : ch + capH + gap) + (i%2 ? 12 : 0); }
             else { tx = SW*(.1 + .8*i/(n-1)); ty = vh*(.5 + (i%2 ? .08 : -.05)); }
             c._to = [tx - cw/2, ty - (wide ? cw*9/16 : cw*1.25)/2, (i%2 ? 3 : -3) * (i%3 ? 1 : -.6)];
             c._from = [st.querySelector('.pfs-stage').clientWidth/2 - cw/2 + (i-2)*6, vh*.5 - (wide ? cw*9/16 : cw*1.25)/2 + (i-2)*4, (i-(n-1)/2)*4];
@@ -2115,6 +2121,29 @@ video:not([controls])::-webkit-media-controls{display:none!important}
     if('IntersectionObserver' in window){
       var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting && e.target.paused){ var p = e.target.play(); if(p && p.catch) p.catch(function(){}); } }); }, {rootMargin:'200px'});
       vids().forEach(function(v){ io.observe(v); });
+    }
+  })();
+
+  // An Hour Is a Room: play an episode's preview cut while hovered, or on phones while it sits mid-screen
+  (function(){
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var eps = [].slice.call(document.querySelectorAll('#an-hour-is-a-room .ep'));
+    function start(ep){ var t = ep.querySelector('.thumb'), v = t && t.querySelector('.hov'); if(!v) return;
+      if(v.preload !== 'auto') v.preload = 'auto';
+      var p = v.play(); t.classList.add('playing'); if(p && p.catch) p.catch(function(){ t.classList.remove('playing'); }); }
+    function stop(ep){ var t = ep.querySelector('.thumb'), v = t && t.querySelector('.hov'); if(!v) return;
+      t.classList.remove('playing'); setTimeout(function(){ if(!t.classList.contains('playing')){ v.pause(); try{ v.currentTime = 0; }catch(e){} } }, 450); }
+    var hover = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if(hover){
+      eps.forEach(function(ep){
+        ep.addEventListener('mouseenter', function(){ start(ep); });
+        ep.addEventListener('mouseleave', function(){ stop(ep); });
+        ep.addEventListener('focus', function(){ start(ep); });
+        ep.addEventListener('blur', function(){ stop(ep); });
+      });
+    } else if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) start(e.target); else stop(e.target); }); }, {rootMargin:'-35% 0px -35% 0px'});
+      eps.forEach(function(ep){ io.observe(ep); });
     }
   })();
 
