@@ -2409,7 +2409,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
     else {
       const stage = reel.querySelector('.reel-stage'), hint = reel.querySelector('.reel-hint');
       const phrases = [...reel.querySelectorAll('.reel-p')];
-      const colors = { intro: [15,15,16], films: [86,20,22], identities: [16,94,106], campaigns: [228,196,138], universes: [60,62,150] };
+      const colors = { intro: [15,15,16], films: [179,38,30], identities: [15,154,176], campaigns: [240,214,138], universes: [94,104,224] };
       const paper = [251,250,248], ink = [17,16,16], light = [244,242,238];
       const slots = [[-.34,-.3,-6],[.0,-.36,3],[.34,-.29,-3],[-.22,.32,4],[.25,.33,-5]];
       const groups = {}; reel.querySelectorAll('.reel-g').forEach(g => groups[g.dataset.g] = [...g.querySelectorAll('.reel-c')]);
@@ -2482,11 +2482,17 @@ video:not([controls])::-webkit-media-controls{display:none!important}
             if (c.tagName === 'VIDEO') { const on = Math.abs(tt) < 1.2 && sc < total; if (on && c.paused) { const p = c.play(); if (p && p.catch) p.catch(() => {}); } else if (!on && !c.paused) c.pause(); }
           });
         });
-        let bg = paper;
-        if (wsum > 0) { const m = acc.map(v => v / wsum); bg = mix(paper, m, Math.min(1, wsum)); }
-        const lum = (bg[0] * .299 + bg[1] * .587 + bg[2] * .114) / 255;
-        stage.style.background = 'rgb(' + bg.join(',') + ')';
-        stage.style.color = 'rgb(' + (lum < .55 ? light : ink).join(',') + ')';
+        // colours meet like the fog between sections: the next colour drifts in from the right through a soft, grainy band
+        const n = Math.min(keyed.length - 1, Math.floor(f)), t = f - n;
+        const A = keyed[n].col || paper, B = (keyed[n + 1] && keyed[n + 1].col) || paper;
+        const hw = W * .5, X = W + hw - t * (W + 2 * hw), sm = u => u * u * (3 - 2 * u), rgb = c => 'rgb(' + c.join(',') + ')';
+        let stops = [];
+        for (let q = 0; q <= 10; q++) { const u = q / 10; stops.push(rgb(mix(A, B, sm(u))) + ' ' + (X - hw + 2 * hw * u).toFixed(1) + 'px'); }
+        const dom = t < .5 ? A : B, lum = (dom[0] * .299 + dom[1] * .587 + dom[2] * .114) / 255;
+        stage.style.backgroundColor = rgb(dom);
+        stage.style.backgroundImage = 'var(--grain),linear-gradient(90deg,' + stops.join(',') + ')';
+        stage.style.color = rgb(lum < .55 ? light : ink);
+        keyed.forEach(k => { const c = k.col || paper, l = (c[0] * .299 + c[1] * .587 + c[2] * .114) / 255; k.el.style.color = rgb(l < .55 ? light : ink); });
       }
       // smoothed scroll: the reel eases toward where the page is, so wheel steps glide instead of jumping
       let cur = 0, snap = true, running = false, last = 0;
