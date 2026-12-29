@@ -1165,6 +1165,17 @@ video:not([controls])::-webkit-media-controls{display:none!important}
 .kw-q figcaption{align-items:flex-start}
 .kw-q figcaption .link{margin-top:10px;text-transform:none;letter-spacing:.01em}
 @media (max-width:760px){.kw-grid{grid-template-columns:1fr;gap:56px}.kw-q p{font-size:21px}}
+
+/* Hero: the red dot opens a soft window onto the footage under the paper; the opening sentence turns light where it crosses the film */
+.reveal{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  -webkit-mask-image:radial-gradient(circle var(--rr,0px) at var(--rx,50%) var(--ry,50%),#000 0,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%);
+  mask-image:radial-gradient(circle var(--rr,0px) at var(--rx,50%) var(--ry,50%),#000 0,#000 58%,rgba(0,0,0,.55) 78%,transparent 100%)}
+.reveal.on{opacity:1}
+.reveal video{width:100%;height:100%;object-fit:cover;display:block}
+.reel-stage .reel-p{z-index:2}
+.reel-stage.revealing .reel-track{mix-blend-mode:difference}
+.reel-stage.revealing #lead>.reel-p:first-child{color:#fff}
+@media (prefers-reduced-motion:reduce){.reveal{display:none}}
 </style>
 <script>(()=>{const L=.12;function run(){document.querySelectorAll('#designed-by-us,#shot-by-us').forEach(s=>{const b=s.querySelector('.d-big'),ps=s.querySelectorAll('.poster');if(!b||!ps.length)return;const r=b.getBoundingClientRect();if(!r.height)return;let t=1e9,e=-1e9,lt=-1e9;ps.forEach(p=>{const q=p.getBoundingClientRect();t=Math.min(t,q.top);e=Math.max(e,q.bottom);lt=Math.max(lt,q.top)});let o;if(s.id==='shot-by-us'&&r.top>lt)o=L*(1-Math.max(0,Math.min(1,(r.top-lt)/Math.max(1,e-lt))));else if(r.top>e)o=Math.min(1,L+(r.top-e)/r.height*(1-L));else{const k=Math.max(0,Math.min(1,(t-r.top)/r.height));o=L+k*(1-L)}if(s.id==='shot-by-us'){const c=document.getElementById('contact');if(c){const cr=c.getBoundingClientRect();o*=Math.max(0,Math.min(1,(cr.top-r.bottom)/Math.max(1,r.height)))}}b.style.opacity=o.toFixed(3)})}let f=0;addEventListener('scroll',()=>{if(!f){f=1;requestAnimationFrame(()=>{f=0;run()})}},{passive:true});addEventListener('resize',run);addEventListener('load',run);document.addEventListener('DOMContentLoaded',run)})()</script>
 
@@ -1194,6 +1205,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
 <div id="homeview">
   <div class="reel" id="studio" data-label="UNLESS">
     <div class="reel-stage">
+      <div class="reveal" aria-hidden="true"><video src="assets/hero/reveal.mp4" poster="assets/hero/reveal-poster.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div>
       <div class="reel-g" data-g="films"><img class="reel-c" src="assets/film/guitar.jpg" alt="A guitarist mid-song at the microphone in stage haze, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/moby.jpg" alt="Moby at a table of Georgian food in An Hour Is a Room, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/stage.jpg" alt="A musician silhouetted in light beams on stage beside the drum kit, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/rooftop.jpg" alt="Behind the scenes of a night rooftop shoot above the city, glitter-covered performer on a plinth under blue light, film still" width="1280" height="720" loading="lazy" decoding="async"><img class="reel-c" src="assets/film/night.jpg" alt="Two women in metallic tops laughing on a night out, film still" width="1280" height="720" loading="lazy" decoding="async"></div>
       <div class="reel-g" data-g="identities"><img class="reel-c" src="assets/radio-paradis/juin-poster.jpg" alt="Radio Paradis June programme poster, Mois de Juin sur la Radio, clipped to a gate" width="1200" height="1500" loading="lazy" decoding="async"><img class="reel-c" src="assets/radio-paradis/08-qr.jpg" alt="Radio Paradis red poster with tear-off Maintenant en direct QR codes" width="2000" height="1882" loading="lazy" decoding="async"><img class="reel-c" src="assets/radio-paradis/03-sweatshirt.jpg" alt="Radio Paradis sweatshirt" width="1200" height="1393" loading="lazy" decoding="async"><video class="reel-c" src="assets/radio-paradis/06-program.mp4" poster="assets/radio-paradis/06-program-poster.jpg" width="1440" height="1200" muted loop playsinline autoplay preload="metadata" aria-label="Radio Paradis show programme posts, animated"></video><img class="reel-c" src="assets/radio-paradis/10-cassettes.jpg" alt="Radio Paradis cassette social posts" width="2000" height="1357" loading="lazy" decoding="async"></div>
       <div class="reel-g" data-g="campaigns"><img class="reel-c" src="assets/campaign/bougainvillea.jpg" alt="A woman in white lace resting on a garden chair under bougainvillea, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/reading.jpg" alt="A woman in a pink petal dress reading in a garden among hedges, fashion campaign shot on film" width="1400" height="928" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/seated.jpg" alt="A woman in white lace seated by a piano in a panelled room, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/columns.jpg" alt="A woman in a white lace dress leaning on a fluted column, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"><img class="reel-c" src="assets/campaign/coat.jpg" alt="A woman in a jacquard coat and lace shorts against a panelled wall, fashion campaign shot on film" width="928" height="1400" loading="lazy" decoding="async"></div>
@@ -2161,6 +2173,32 @@ video:not([controls])::-webkit-media-controls{display:none!important}
       var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) start(e.target); else stop(e.target); }); }, {rootMargin:'-35% 0px -35% 0px'});
       eps.forEach(function(ep){ io.observe(ep); });
     }
+  })();
+
+  // Hero reveal: a window onto the footage follows the red dot (phones: it drifts on its own and follows a finger)
+  (function(){
+    var st = document.querySelector('.reel-stage'), rv = st && st.querySelector('.reveal'); if(!rv) return;
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var v = rv.querySelector('video'), reel = st.parentElement;
+    var fine = window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches;
+    var tx = innerWidth / 2, ty = innerHeight / 2, x = tx, y = ty, r = 0, moved = false, lastTouch = 0, playing = false, on = false;
+    document.addEventListener('pointermove', function(e){ tx = e.clientX; ty = e.clientY; moved = true; if(e.pointerType !== 'mouse') lastTouch = performance.now(); }, {passive:true});
+    document.addEventListener('touchstart', function(e){ var t = e.touches[0]; if(t){ tx = t.clientX; ty = t.clientY; lastTouch = performance.now(); } }, {passive:true});
+    function inHero(){ if(st.offsetParent === null) return false; var b = reel.getBoundingClientRect(); return b.top > -innerHeight * .4 && b.top < innerHeight * .5; }
+    function frame(t){
+      var active = inHero();
+      var R = fine ? Math.max(110, Math.min(190, innerWidth * .13)) : Math.max(90, innerWidth * .3);
+      if(!fine && t - lastTouch > 2500){ tx = innerWidth * (.5 + .3 * Math.sin(t * .00035)); ty = innerHeight * (.5 + .24 * Math.sin(t * .00052 + 1)); }
+      var tr = active && (moved || !fine) ? R : 0;
+      x += (tx - x) * .18; y += (ty - y) * .18; r += (tr - r) * .08;
+      if(active && !on){ on = true; rv.classList.add('on'); }
+      if(active && !playing){ playing = true; if(v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if(p && p.catch) p.catch(function(){ playing = false; }); }
+      if(!active && r < 1 && on){ on = false; rv.classList.remove('on'); if(playing){ v.pause(); playing = false; } }
+      st.classList.toggle('revealing', r > 4);
+      rv.style.setProperty('--rx', x.toFixed(1) + 'px'); rv.style.setProperty('--ry', y.toFixed(1) + 'px'); rv.style.setProperty('--rr', r.toFixed(1) + 'px');
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   })();
 
   // Rotating pitches in the contact section: the box fits the longest line
