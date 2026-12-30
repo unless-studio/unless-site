@@ -2462,6 +2462,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
         return rem <= HOLD ? n : n + (1 - Math.cos(Math.PI * (rem - HOLD) / MOVE)) / 2;
       }
       function render(sc) {
+        if (!W || !H) return;                               // hidden while another page is open
         const f = phase(sc);
         hint.style.opacity = sc < 40 ? 1 : 0;
         let wsum = 0, acc = [0, 0, 0];
@@ -2483,7 +2484,7 @@ video:not([controls])::-webkit-media-controls{display:none!important}
           });
         });
         // colours meet like the fog between sections: the next colour drifts in from the right through a soft, grainy band
-        const n = Math.min(keyed.length - 1, Math.floor(f)), t = f - n;
+        const ff = isFinite(f) ? Math.max(0, f) : 0, n = Math.min(keyed.length - 1, Math.floor(ff)), t = ff - n;
         const A = keyed[n].col || paper, B = (keyed[n + 1] && keyed[n + 1].col) || paper;
         const hw = W * .5, X = W + hw - t * (W + 2 * hw), sm = u => u * u * (3 - 2 * u), rgb = c => 'rgb(' + c.join(',') + ')';
         let stops = [];
